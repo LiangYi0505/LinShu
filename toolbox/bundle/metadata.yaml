@@ -1,0 +1,6 @@
+name: astrbot_plugin_linshu_comfyui
+display_name: 林枢绘画
+desc: 使用林枢选定的本机绘世 / ComfyUI 工作流，通过指令或工具绘图。
+version: "v1.0.0"
+author: LinShu
+astrbot_version: ">=4.0,<5.0"

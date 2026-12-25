@@ -1,0 +1,6 @@
+* -text
+*.dll binary
+*.exe binary
+*.png binary
+*.ico binary
+*.lib binary

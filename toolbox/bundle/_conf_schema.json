@@ -1,0 +1,12 @@
+{
+  "admin_only": {
+    "type": "bool",
+    "description": "仅管理员可以请求绘图和查询状态",
+    "default": true
+  },
+  "enable_tool": {
+    "type": "bool",
+    "description": "允许模型调用 linshu_draw 生图工具（关闭不影响手动指令）",
+    "default": true
+  }
+}

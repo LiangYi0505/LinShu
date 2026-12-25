@@ -1,0 +1,3762 @@
+[
+  {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "rev": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "license": "apache-2.0",
+    "name": "Qwen2.5 · 0.5B Instruct  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "size": 491400032,
+        "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "blob": "a0ee18ee2bcb22c2b6c95360b292c2c40a2d7a03"
+      }
+    ],
+    "size": 491400032,
+    "project": "https://github.com/QwenLM/Qwen2.5",
+    "layers": 24,
+    "kv_per_token": 12288,
+    "family": "日常对话",
+    "scale": 0.5,
+    "original": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_date": "2024-09-16",
+    "source_files": {
+      "ms": {
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "rev": "4537f71740dd2c56a15ffa12e5fbb9f15095f20c",
+        "files": [
+          {
+            "name": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+            "local": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+            "size": 491400032,
+            "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Qwen/Qwen3-1.7B-GGUF",
+    "rev": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "license": "apache-2.0",
+    "name": "Qwen3 · 1.7B  Q8_0",
+    "kind": "对话模型",
+    "ram": 6,
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q8_0.gguf",
+        "size": 1834426016,
+        "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+        "blob": "53cddf830ca488f735739d5e0b43591544e9ad82"
+      }
+    ],
+    "size": 1834426016,
+    "project": "https://github.com/QwenLM/Qwen3",
+    "layers": 28,
+    "kv_per_token": 114688,
+    "family": "日常对话",
+    "scale": 1.7,
+    "original": "Qwen/Qwen3-1.7B",
+    "model_date": "2025-04-27",
+    "source_files": {
+      "ms": {
+        "repo": "Qwen/Qwen3-1.7B-GGUF",
+        "rev": "cdd105fbd3a69efc373ba5d0451f71335630920a",
+        "files": [
+          {
+            "name": "Qwen3-1.7B-Q8_0.gguf",
+            "local": "Qwen3-1.7B-Q8_0.gguf",
+            "size": 1834426016,
+            "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3-0.6B-GGUF",
+    "rev": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+    "license": "apache-2.0",
+    "name": "Qwen3 · 0.6B  IQ4_XS",
+    "kind": "对话模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "Qwen3-0.6B-IQ4_XS.gguf",
+        "size": 367804096,
+        "sha256": "dacc1fe1dc6f4799f366ac3385299f71c7e02c58b8702448a174f14d91b1c64d",
+        "blob": "5158366cc7fb1cd14c63d1216d9b6c1a6bbf9484"
+      }
+    ],
+    "size": 367804096,
+    "github": "https://github.com/Arnoldnuo/pagelens-models/releases/download/models-v1/",
+    "project": "https://github.com/QwenLM/Qwen3",
+    "layers": 28,
+    "kv_per_token": 114688,
+    "family": "日常对话",
+    "scale": 0.6,
+    "original": "Qwen/Qwen3-0.6B",
+    "model_date": "2025-04-27",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3-0.6B-GGUF",
+        "rev": "6091bc857fe0dffa19c581a7ccc7def1b126ff54",
+        "files": [
+          {
+            "name": "Qwen3-0.6B-IQ4_XS.gguf",
+            "local": "Qwen3-0.6B-IQ4_XS.gguf",
+            "size": 367804096,
+            "sha256": "dacc1fe1dc6f4799f366ac3385299f71c7e02c58b8702448a174f14d91b1c64d"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "gh",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3-1.7B-GGUF",
+    "rev": "d7f544eead698dbd1f15126ef60b45a1e1933222",
+    "license": "apache-2.0",
+    "name": "Qwen3 · 1.7B  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 4,
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_K_M.gguf",
+        "size": 1107409472,
+        "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+        "blob": "4bb25d7b3b6bfba80a5fd92e68a2d8d6763ac37a"
+      }
+    ],
+    "size": 1107409472,
+    "github": "https://github.com/Arnoldnuo/pagelens-models/releases/download/models-v1/",
+    "project": "https://github.com/QwenLM/Qwen3",
+    "layers": 28,
+    "kv_per_token": 114688,
+    "family": "日常对话",
+    "scale": 1.7,
+    "original": "Qwen/Qwen3-1.7B",
+    "model_date": "2025-04-27",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3-1.7B-GGUF",
+        "rev": "2dcc16d9cf4dcd1e5cc2e4e972ef84b9ab726518",
+        "files": [
+          {
+            "name": "Qwen3-1.7B-Q4_K_M.gguf",
+            "local": "Qwen3-1.7B-Q4_K_M.gguf",
+            "size": 1107409472,
+            "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "gh",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Qwen/Qwen3-Embedding-0.6B-GGUF",
+    "rev": "370f27d7550e0def9b39c1f16d3fbaa13aa67728",
+    "license": "apache-2.0",
+    "name": "Qwen3 Embedding · 0.6B  Q8_0",
+    "kind": "检索模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "Qwen3-Embedding-0.6B-Q8_0.gguf",
+        "size": 639150592,
+        "sha256": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+        "blob": "5215861ec1bfeb5671562017009558588b1cb0d8"
+      }
+    ],
+    "size": 639150592,
+    "project": "https://github.com/QwenLM/Qwen3-Embedding",
+    "layers": 28,
+    "kv_per_token": 114688,
+    "family": "语义检索",
+    "scale": 0.6,
+    "original": "Qwen/Qwen3-Embedding-0.6B",
+    "model_date": "2025-06-03",
+    "source_files": {
+      "ms": {
+        "repo": "Qwen/Qwen3-Embedding-0.6B-GGUF",
+        "rev": "61ae123505fc6fa7f36d372fae1a30bc384241ea",
+        "files": [
+          {
+            "name": "Qwen3-Embedding-0.6B-Q8_0.gguf",
+            "local": "Qwen3-Embedding-0.6B-Q8_0.gguf",
+            "size": 639150592,
+            "sha256": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Mungert/Qwen3-Reranker-0.6B-GGUF",
+    "rev": "041387f8ed7ead711b9496b153b682c5b2f5d158",
+    "license": "apache-2.0",
+    "name": "Qwen3 Reranker · 0.6B  Q8_0",
+    "kind": "排序模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "Qwen3-Reranker-0.6B-q8_0.gguf",
+        "size": 639150432,
+        "sha256": "8b5337e5baadf83fdd6f7a865dde4b3627fc53a1c8e56cc2f83260dfdd089c49",
+        "blob": "697cd21e69dcb3bbc00763f6cda06ad9adf41548"
+      }
+    ],
+    "size": 639150432,
+    "project": "https://github.com/QwenLM/Qwen3-Embedding",
+    "layers": 28,
+    "kv_per_token": 114688,
+    "family": "结果重排",
+    "scale": 0.6,
+    "original": "Qwen/Qwen3-Reranker-0.6B",
+    "model_date": "2025-05-29",
+    "source_files": {
+      "ms": {
+        "repo": "Mungert/Qwen3-Reranker-0.6B-GGUF",
+        "rev": "836ceffce75cfcfeadfc4a5a204d19ac5568ae1c",
+        "files": [
+          {
+            "name": "Qwen3-Reranker-0.6B-q8_0.gguf",
+            "local": "Qwen3-Reranker-0.6B-q8_0.gguf",
+            "size": 639150432,
+            "sha256": "8b5337e5baadf83fdd6f7a865dde4b3627fc53a1c8e56cc2f83260dfdd089c49"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "rev": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "license": "apache-2.0",
+    "name": "Qwen3 TTS · 0.6B CustomVoice",
+    "kind": "文字转语音",
+    "ram": 12,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 4908,
+        "sha256": null,
+        "blob": "5e8d5fc100536984e3a89bd87ef08e59e322b29b"
+      },
+      {
+        "name": "generation_config.json",
+        "size": 245,
+        "sha256": null,
+        "blob": "1872b16d4535564abf2db5d6debe6cddd82b7f2e"
+      },
+      {
+        "name": "merges.txt",
+        "size": 1671839,
+        "sha256": null,
+        "blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      },
+      {
+        "name": "model.safetensors",
+        "size": 1811626576,
+        "sha256": "bc3c7e785eb961179c25450d1acff03f839e0002f2f3a5aeb67b5735c0fa2adb",
+        "blob": "7fcbae5382ce4359e3b538bad87c7bad6b931050"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 127,
+        "sha256": null,
+        "blob": "0525dd953bb9241912f7147666f0d535165d5d4f"
+      },
+      {
+        "name": "speech_tokenizer/config.json",
+        "size": 2336,
+        "sha256": null,
+        "blob": "06cc8dc4c5ec8a1929086b71b98c313020d9268b"
+      },
+      {
+        "name": "speech_tokenizer/configuration.json",
+        "size": 76,
+        "sha256": null,
+        "blob": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd"
+      },
+      {
+        "name": "speech_tokenizer/model.safetensors",
+        "size": 682293092,
+        "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+        "blob": "026d66bfb5d730dcfd56450c5e9e51b3ef4e0712"
+      },
+      {
+        "name": "speech_tokenizer/preprocessor_config.json",
+        "size": 234,
+        "sha256": null,
+        "blob": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size": 7344,
+        "sha256": null,
+        "blob": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7"
+      },
+      {
+        "name": "vocab.json",
+        "size": 2776833,
+        "sha256": null,
+        "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    ],
+    "size": 2498383610,
+    "project": "https://github.com/QwenLM/Qwen3-TTS",
+    "family": "语音合成",
+    "scale": 0.6,
+    "original": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "model_date": "2026-01-21",
+    "source_files": {
+      "ms": {
+        "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "rev": "70b274883e68023af521a9199603192d58ccdd3f",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 4908,
+            "sha256": "81aca2b6fac304944d8acf345272d8a9a727d5fc2e2e66b222ab4729340c7455",
+            "blob": "5e8d5fc100536984e3a89bd87ef08e59e322b29b"
+          },
+          {
+            "name": "generation_config.json",
+            "local": "generation_config.json",
+            "size": 245,
+            "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+            "blob": "1872b16d4535564abf2db5d6debe6cddd82b7f2e"
+          },
+          {
+            "name": "merges.txt",
+            "local": "merges.txt",
+            "size": 1671839,
+            "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+            "blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+          },
+          {
+            "name": "model.safetensors",
+            "local": "model.safetensors",
+            "size": 1811626576,
+            "sha256": "bc3c7e785eb961179c25450d1acff03f839e0002f2f3a5aeb67b5735c0fa2adb"
+          },
+          {
+            "name": "preprocessor_config.json",
+            "local": "preprocessor_config.json",
+            "size": 127,
+            "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119",
+            "blob": "0525dd953bb9241912f7147666f0d535165d5d4f"
+          },
+          {
+            "name": "speech_tokenizer/config.json",
+            "local": "speech_tokenizer/config.json",
+            "size": 2336,
+            "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+            "blob": "06cc8dc4c5ec8a1929086b71b98c313020d9268b"
+          },
+          {
+            "name": "speech_tokenizer/configuration.json",
+            "local": "speech_tokenizer/configuration.json",
+            "size": 76,
+            "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+            "blob": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd"
+          },
+          {
+            "name": "speech_tokenizer/model.safetensors",
+            "local": "speech_tokenizer/model.safetensors",
+            "size": 682293092,
+            "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+          },
+          {
+            "name": "speech_tokenizer/preprocessor_config.json",
+            "local": "speech_tokenizer/preprocessor_config.json",
+            "size": 234,
+            "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb",
+            "blob": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "local": "tokenizer_config.json",
+            "size": 7344,
+            "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+            "blob": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7"
+          },
+          {
+            "name": "vocab.json",
+            "local": "vocab.json",
+            "size": 2776833,
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Systran/faster-whisper-small",
+    "rev": "536b0662742c02347bc0e980a01041f333bce120",
+    "license": "mit",
+    "name": "Whisper · Small 多语言",
+    "kind": "语音转文字",
+    "ram": 4,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 2370,
+        "sha256": null,
+        "blob": "e5047537059bd8f182d9ca64c470201585015187"
+      },
+      {
+        "name": "model.bin",
+        "size": 483546902,
+        "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+        "blob": "504a7fe023f19460564a623887a9f77ea53ac708"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2203239,
+        "sha256": null,
+        "blob": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+      },
+      {
+        "name": "vocabulary.txt",
+        "size": 459861,
+        "sha256": null,
+        "blob": "c9074644d9d1205686f16d411564729461324b75"
+      }
+    ],
+    "size": 486212372,
+    "project": "https://github.com/SYSTRAN/faster-whisper",
+    "family": "语音识别",
+    "scale": 3,
+    "original": "openai/whisper-small",
+    "model_date": "2022-09-26",
+    "source_files": {
+      "ms": {
+        "repo": "Systran/faster-whisper-small",
+        "rev": "ace8b2ad9dee031c53b6371f6c3c918b5e4f1db9",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 2370,
+            "sha256": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828",
+            "blob": "e5047537059bd8f182d9ca64c470201585015187"
+          },
+          {
+            "name": "model.bin",
+            "local": "model.bin",
+            "size": 483546902,
+            "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+          },
+          {
+            "name": "tokenizer.json",
+            "local": "tokenizer.json",
+            "size": 2203239,
+            "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+            "blob": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+          },
+          {
+            "name": "vocabulary.txt",
+            "local": "vocabulary.txt",
+            "size": 459861,
+            "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+            "blob": "c9074644d9d1205686f16d411564729461324b75"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3-4B-GGUF",
+    "rev": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+    "license": "apache-2.0",
+    "name": "Qwen3 · 4B  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 8,
+    "files": [
+      {
+        "name": "Qwen3-4B-Q4_K_M.gguf",
+        "size": 2497281312,
+        "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a",
+        "blob": "da126f98bdac03e2660abb8279ff0dd0cd73ff61"
+      }
+    ],
+    "size": 2497281312,
+    "project": "https://github.com/QwenLM/Qwen3",
+    "layers": 36,
+    "kv_per_token": 147456,
+    "family": "日常对话",
+    "scale": 4,
+    "original": "Qwen/Qwen3-4B",
+    "model_date": "2025-04-27",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3-4B-GGUF",
+        "rev": "264c4d0615a03636901a24d52e7df1ce8cf49afc",
+        "files": [
+          {
+            "name": "Qwen3-4B-Q4_K_M.gguf",
+            "local": "Qwen3-4B-Q4_K_M.gguf",
+            "size": 2497281312,
+            "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3-8B-GGUF",
+    "rev": "a6adef130ffb23ddaf1a62fec9dced968c9bc482",
+    "license": "apache-2.0",
+    "name": "Qwen3 · 8B  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 12,
+    "files": [
+      {
+        "name": "Qwen3-8B-Q4_K_M.gguf",
+        "size": 5027784512,
+        "sha256": "120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4",
+        "blob": "d9379be7f3f12338fec22f722090bd70345d7dc9"
+      }
+    ],
+    "size": 5027784512,
+    "project": "https://github.com/QwenLM/Qwen3",
+    "layers": 36,
+    "kv_per_token": 147456,
+    "family": "日常对话",
+    "scale": 8,
+    "original": "Qwen/Qwen3-8B",
+    "model_date": "2025-04-27",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3-8B-GGUF",
+        "rev": "baaddd6fb19e702c1d54c5bb2a5746012c122619",
+        "files": [
+          {
+            "name": "Qwen3-8B-Q4_K_M.gguf",
+            "local": "Qwen3-8B-Q4_K_M.gguf",
+            "size": 5027784512,
+            "sha256": "120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3-14B-GGUF",
+    "rev": "a04a82c4739b3ef5fa6da7d10261db2c67dd1985",
+    "license": "apache-2.0",
+    "name": "Qwen3 · 14B  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 16,
+    "files": [
+      {
+        "name": "Qwen3-14B-Q4_K_M.gguf",
+        "size": 9001753984,
+        "sha256": "5eaa0870bd81ed3b58a630a271234cfa604e43ffb3a19cd68e54a80dd9d52a66",
+        "blob": "5a892ab91b01fac062ba09c82badc4ce1c121410"
+      }
+    ],
+    "size": 9001753984,
+    "project": "https://github.com/QwenLM/Qwen3",
+    "layers": 40,
+    "kv_per_token": 163840,
+    "family": "日常对话",
+    "scale": 14,
+    "original": "Qwen/Qwen3-14B",
+    "model_date": "2025-04-27",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3-14B-GGUF",
+        "rev": "1bf826f1502b842ffc36dd7c9bc4f740b1e1e8c0",
+        "files": [
+          {
+            "name": "Qwen3-14B-Q4_K_M.gguf",
+            "local": "Qwen3-14B-Q4_K_M.gguf",
+            "size": 9001753984,
+            "sha256": "5eaa0870bd81ed3b58a630a271234cfa604e43ffb3a19cd68e54a80dd9d52a66"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3-32B-GGUF",
+    "rev": "931c84066f88693a02ab8de820cfcd066d913241",
+    "license": "apache-2.0",
+    "name": "Qwen3 · 32B  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 32,
+    "files": [
+      {
+        "name": "Qwen3-32B-Q4_K_M.gguf",
+        "size": 19762150048,
+        "sha256": "8df67573b2c23484e02ec7af295e39bed7ee774f3771d5fda2978265b59370e7",
+        "blob": "65de335390bea1f1b4bb01609dd7b5124e249490"
+      }
+    ],
+    "size": 19762150048,
+    "project": "https://github.com/QwenLM/Qwen3",
+    "layers": 64,
+    "kv_per_token": 262144,
+    "family": "日常对话",
+    "scale": 32,
+    "original": "Qwen/Qwen3-32B",
+    "model_date": "2025-04-27",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3-32B-GGUF",
+        "rev": "24286f3dab805a729b583f950e95fc32aa171e2c",
+        "files": [
+          {
+            "name": "Qwen3-32B-Q4_K_M.gguf",
+            "local": "Qwen3-32B-Q4_K_M.gguf",
+            "size": 19762150048,
+            "sha256": "8df67573b2c23484e02ec7af295e39bed7ee774f3771d5fda2978265b59370e7"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+    "rev": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "license": "apache-2.0",
+    "name": "Qwen2.5 Coder · 1.5B  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 4,
+    "files": [
+      {
+        "name": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+        "size": 1117320768,
+        "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "blob": "fd69246985bc9ee8451624c55d3118e9f5251a1c"
+      }
+    ],
+    "size": 1117320768,
+    "project": "https://github.com/QwenLM/Qwen2.5-Coder",
+    "layers": 28,
+    "kv_per_token": 28672,
+    "family": "代码编程",
+    "scale": 1.5,
+    "original": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "model_date": "2024-09-18",
+    "source_files": {
+      "ms": {
+        "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+        "rev": "4b2e9e49f2decfe36b4ebccdf8fdc300e3211094",
+        "files": [
+          {
+            "name": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "local": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "size": 1117320768,
+            "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+    "rev": "13fb94bfda8c8cf22497dc57b78f391a9acb426a",
+    "license": "apache-2.0",
+    "name": "Qwen2.5 Coder · 7B  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 12,
+    "files": [
+      {
+        "name": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+        "size": 4683073536,
+        "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+        "blob": "2543d9eb4f39c19ea6b07e3854b561e96921c654"
+      }
+    ],
+    "size": 4683073536,
+    "project": "https://github.com/QwenLM/Qwen2.5-Coder",
+    "layers": 28,
+    "kv_per_token": 57344,
+    "family": "代码编程",
+    "scale": 7,
+    "original": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "model_date": "2024-09-17",
+    "source_files": {
+      "ms": {
+        "repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+        "rev": "709c81d71044be046c7ee142d7ed619dc85c9aff",
+        "files": [
+          {
+            "name": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+            "local": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+            "size": 4683073536,
+            "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Qwen/Qwen3-Embedding-4B-GGUF",
+    "rev": "f4602530db1d980e16da9d7d3a70294cf5c190be",
+    "license": "apache-2.0",
+    "name": "Qwen3 Embedding · 4B  Q4_K_M",
+    "kind": "检索模型",
+    "ram": 8,
+    "files": [
+      {
+        "name": "Qwen3-Embedding-4B-Q4_K_M.gguf",
+        "size": 2496703776,
+        "sha256": "2b0cf8f17b4c723c27303015383c27ec4bf2d8314bb677d05e920dd70bb0f16b",
+        "blob": "c533e3e5eb1fd866f1e1f9c3431e3b493702e556"
+      }
+    ],
+    "size": 2496703776,
+    "project": "https://github.com/QwenLM/Qwen3-Embedding",
+    "layers": 36,
+    "kv_per_token": 147456,
+    "family": "语义检索",
+    "scale": 4,
+    "original": "Qwen/Qwen3-Embedding-4B",
+    "model_date": "2025-06-03",
+    "source_files": {
+      "ms": {
+        "repo": "Qwen/Qwen3-Embedding-4B-GGUF",
+        "rev": "03f2b58a6bf1e6a4868387f0574bf424bb1bd827",
+        "files": [
+          {
+            "name": "Qwen3-Embedding-4B-Q4_K_M.gguf",
+            "local": "Qwen3-Embedding-4B-Q4_K_M.gguf",
+            "size": 2496703776,
+            "sha256": "2b0cf8f17b4c723c27303015383c27ec4bf2d8314bb677d05e920dd70bb0f16b"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Qwen/Qwen3-Embedding-8B-GGUF",
+    "rev": "69d0e58a13e463cd99a9b83e3f5fee7c10265fab",
+    "license": "apache-2.0",
+    "name": "Qwen3 Embedding · 8B  Q4_K_M",
+    "kind": "检索模型",
+    "ram": 12,
+    "files": [
+      {
+        "name": "Qwen3-Embedding-8B-Q4_K_M.gguf",
+        "size": 4676804928,
+        "sha256": "3fcd3febec8b3fd64435204db75bf0dd73b91e8d0661e0331acfe7e7c3120b85",
+        "blob": "ece09630e0fa0ac4147b7f9e0344c1ed23adcb05"
+      }
+    ],
+    "size": 4676804928,
+    "project": "https://github.com/QwenLM/Qwen3-Embedding",
+    "layers": 36,
+    "kv_per_token": 147456,
+    "family": "语义检索",
+    "scale": 8,
+    "original": "Qwen/Qwen3-Embedding-8B",
+    "model_date": "2025-06-03",
+    "source_files": {
+      "ms": {
+        "repo": "Qwen/Qwen3-Embedding-8B-GGUF",
+        "rev": "3ed5367e7e30ecab706df810314984fdb0d6757b",
+        "files": [
+          {
+            "name": "Qwen3-Embedding-8B-Q4_K_M.gguf",
+            "local": "Qwen3-Embedding-8B-Q4_K_M.gguf",
+            "size": 4676804928,
+            "sha256": "3fcd3febec8b3fd64435204db75bf0dd73b91e8d0661e0331acfe7e7c3120b85"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Mungert/Qwen3-Reranker-4B-GGUF",
+    "rev": "758866d898c40b87b04a424c6ccd2d90b15f77f5",
+    "license": "apache-2.0",
+    "name": "Qwen3 Reranker · 4B  Q4_K_M",
+    "kind": "排序模型",
+    "ram": 8,
+    "files": [
+      {
+        "name": "Qwen3-Reranker-4B-q4_k_m.gguf",
+        "size": 2477954528,
+        "sha256": "ef49973922fb210c679593e647c5e8b6f6fbe8146b7990d60454ba8452737f7a",
+        "blob": "c6e96b98b39a930492c50a345f73c6cdfb1894c6"
+      }
+    ],
+    "size": 2477954528,
+    "project": "https://github.com/QwenLM/Qwen3-Embedding",
+    "layers": 36,
+    "kv_per_token": 147456,
+    "family": "结果重排",
+    "scale": 4,
+    "original": "Qwen/Qwen3-Reranker-4B",
+    "model_date": "2025-06-03",
+    "source_files": {
+      "ms": {
+        "repo": "Mungert/Qwen3-Reranker-4B-GGUF",
+        "rev": "d0657cb17e89097214df4d4602070d1754deab0f",
+        "files": [
+          {
+            "name": "Qwen3-Reranker-4B-q4_k_m.gguf",
+            "local": "Qwen3-Reranker-4B-q4_k_m.gguf",
+            "size": 2477954528,
+            "sha256": "ef49973922fb210c679593e647c5e8b6f6fbe8146b7990d60454ba8452737f7a"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Systran/faster-whisper-tiny",
+    "rev": "d90ca5fe260221311c53c58e660288d3deb8d356",
+    "license": "mit",
+    "name": "Whisper · Tiny 多语言",
+    "kind": "语音转文字",
+    "ram": 2,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 2249,
+        "sha256": null,
+        "blob": "3baa18e2b321a2f489614607852a729fcd516480"
+      },
+      {
+        "name": "model.bin",
+        "size": 75538270,
+        "sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+        "blob": "ee1fa0720a33a1e4a7b698cf5e4aacfcb360b99a"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2203239,
+        "sha256": null,
+        "blob": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+      },
+      {
+        "name": "vocabulary.txt",
+        "size": 459861,
+        "sha256": null,
+        "blob": "c9074644d9d1205686f16d411564729461324b75"
+      }
+    ],
+    "size": 78203619,
+    "project": "https://github.com/SYSTRAN/faster-whisper",
+    "family": "语音识别",
+    "scale": 1,
+    "original": "openai/whisper-tiny",
+    "model_date": "2022-09-26",
+    "source_files": {
+      "ms": {
+        "repo": "Systran/faster-whisper-tiny",
+        "rev": "9530ee785810b90b6e14e404dea7806b56518394",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 2249,
+            "sha256": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8",
+            "blob": "3baa18e2b321a2f489614607852a729fcd516480"
+          },
+          {
+            "name": "model.bin",
+            "local": "model.bin",
+            "size": 75538270,
+            "sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1"
+          },
+          {
+            "name": "tokenizer.json",
+            "local": "tokenizer.json",
+            "size": 2203239,
+            "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+            "blob": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+          },
+          {
+            "name": "vocabulary.txt",
+            "local": "vocabulary.txt",
+            "size": 459861,
+            "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+            "blob": "c9074644d9d1205686f16d411564729461324b75"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Systran/faster-whisper-base",
+    "rev": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "license": "mit",
+    "name": "Whisper · Base 多语言",
+    "kind": "语音转文字",
+    "ram": 3,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 2309,
+        "sha256": null,
+        "blob": "867cf1a0fece1394e01d55e287ba2f09a577c046"
+      },
+      {
+        "name": "model.bin",
+        "size": 145217532,
+        "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+        "blob": "433870823f3f64fd6baaec3f61319124ba5033fd"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2203239,
+        "sha256": null,
+        "blob": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+      },
+      {
+        "name": "vocabulary.txt",
+        "size": 459861,
+        "sha256": null,
+        "blob": "c9074644d9d1205686f16d411564729461324b75"
+      }
+    ],
+    "size": 147882941,
+    "project": "https://github.com/SYSTRAN/faster-whisper",
+    "family": "语音识别",
+    "scale": 2,
+    "original": "openai/whisper-base",
+    "model_date": "2022-09-26",
+    "source_files": {
+      "ms": {
+        "repo": "Systran/faster-whisper-base",
+        "rev": "f445defbb81556b9d64c07284683f4cdc2cc17f5",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 2309,
+            "sha256": "56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a",
+            "blob": "867cf1a0fece1394e01d55e287ba2f09a577c046"
+          },
+          {
+            "name": "model.bin",
+            "local": "model.bin",
+            "size": 145217532,
+            "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9"
+          },
+          {
+            "name": "tokenizer.json",
+            "local": "tokenizer.json",
+            "size": 2203239,
+            "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+            "blob": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+          },
+          {
+            "name": "vocabulary.txt",
+            "local": "vocabulary.txt",
+            "size": 459861,
+            "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+            "blob": "c9074644d9d1205686f16d411564729461324b75"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Systran/faster-whisper-medium",
+    "rev": "08e178d48790749d25932bbc082711ddcfdfbc4f",
+    "license": "mit",
+    "name": "Whisper · Medium 多语言",
+    "kind": "语音转文字",
+    "ram": 6,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 2257,
+        "sha256": null,
+        "blob": "242aa06a480a7b5509375c645097e87af5136774"
+      },
+      {
+        "name": "model.bin",
+        "size": 1527906378,
+        "sha256": "9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae",
+        "blob": "89243526876c43bec8c06b4acd15713e45a79691"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2203239,
+        "sha256": null,
+        "blob": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+      },
+      {
+        "name": "vocabulary.txt",
+        "size": 459861,
+        "sha256": null,
+        "blob": "c9074644d9d1205686f16d411564729461324b75"
+      }
+    ],
+    "size": 1530571735,
+    "project": "https://github.com/SYSTRAN/faster-whisper",
+    "family": "语音识别",
+    "scale": 4,
+    "original": "openai/whisper-medium",
+    "model_date": "2022-09-26",
+    "source_files": {
+      "ms": {
+        "repo": "Systran/faster-whisper-medium",
+        "rev": "4425f9d17a866befa63d7400866fdb136304b04f",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 2257,
+            "sha256": "3622a2ddc41ec0e0fd4e68c13c6830f03b90c38d89aaad184de02c8c642cf807",
+            "blob": "242aa06a480a7b5509375c645097e87af5136774"
+          },
+          {
+            "name": "model.bin",
+            "local": "model.bin",
+            "size": 1527906378,
+            "sha256": "9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae"
+          },
+          {
+            "name": "tokenizer.json",
+            "local": "tokenizer.json",
+            "size": 2203239,
+            "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+            "blob": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+          },
+          {
+            "name": "vocabulary.txt",
+            "local": "vocabulary.txt",
+            "size": 459861,
+            "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+            "blob": "c9074644d9d1205686f16d411564729461324b75"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "rev": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+    "license": "apache-2.0",
+    "name": "Qwen3 TTS · 1.7B CustomVoice",
+    "kind": "文字转语音",
+    "ram": 16,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 4908,
+        "sha256": null,
+        "blob": "95d74b20b7485f5dfa09d05988d6c606ec226811"
+      },
+      {
+        "name": "generation_config.json",
+        "size": 245,
+        "sha256": null,
+        "blob": "1872b16d4535564abf2db5d6debe6cddd82b7f2e"
+      },
+      {
+        "name": "merges.txt",
+        "size": 1671839,
+        "sha256": null,
+        "blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      },
+      {
+        "name": "model.safetensors",
+        "size": 3833402552,
+        "sha256": "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137",
+        "blob": "c01bc81874a6a96fb082d716ce06c87420f01ece"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 127,
+        "sha256": null,
+        "blob": "0525dd953bb9241912f7147666f0d535165d5d4f"
+      },
+      {
+        "name": "speech_tokenizer/config.json",
+        "size": 2336,
+        "sha256": null,
+        "blob": "06cc8dc4c5ec8a1929086b71b98c313020d9268b"
+      },
+      {
+        "name": "speech_tokenizer/configuration.json",
+        "size": 76,
+        "sha256": null,
+        "blob": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd"
+      },
+      {
+        "name": "speech_tokenizer/model.safetensors",
+        "size": 682293092,
+        "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+        "blob": "026d66bfb5d730dcfd56450c5e9e51b3ef4e0712"
+      },
+      {
+        "name": "speech_tokenizer/preprocessor_config.json",
+        "size": 234,
+        "sha256": null,
+        "blob": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size": 7344,
+        "sha256": null,
+        "blob": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7"
+      },
+      {
+        "name": "vocab.json",
+        "size": 2776833,
+        "sha256": null,
+        "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    ],
+    "size": 4520159586,
+    "project": "https://github.com/QwenLM/Qwen3-TTS",
+    "family": "语音合成",
+    "scale": 1.7,
+    "original": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "model_date": "2026-01-21",
+    "source_files": {
+      "ms": {
+        "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "rev": "54dfa57e196341bfa4994c97ad1f0f874964eeab",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 4908,
+            "sha256": "17a07f527a1c25ea30b4e023a184482a23d3e279d697b1dc81b1bde498d29cf9",
+            "blob": "95d74b20b7485f5dfa09d05988d6c606ec226811"
+          },
+          {
+            "name": "generation_config.json",
+            "local": "generation_config.json",
+            "size": 245,
+            "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+            "blob": "1872b16d4535564abf2db5d6debe6cddd82b7f2e"
+          },
+          {
+            "name": "merges.txt",
+            "local": "merges.txt",
+            "size": 1671839,
+            "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+            "blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+          },
+          {
+            "name": "model.safetensors",
+            "local": "model.safetensors",
+            "size": 3833402552,
+            "sha256": "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137"
+          },
+          {
+            "name": "preprocessor_config.json",
+            "local": "preprocessor_config.json",
+            "size": 127,
+            "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119",
+            "blob": "0525dd953bb9241912f7147666f0d535165d5d4f"
+          },
+          {
+            "name": "speech_tokenizer/config.json",
+            "local": "speech_tokenizer/config.json",
+            "size": 2336,
+            "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+            "blob": "06cc8dc4c5ec8a1929086b71b98c313020d9268b"
+          },
+          {
+            "name": "speech_tokenizer/configuration.json",
+            "local": "speech_tokenizer/configuration.json",
+            "size": 76,
+            "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+            "blob": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd"
+          },
+          {
+            "name": "speech_tokenizer/model.safetensors",
+            "local": "speech_tokenizer/model.safetensors",
+            "size": 682293092,
+            "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+          },
+          {
+            "name": "speech_tokenizer/preprocessor_config.json",
+            "local": "speech_tokenizer/preprocessor_config.json",
+            "size": 234,
+            "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb",
+            "blob": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "local": "tokenizer_config.json",
+            "size": 7344,
+            "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+            "blob": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7"
+          },
+          {
+            "name": "vocab.json",
+            "local": "vocab.json",
+            "size": 2776833,
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+    "rev": "097680e4eed7a83b3df6b0bb5e5134099cadf1b0",
+    "license": "apache-2.0",
+    "name": "DeepSeek R1 · Qwen 7B  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 12,
+    "files": [
+      {
+        "name": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+        "size": 4683073248,
+        "sha256": "78272d8d32084548bd450394a560eb2d70de8232ab96a725769b1f9171235c1c",
+        "blob": "55c91adae8a0ab87d2334657c4137767784259fd"
+      }
+    ],
+    "size": 4683073248,
+    "project": "https://github.com/deepseek-ai/DeepSeek-R1",
+    "layers": 28,
+    "kv_per_token": 57344,
+    "family": "推理问答",
+    "scale": 7,
+    "original": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "model_date": "2025-01-20",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+        "rev": "e11beec1cba0ea15a9ad4ab9615e0561ce09fbfe",
+        "files": [
+          {
+            "name": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+            "local": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+            "size": 4683073248,
+            "sha256": "78272d8d32084548bd450394a560eb2d70de8232ab96a725769b1f9171235c1c"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+    "rev": "3cb4d15544a2a5e07439592b9a0965b6445fbd34",
+    "license": "apache-2.0",
+    "name": "DeepSeek R1 · Qwen 1.5B  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 4,
+    "files": [
+      {
+        "name": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+        "size": 1117321312,
+        "sha256": "f3bdf9cf31dee4b57ae4e455a1cb0d01b5c2c1b50d72d3112141c195506c2840",
+        "blob": "2bd6caff3edb49e49a687f09d32db0056647e99b"
+      }
+    ],
+    "size": 1117321312,
+    "project": "https://github.com/deepseek-ai/DeepSeek-R1",
+    "layers": 28,
+    "kv_per_token": 28672,
+    "family": "推理问答",
+    "scale": 1.5,
+    "original": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "model_date": "2025-01-20",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+        "rev": "fa0539ea11c2f7ce5b540004ce6e8ed20d462f77",
+        "files": [
+          {
+            "name": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+            "local": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+            "size": 1117321312,
+            "sha256": "f3bdf9cf31dee4b57ae4e455a1cb0d01b5c2c1b50d72d3112141c195506c2840"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+    "rev": "7b05b58b41f623e66fc74cd27b35475267b2f3e3",
+    "license": "apache-2.0",
+    "name": "DeepSeek R1 · Qwen 14B  Q4_K_M",
+    "kind": "对话模型",
+    "ram": 16,
+    "files": [
+      {
+        "name": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+        "size": 8988109984,
+        "sha256": "67a7933cf2ad596a393c8e13b30bc4da2d50b283e250b78554aed18817eca31c",
+        "blob": "a104759606ff63ba8278d4a6953fd4582649eac9"
+      }
+    ],
+    "size": 8988109984,
+    "project": "https://github.com/deepseek-ai/DeepSeek-R1",
+    "layers": 48,
+    "kv_per_token": 196608,
+    "family": "推理问答",
+    "scale": 14,
+    "original": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "model_date": "2025-01-20",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+        "rev": "528d7adbe27895e6153d1eff04b10dfec996e2a8",
+        "files": [
+          {
+            "name": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+            "local": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+            "size": 8988109984,
+            "sha256": "67a7933cf2ad596a393c8e13b30bc4da2d50b283e250b78554aed18817eca31c"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/gemma-3-1b-it-GGUF",
+    "name": "Gemma 3 · 1B IT  Q4_K_M",
+    "rev": "f0b45be0aac41bd6a100a4b5734cad5f67255bfb",
+    "license": "gemma",
+    "project": "https://github.com/google-deepmind/gemma",
+    "github": "https://github.com/Arnoldnuo/pagelens-models/releases/download/models-v3/",
+    "sources": [
+      "gh",
+      "hf",
+      "ms",
+      "mirror"
+    ],
+    "size": 806058272,
+    "ram": 3,
+    "scale": 1,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "layers": 26,
+    "kv_per_token": 26624,
+    "files": [
+      {
+        "name": "gemma-3-1b-it-Q4_K_M.gguf",
+        "size": 806058272,
+        "sha256": "8270790f3ab69fdfe860b7b64008d9a19986d8df7e407bb018184caa08798ebd",
+        "blob": "ff9788ca686a27155547de254c2351d9a91e24e5"
+      }
+    ],
+    "original": "google/gemma-3-1b-it",
+    "model_date": "2025-03-10",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/gemma-3-1b-it-GGUF",
+        "rev": "bb305d6417a2e1a2e56e87a3264fad59714ce8e2",
+        "files": [
+          {
+            "name": "gemma-3-1b-it-Q4_K_M.gguf",
+            "local": "gemma-3-1b-it-Q4_K_M.gguf",
+            "size": 806058272,
+            "sha256": "8270790f3ab69fdfe860b7b64008d9a19986d8df7e407bb018184caa08798ebd"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "tencent/Hy-MT3-1.8B-GGUF",
+    "name": "Hy-MT3 · 1.8B  Q4_K_M",
+    "rev": "02969629feae5b30a9c084179517a5de188f8862",
+    "license": "apache-2.0",
+    "project": "https://github.com/Tencent-Hunyuan/HY-MT",
+    "github": "https://github.com/Arnoldnuo/pagelens-models/releases/download/models-v3/",
+    "sources": [
+      "gh",
+      "hf",
+      "mirror"
+    ],
+    "size": 1348432160,
+    "ram": 4,
+    "scale": 1.8,
+    "kind": "对话模型",
+    "family": "文本翻译",
+    "layers": 32,
+    "kv_per_token": 65536,
+    "files": [
+      {
+        "name": "Hy-MT3-1.8B-Q4_K_M.gguf",
+        "size": 1348432160,
+        "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942",
+        "blob": "609c97c9a5e1d6682b3f1df34da1715999d6b60b"
+      }
+    ],
+    "original": "tencent/Hy-MT3-1.8B",
+    "model_date": "2026-11-17",
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+    "name": "Qwen3.5 · 0.8B  Q4_K_M",
+    "rev": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3.5",
+    "github": "https://github.com/Arnoldnuo/pagelens-models/releases/download/models-v3/",
+    "sources": [
+      "gh",
+      "hf",
+      "ms",
+      "mirror"
+    ],
+    "size": 532517120,
+    "ram": 3,
+    "scale": 0.8,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "layers": 24,
+    "kv_per_token": 12288,
+    "files": [
+      {
+        "name": "Qwen3.5-0.8B-Q4_K_M.gguf",
+        "size": 532517120,
+        "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+        "blob": "e18ef50218fda5a4e098093a4a4cedba10329693"
+      }
+    ],
+    "original": "Qwen/Qwen3.5-0.8B",
+    "model_date": "2026-02-28",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+        "rev": "88467eb7c8e3b6e7894c794f373050d4dbc6ae8a",
+        "files": [
+          {
+            "name": "Qwen3.5-0.8B-Q4_K_M.gguf",
+            "local": "Qwen3.5-0.8B-Q4_K_M.gguf",
+            "size": 532517120,
+            "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "name": "Qwen3.5 · 2B  Q4_K_M",
+    "rev": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3.5",
+    "github": "https://github.com/Arnoldnuo/pagelens-models/releases/download/models-v3/",
+    "sources": [
+      "gh",
+      "hf",
+      "ms",
+      "mirror"
+    ],
+    "size": 1280835840,
+    "ram": 4,
+    "scale": 2,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "layers": 24,
+    "kv_per_token": 12288,
+    "files": [
+      {
+        "name": "Qwen3.5-2B-Q4_K_M.gguf",
+        "size": 1280835840,
+        "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+        "blob": "2dd42a93d110e1a333c7464693e3c38b979a940e"
+      }
+    ],
+    "original": "Qwen/Qwen3.5-2B",
+    "model_date": "2026-02-28",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3.5-2B-GGUF",
+        "rev": "90057e31161eb95cc0bc1413c4f53b44de9b49c8",
+        "files": [
+          {
+            "name": "Qwen3.5-2B-Q4_K_M.gguf",
+            "local": "Qwen3.5-2B-Q4_K_M.gguf",
+            "size": 1280835840,
+            "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "ArchieJamDev/ItemSemanticLab-models#bge-m3-Q8_0",
+    "name": "BGE-M3 · 多语言  Q8_0",
+    "rev": "v1.0.0",
+    "license": "mit",
+    "project": "https://github.com/ArchieJamDev/ItemSemanticLab-models",
+    "github": "https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/download/v1.0.0/",
+    "sources": [
+      "gh"
+    ],
+    "size": 634553632,
+    "ram": 3,
+    "scale": 0.568,
+    "kind": "检索模型",
+    "family": "语义检索",
+    "layers": 24,
+    "kv_per_token": 0,
+    "files": [
+      {
+        "name": "bge-m3-Q8_0.gguf",
+        "size": 634553632,
+        "sha256": "ec864129e92689af43214ab64bbd4161d6733af22c0501bf7c22d41c2ea5a0df",
+        "blob": null
+      }
+    ],
+    "context": 2048,
+    "publisher": "ArchieJamDev/ItemSemanticLab-models",
+    "architecture": "bert",
+    "original": "BAAI/bge-m3",
+    "model_date": "2024-01-27",
+    "price_status": "free"
+  },
+  {
+    "repo": "ArchieJamDev/ItemSemanticLab-models#LaBSE-Q8_0",
+    "name": "LaBSE · 跨语言  Q8_0",
+    "rev": "v1.0.0",
+    "license": "apache-2.0",
+    "project": "https://github.com/ArchieJamDev/ItemSemanticLab-models",
+    "github": "https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/download/v1.0.0/",
+    "sources": [
+      "gh"
+    ],
+    "size": 512877792,
+    "ram": 3,
+    "scale": 0.47,
+    "kind": "检索模型",
+    "family": "语义检索",
+    "layers": 12,
+    "kv_per_token": 0,
+    "files": [
+      {
+        "name": "LaBSE-Q8_0.gguf",
+        "size": 512877792,
+        "sha256": "c381aefdde625f337d82d4b49ecb32ef532a1f205bafe9f25837aa55990cd9fe",
+        "blob": null
+      }
+    ],
+    "context": 512,
+    "publisher": "ArchieJamDev/ItemSemanticLab-models",
+    "architecture": "bert",
+    "original": "sentence-transformers/LaBSE",
+    "model_date": "2022-03-02",
+    "price_status": "free"
+  },
+  {
+    "repo": "ArchieJamDev/ItemSemanticLab-models#multilingual-e5-small-Q8_0",
+    "name": "E5 Small · 多语言  Q8_0",
+    "rev": "v1.0.0",
+    "license": "mit",
+    "project": "https://github.com/ArchieJamDev/ItemSemanticLab-models",
+    "github": "https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/download/v1.0.0/",
+    "sources": [
+      "gh"
+    ],
+    "size": 132440576,
+    "ram": 2,
+    "scale": 0.118,
+    "kind": "检索模型",
+    "family": "语义检索",
+    "layers": 12,
+    "kv_per_token": 0,
+    "files": [
+      {
+        "name": "multilingual-e5-small-Q8_0.gguf",
+        "size": 132440576,
+        "sha256": "c7ee8051558801010dbd24cac87008283e859c208741929651fff3ebe3b29425",
+        "blob": null
+      }
+    ],
+    "context": 512,
+    "publisher": "ArchieJamDev/ItemSemanticLab-models",
+    "architecture": "bert",
+    "original": "intfloat/multilingual-e5-small",
+    "model_date": "2023-06-30",
+    "price_status": "free"
+  },
+  {
+    "repo": "ArchieJamDev/ItemSemanticLab-models#paraphrase-multilingual-MiniLM-L12-v2-Q8_0",
+    "name": "MiniLM L12 · 多语言  Q8_0",
+    "rev": "v1.0.0",
+    "license": "apache-2.0",
+    "project": "https://github.com/ArchieJamDev/ItemSemanticLab-models",
+    "github": "https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/download/v1.0.0/",
+    "sources": [
+      "gh"
+    ],
+    "size": 131952832,
+    "ram": 2,
+    "scale": 0.118,
+    "kind": "检索模型",
+    "family": "语义检索",
+    "layers": 12,
+    "kv_per_token": 0,
+    "files": [
+      {
+        "name": "paraphrase-multilingual-MiniLM-L12-v2-Q8_0.gguf",
+        "size": 131952832,
+        "sha256": "21b4f925a0feddfab2245df81b801df6082efde572c084c30f6d5d8cdccda61f",
+        "blob": null
+      }
+    ],
+    "context": 512,
+    "publisher": "ArchieJamDev/ItemSemanticLab-models",
+    "architecture": "bert",
+    "original": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "model_date": "2022-03-02",
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/gemma-3-270m-it-GGUF",
+    "name": "Gemma 3 · 270M IT  Q8_0",
+    "rev": "c90975dbd40c0c7b275fefaae758c3415c906238",
+    "license": "gemma",
+    "project": "https://github.com/google-deepmind/gemma",
+    "github": "https://github.com/cdracars/gemma-3-270m-it-gguf-mirror/releases/download/upstream-d156a5159f2f79c1b1d53c7c1cc20f1ff28ab8d00f17a292620aad13399b9698/",
+    "sources": [
+      "gh",
+      "hf",
+      "ms",
+      "mirror"
+    ],
+    "size": 291546144,
+    "ram": 3,
+    "scale": 0.27,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "layers": 18,
+    "kv_per_token": 18432,
+    "files": [
+      {
+        "name": "gemma-3-270m-it-Q8_0.gguf",
+        "size": 291546144,
+        "sha256": "d156a5159f2f79c1b1d53c7c1cc20f1ff28ab8d00f17a292620aad13399b9698",
+        "blob": "62b8e731c3ca674ec531ccd46fa4452068c95b46"
+      }
+    ],
+    "original": "google/gemma-3-270m-it",
+    "model_date": "2025-07-30",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/gemma-3-270m-it-GGUF",
+        "rev": "fc59134500f2bddef82aa23be0245211b0c806dd",
+        "files": [
+          {
+            "name": "gemma-3-270m-it-Q8_0.gguf",
+            "local": "gemma-3-270m-it-Q8_0.gguf",
+            "size": 291546144,
+            "sha256": "d156a5159f2f79c1b1d53c7c1cc20f1ff28ab8d00f17a292620aad13399b9698"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "name": "Qwen4 · 35B-A3B  UD-Q4_K_M",
+    "rev": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen4",
+    "sources": [
+      "ms",
+      "mirror",
+      "hf"
+    ],
+    "size": 35184587040,
+    "ram": 36,
+    "scale": 35,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "architecture": "qwen4exp",
+    "layers": 41,
+    "kv_per_token": 22528,
+    "files": [
+      {
+        "name": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "size": 23664328800,
+        "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
+        "blob": "bb2091e0443984bb21d06ac1329fb9930e8e7120"
+      },
+      {
+        "name": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+        "size": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "blob": "d07a191ed24f98cdb0e28a92d46696ef5ffbcfa3"
+      }
+    ],
+    "original": "Qwen/Qwen4-35B-A3B",
+    "model_date": "2026-12-03",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "rev": "926874980b8daeb472a04dbf521236a97e0f2327",
+        "files": [
+          {
+            "name": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+            "local": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+            "size": 23664328800,
+            "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+          },
+          {
+            "name": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+            "local": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+            "size": 11520258240,
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3.8-27B-GGUF",
+    "name": "Qwen3.8 · 27B  UD-Q4_K_M",
+    "rev": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3.8",
+    "sources": [
+      "ms",
+      "mirror",
+      "hf"
+    ],
+    "size": 16564259744,
+    "ram": 19,
+    "scale": 27,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "architecture": "qwen35",
+    "layers": 65,
+    "kv_per_token": 69632,
+    "files": [
+      {
+        "name": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+        "size": 16564259744,
+        "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529",
+        "blob": "8fda9aaafb572d2d12ede317ea4da19a6afcdad6"
+      }
+    ],
+    "original": "Qwen/Qwen3.8-27B",
+    "model_date": "2026-08-05",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3.8-27B-GGUF",
+        "rev": "7cf492743b0ebab9b58f0a5dc04c7b810bf34d28",
+        "files": [
+          {
+            "name": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+            "local": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+            "size": 16564259744,
+            "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "name": "Qwen3.8 · Flash-Next  UD-Q4_K_XL",
+    "rev": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+    "license": "qwen-community-1.0",
+    "project": "https://github.com/QwenLM/Qwen3.8",
+    "sources": [
+      "ms",
+      "mirror",
+      "hf"
+    ],
+    "size": 111334654778,
+    "ram": 107,
+    "scale": 177,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "architecture": "qwen4exp",
+    "layers": 48,
+    "kv_per_token": 24576,
+    "files": [
+      {
+        "name": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf",
+        "size": 10946618,
+        "sha256": "acc44040f74d0e55fb89c3967056cce5dbda1bcc52e909c3ba6fc72b5e9c0858",
+        "blob": "5c98fa43766668a8a2d9f4418270bee7a60e4cc8"
+      },
+      {
+        "name": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf",
+        "size": 49720539552,
+        "sha256": "45792ae869072d8229384c51c7c73dd959e191505252b41dd71852d9746f5ce4",
+        "blob": "9eac9fb724cdb07507158095729c85f68eb77943"
+      },
+      {
+        "name": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf",
+        "size": 32803030176,
+        "sha256": "8c76e79d444b16a663d9c8db54e585ed3b1da13eebd2619c37b0c355da803c82",
+        "blob": "ca26bc5abd84a5534a7e7da170a9aa3dbff386c6"
+      },
+      {
+        "name": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf",
+        "size": 28800138432,
+        "sha256": "5de8b5dbf89409acc39468decafd4a4a95b13c29d88a14b0356107897829ec36",
+        "blob": "61c1709dcd86b81faa73591d9365057dab165b17"
+      }
+    ],
+    "original": "Qwen/Qwen3.8-Flash-Next",
+    "model_date": "2026-08-24",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3.8-Flash-Next-GGUF",
+        "rev": "081b4209302bb2003efc21c17e13275fdd3cf024",
+        "files": [
+          {
+            "name": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf",
+            "local": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf",
+            "size": 10946618,
+            "sha256": "acc44040f74d0e55fb89c3967056cce5dbda1bcc52e909c3ba6fc72b5e9c0858"
+          },
+          {
+            "name": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf",
+            "local": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf",
+            "size": 49720539552,
+            "sha256": "45792ae869072d8229384c51c7c73dd959e191505252b41dd71852d9746f5ce4"
+          },
+          {
+            "name": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf",
+            "local": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf",
+            "size": 32803030176,
+            "sha256": "8c76e79d444b16a663d9c8db54e585ed3b1da13eebd2619c37b0c355da803c82"
+          },
+          {
+            "name": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf",
+            "local": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf",
+            "size": 28800138432,
+            "sha256": "5de8b5dbf89409acc39468decafd4a4a95b13c29d88a14b0356107897829ec36"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3.6-27B-GGUF",
+    "name": "Qwen3.6 · 27B  Q4_K_M",
+    "rev": "82d411acf4a06cfb8d9b073a5211bf410bfc29bf",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3.8",
+    "sources": [
+      "ms",
+      "mirror",
+      "hf"
+    ],
+    "size": 16817244384,
+    "ram": 19,
+    "scale": 27,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "architecture": "qwen35",
+    "layers": 64,
+    "kv_per_token": 65536,
+    "files": [
+      {
+        "name": "Qwen3.6-27B-Q4_K_M.gguf",
+        "size": 16817244384,
+        "sha256": "5ed60d0af4650a854b1755bd392f9aef4872643dc25a254bc68043fa638392a0",
+        "blob": "f3015758f351abf31db20bf5cd92d598f3f415d9"
+      }
+    ],
+    "original": "Qwen/Qwen3.6-27B",
+    "model_date": "2026-04-21",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3.6-27B-GGUF",
+        "rev": "1f81c5f396418bd87631321d0e32ac86b7f13c11",
+        "files": [
+          {
+            "name": "Qwen3.6-27B-Q4_K_M.gguf",
+            "local": "Qwen3.6-27B-Q4_K_M.gguf",
+            "size": 16817244384,
+            "sha256": "5ed60d0af4650a854b1755bd392f9aef4872643dc25a254bc68043fa638392a0"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+    "name": "Qwen3.6 · 35B-A3B  UD-Q4_K_M",
+    "rev": "a483e9e6cbd595906af30beda3187c2663a1118c",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3.8",
+    "sources": [
+      "ms",
+      "mirror",
+      "hf"
+    ],
+    "size": 22134528992,
+    "ram": 24,
+    "scale": 35,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "architecture": "qwen35moe",
+    "layers": 40,
+    "kv_per_token": 20480,
+    "files": [
+      {
+        "name": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+        "size": 22134528992,
+        "sha256": "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61",
+        "blob": "c5100a3445ae71291c3c29f1e2e645744bbd04ca"
+      }
+    ],
+    "original": "Qwen/Qwen3.6-35B-A3B",
+    "model_date": "2026-04-15",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+        "rev": "dbb9111525a94e9f9301f3c5d0d09c6afb2fa5b8",
+        "files": [
+          {
+            "name": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+            "local": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+            "size": 22134528992,
+            "sha256": "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "name": "Qwen3.5 · 4B  Q4_K_M",
+    "rev": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3.8",
+    "sources": [
+      "ms",
+      "mirror",
+      "hf"
+    ],
+    "size": 2740937888,
+    "ram": 6,
+    "scale": 4,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "architecture": "qwen35",
+    "layers": 32,
+    "kv_per_token": 32768,
+    "files": [
+      {
+        "name": "Qwen3.5-4B-Q4_K_M.gguf",
+        "size": 2740937888,
+        "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "blob": "4ca59aa028e499c9351f394e844f5e27056e5846"
+      }
+    ],
+    "original": "Qwen/Qwen3.5-4B",
+    "model_date": "2026-02-27",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3.5-4B-GGUF",
+        "rev": "167b4afc359863325cb4164418c715421b4e9118",
+        "files": [
+          {
+            "name": "Qwen3.5-4B-Q4_K_M.gguf",
+            "local": "Qwen3.5-4B-Q4_K_M.gguf",
+            "size": 2740937888,
+            "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3.5-9B-GGUF",
+    "name": "Qwen3.5 · 9B  Q4_K_M",
+    "rev": "3885219b6810b007914f3a7950a8d1b469d598a5",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3.8",
+    "sources": [
+      "ms",
+      "mirror",
+      "hf"
+    ],
+    "size": 5680522464,
+    "ram": 9,
+    "scale": 9,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "architecture": "qwen35",
+    "layers": 32,
+    "kv_per_token": 32768,
+    "files": [
+      {
+        "name": "Qwen3.5-9B-Q4_K_M.gguf",
+        "size": 5680522464,
+        "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+        "blob": "111d9180ac190fcfea6f515887e3c1716ba1bba8"
+      }
+    ],
+    "original": "Qwen/Qwen3.5-9B",
+    "model_date": "2026-02-27",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3.5-9B-GGUF",
+        "rev": "ae90f0d1c1be2b9250b0ef68265615f6fe3c777b",
+        "files": [
+          {
+            "name": "Qwen3.5-9B-Q4_K_M.gguf",
+            "local": "Qwen3.5-9B-Q4_K_M.gguf",
+            "size": 5680522464,
+            "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3.5-27B-GGUF",
+    "name": "Qwen3.5 · 27B  Q4_K_M",
+    "rev": "3221f178a6b842d04f1fb42f1c413534adcc0a6a",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3.8",
+    "sources": [
+      "ms",
+      "mirror",
+      "hf"
+    ],
+    "size": 16740812704,
+    "ram": 19,
+    "scale": 27,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "architecture": "qwen35",
+    "layers": 64,
+    "kv_per_token": 65536,
+    "files": [
+      {
+        "name": "Qwen3.5-27B-Q4_K_M.gguf",
+        "size": 16740812704,
+        "sha256": "84b5f7f112156d63836a01a69dc3f11a6ba63b10a23b8ca7a7efaf52d5a2d806",
+        "blob": "a5fcb9c9d1338fa713660fc2a918be7347bff102"
+      }
+    ],
+    "original": "Qwen/Qwen3.5-27B",
+    "model_date": "2026-02-24",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3.5-27B-GGUF",
+        "rev": "ca3f523baabdf157f0f424069160c7ba61b39941",
+        "files": [
+          {
+            "name": "Qwen3.5-27B-Q4_K_M.gguf",
+            "local": "Qwen3.5-27B-Q4_K_M.gguf",
+            "size": 16740812704,
+            "sha256": "84b5f7f112156d63836a01a69dc3f11a6ba63b10a23b8ca7a7efaf52d5a2d806"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "unsloth/Qwen3.5-35B-A3B-GGUF",
+    "name": "Qwen3.5 · 35B-A3B  Q4_K_M",
+    "rev": "bc014a17be43adabd7066b7a86075ff935c6a4e2",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3.8",
+    "sources": [
+      "ms",
+      "mirror",
+      "hf"
+    ],
+    "size": 22016023168,
+    "ram": 24,
+    "scale": 35,
+    "kind": "对话模型",
+    "family": "日常对话",
+    "architecture": "qwen35moe",
+    "layers": 40,
+    "kv_per_token": 20480,
+    "files": [
+      {
+        "name": "Qwen3.5-35B-A3B-Q4_K_M.gguf",
+        "size": 22016023168,
+        "sha256": "3b46d1066bc91cc2d613e3bc22ce691dd77e6f0d33c9060690d24ce6de494375",
+        "blob": "d2fa89395d74a33c7eaca098397a37424e69b8d7"
+      }
+    ],
+    "original": "Qwen/Qwen3.5-35B-A3B",
+    "model_date": "2026-02-24",
+    "source_files": {
+      "ms": {
+        "repo": "unsloth/Qwen3.5-35B-A3B-GGUF",
+        "rev": "a38401783d30e58f1c42d4a12d8ced303275056c",
+        "files": [
+          {
+            "name": "Qwen3.5-35B-A3B-Q4_K_M.gguf",
+            "local": "Qwen3.5-35B-A3B-Q4_K_M.gguf",
+            "size": 22016023168,
+            "sha256": "3b46d1066bc91cc2d613e3bc22ce691dd77e6f0d33c9060690d24ce6de494375"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "ggml-org/embeddinggemma-2-GGUF",
+    "name": "EmbeddingGemma 2 · 文本  Q8_0",
+    "rev": "6ea3e3a309d12a4779cfda98b8c19800d2d5da71",
+    "license": "apache-2.0",
+    "project": "https://github.com/google-deepmind/gemma",
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "size": 309855456,
+    "ram": 3,
+    "scale": 0.271,
+    "kind": "检索模型",
+    "family": "语义检索",
+    "files": [
+      {
+        "name": "embeddinggemma-2-Q8_0.gguf",
+        "size": 309855456,
+        "sha256": "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135",
+        "blob": "12196c82b20297b6b04b22e9727cedef6eb4861e"
+      }
+    ],
+    "original": "google/embeddinggemma-2",
+    "model_date": "2026-09-14",
+    "architecture": "gemma-embedding2",
+    "layers": 24,
+    "kv_per_token": 1179648,
+    "context": 2048,
+    "source_files": {
+      "ms": {
+        "repo": "ggml-org/embeddinggemma-2-GGUF",
+        "rev": "ccfaaf482db54c98ba5a8ede1f02a206757a5c6c",
+        "files": [
+          {
+            "name": "embeddinggemma-2-Q8_0.gguf",
+            "local": "embeddinggemma-2-Q8_0.gguf",
+            "size": 309855456,
+            "sha256": "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "ggml-org/embeddinggemma-300M-GGUF",
+    "name": "EmbeddingGemma · 300M  Q8_0",
+    "rev": "0f741b5a6585bd53aeb15cd1372c56f2a0f65e12",
+    "license": "gemma",
+    "project": "https://github.com/google-deepmind/gemma",
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "size": 333590944,
+    "ram": 3,
+    "scale": 0.308,
+    "kind": "检索模型",
+    "family": "语义检索",
+    "files": [
+      {
+        "name": "embeddinggemma-300M-Q8_0.gguf",
+        "size": 333590944,
+        "sha256": "b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63",
+        "blob": "348a491efd217d3af9bbded8890b3dc4f6ba6092"
+      }
+    ],
+    "original": "google/embeddinggemma-300m",
+    "model_date": "2025-07-17",
+    "architecture": "gemma-embedding",
+    "layers": 24,
+    "kv_per_token": 24576,
+    "context": 2048,
+    "source_files": {
+      "ms": {
+        "repo": "ggml-org/embeddinggemma-300M-GGUF",
+        "rev": "e2fab2963ac0943b1dc320cf0e267bd0e06e2e97",
+        "files": [
+          {
+            "name": "embeddinggemma-300M-Q8_0.gguf",
+            "local": "embeddinggemma-300M-Q8_0.gguf",
+            "size": 333590944,
+            "sha256": "b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "jinaai/jina-embeddings-v5-text-nano-retrieval-GGUF",
+    "name": "Jina Embeddings v5 · Nano  Q8_0",
+    "rev": "59cfaceeeb7d738c404659435af4c0da74d06c96",
+    "license": "cc-by-nc-4.0",
+    "project": "https://github.com/ggml-org/llama.cpp",
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "size": 232883776,
+    "ram": 3,
+    "scale": 0.212,
+    "kind": "检索模型",
+    "family": "语义检索",
+    "files": [
+      {
+        "name": "v5-nano-retrieval-Q8_0.gguf",
+        "size": 232883776,
+        "sha256": "86b6e6279e9b9e71389f02a082764a2ac2b15a50e37482c26f98d69092f12442",
+        "blob": "299f7dc6ef14e86c845261d18644e2deb54bedc1"
+      }
+    ],
+    "original": "jinaai/jina-embeddings-v5-text-nano-retrieval",
+    "model_date": "2026-02-10",
+    "architecture": "eurobert",
+    "layers": 12,
+    "kv_per_token": 0,
+    "context": 2048,
+    "source_files": {
+      "ms": {
+        "repo": "jinaai/jina-embeddings-v5-text-nano-retrieval-GGUF",
+        "rev": "9a78c387a2735289ec0df0fd6adf21e124a8b38f",
+        "files": [
+          {
+            "name": "v5-nano-retrieval-Q8_0.gguf",
+            "local": "v5-nano-retrieval-Q8_0.gguf",
+            "size": 232883776,
+            "sha256": "86b6e6279e9b9e71389f02a082764a2ac2b15a50e37482c26f98d69092f12442"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "jinaai/jina-embeddings-v5-text-small-retrieval-GGUF",
+    "name": "Jina Embeddings v5 · Small  Q8_0",
+    "rev": "78b0ebcb4c870fdfef409e578b65288b49a4fa90",
+    "license": "cc-by-nc-4.0",
+    "project": "https://github.com/ggml-org/llama.cpp",
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "size": 639447424,
+    "ram": 3,
+    "scale": 0.596,
+    "kind": "检索模型",
+    "family": "语义检索",
+    "files": [
+      {
+        "name": "v5-small-retrieval-Q8_0.gguf",
+        "size": 639447424,
+        "sha256": "b759677362414e664160ffb017fbc74c300feaa4ad4085f69f2cc1bfa12ccb71",
+        "blob": "1e232d3932b76d14b92bf8704094de0e84a1806d"
+      }
+    ],
+    "original": "jinaai/jina-embeddings-v5-text-small-retrieval",
+    "model_date": "2026-02-05",
+    "architecture": "qwen3",
+    "layers": 28,
+    "kv_per_token": 114688,
+    "context": 2048,
+    "source_files": {
+      "ms": {
+        "repo": "jinaai/jina-embeddings-v5-text-small-retrieval-GGUF",
+        "rev": "df181e2f6253a2fa21cdf346ddfe999c61476e86",
+        "files": [
+          {
+            "name": "v5-small-retrieval-Q8_0.gguf",
+            "local": "v5-small-retrieval-Q8_0.gguf",
+            "size": 639447424,
+            "sha256": "b759677362414e664160ffb017fbc74c300feaa4ad4085f69f2cc1bfa12ccb71"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "nomic-ai/nomic-embed-text-v2-moe-GGUF",
+    "name": "Nomic Embed v2 · MoE  Q8_0",
+    "rev": "ffbcf4c99e5d617dda10ec8c0e9f75754b0cbb80",
+    "license": "apache-2.0",
+    "project": "https://github.com/ggml-org/llama.cpp",
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "size": 512225120,
+    "ram": 3,
+    "scale": 0.475,
+    "kind": "检索模型",
+    "family": "语义检索",
+    "files": [
+      {
+        "name": "nomic-embed-text-v2-moe.Q8_0.gguf",
+        "size": 512225120,
+        "sha256": "06e7a7e594a26985523c18383aba4aad39fe6e14f08ffc6ab5b554e1ccdc3cff",
+        "blob": "83add60e9da928043446de573954e1a5a747c1a6"
+      }
+    ],
+    "original": "nomic-ai/nomic-embed-text-v2-moe",
+    "model_date": "2025-02-07",
+    "architecture": "nomic-bert-moe",
+    "layers": 12,
+    "kv_per_token": 0,
+    "context": 512,
+    "price_status": "free"
+  },
+  {
+    "repo": "Mungert/Qwen3-Reranker-8B-GGUF",
+    "name": "Qwen3 Reranker · 8B  Q8_0",
+    "rev": "fb4e6db0e58b2f236672e5eba58823de3af43d68",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3-Embedding",
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "size": 8707188480,
+    "ram": 11,
+    "scale": 8.189,
+    "kind": "排序模型",
+    "family": "结果重排",
+    "files": [
+      {
+        "name": "Qwen3-Reranker-8B-q8_0.gguf",
+        "size": 8707188480,
+        "sha256": "5ba55a19e8fa6b1219edcb06416447cb0cf749c38cb2723e9a2807db2df51a9e",
+        "blob": "3b395c937d53e036ddcba796b9c4f9a26e8ea1de"
+      }
+    ],
+    "original": "Qwen/Qwen3-Reranker-8B",
+    "model_date": "2025-05-29",
+    "architecture": "qwen3",
+    "layers": 36,
+    "kv_per_token": 147456,
+    "context": 2048,
+    "source_files": {
+      "ms": {
+        "repo": "Mungert/Qwen3-Reranker-8B-GGUF",
+        "rev": "aaf548f376ab8d5e199b45e4e5c593e8caee743a",
+        "files": [
+          {
+            "name": "Qwen3-Reranker-8B-q8_0.gguf",
+            "local": "Qwen3-Reranker-8B-q8_0.gguf",
+            "size": 8707188480,
+            "sha256": "5ba55a19e8fa6b1219edcb06416447cb0cf749c38cb2723e9a2807db2df51a9e"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "gpustack/bge-reranker-v2-m3-GGUF",
+    "name": "BGE Reranker v2 · M3  Q8_0",
+    "rev": "3093af03b1a635e67b084b1d8c03c5f5e020fd05",
+    "license": "apache-2.0",
+    "project": "https://github.com/FlagOpen/FlagEmbedding",
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "size": 635676416,
+    "ram": 3,
+    "scale": 0.568,
+    "kind": "排序模型",
+    "family": "结果重排",
+    "files": [
+      {
+        "name": "bge-reranker-v2-m3-Q8_0.gguf",
+        "size": 635676416,
+        "sha256": "a43c7c9b11a4c1517e5bf95151960e1621d1b72f7a493364b01e386cf1aaa1d3",
+        "blob": "5c6430dabb2603bc663c83b43ace5900c19c0d82"
+      }
+    ],
+    "original": "BAAI/bge-reranker-v2-m3",
+    "model_date": "2024-03-15",
+    "architecture": "bert",
+    "layers": 24,
+    "kv_per_token": 0,
+    "context": 2048,
+    "source_files": {
+      "ms": {
+        "repo": "gpustack/bge-reranker-v2-m3-GGUF",
+        "rev": "ee922fb06dd877ddf5019d0fa366072a7be36b16",
+        "files": [
+          {
+            "name": "bge-reranker-v2-m3-Q8_0.gguf",
+            "local": "bge-reranker-v2-m3-Q8_0.gguf",
+            "size": 635676416,
+            "sha256": "a43c7c9b11a4c1517e5bf95151960e1621d1b72f7a493364b01e386cf1aaa1d3"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "name": "Qwen3 TTS · 1.7B VoiceDesign",
+    "rev": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3-TTS",
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "size": 4520159099,
+    "ram": 16,
+    "scale": 1.7,
+    "kind": "文字转语音",
+    "family": "语音合成",
+    "files": [
+      {
+        "name": "config.json",
+        "size": 4421,
+        "sha256": null,
+        "blob": "2c2c027c574a85c0d5a5d48e3cfed1a8a051ff9d"
+      },
+      {
+        "name": "generation_config.json",
+        "size": 245,
+        "sha256": null,
+        "blob": "1872b16d4535564abf2db5d6debe6cddd82b7f2e"
+      },
+      {
+        "name": "merges.txt",
+        "size": 1671839,
+        "sha256": null,
+        "blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      },
+      {
+        "name": "model.safetensors",
+        "size": 3833402552,
+        "sha256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522",
+        "blob": "efa387326985d203594f4b672e25f973525f377c"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 127,
+        "sha256": null,
+        "blob": "0525dd953bb9241912f7147666f0d535165d5d4f"
+      },
+      {
+        "name": "speech_tokenizer/config.json",
+        "size": 2336,
+        "sha256": null,
+        "blob": "06cc8dc4c5ec8a1929086b71b98c313020d9268b"
+      },
+      {
+        "name": "speech_tokenizer/configuration.json",
+        "size": 76,
+        "sha256": null,
+        "blob": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd"
+      },
+      {
+        "name": "speech_tokenizer/model.safetensors",
+        "size": 682293092,
+        "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+        "blob": "026d66bfb5d730dcfd56450c5e9e51b3ef4e0712"
+      },
+      {
+        "name": "speech_tokenizer/preprocessor_config.json",
+        "size": 234,
+        "sha256": null,
+        "blob": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size": 7344,
+        "sha256": null,
+        "blob": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7"
+      },
+      {
+        "name": "vocab.json",
+        "size": 2776833,
+        "sha256": null,
+        "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    ],
+    "original": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "model_date": "2026-01-21",
+    "source_files": {
+      "ms": {
+        "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "rev": "8dd530dbed7fda907a15ac48d7f78742cc90a065",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 4421,
+            "sha256": "aecd2cc4c1fe9edef1cb7ca7c401685a43879ad43f3f9e883f1c6760b61731e0",
+            "blob": "2c2c027c574a85c0d5a5d48e3cfed1a8a051ff9d"
+          },
+          {
+            "name": "generation_config.json",
+            "local": "generation_config.json",
+            "size": 245,
+            "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+            "blob": "1872b16d4535564abf2db5d6debe6cddd82b7f2e"
+          },
+          {
+            "name": "merges.txt",
+            "local": "merges.txt",
+            "size": 1671839,
+            "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+            "blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+          },
+          {
+            "name": "model.safetensors",
+            "local": "model.safetensors",
+            "size": 3833402552,
+            "sha256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522"
+          },
+          {
+            "name": "preprocessor_config.json",
+            "local": "preprocessor_config.json",
+            "size": 127,
+            "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119",
+            "blob": "0525dd953bb9241912f7147666f0d535165d5d4f"
+          },
+          {
+            "name": "speech_tokenizer/config.json",
+            "local": "speech_tokenizer/config.json",
+            "size": 2336,
+            "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+            "blob": "06cc8dc4c5ec8a1929086b71b98c313020d9268b"
+          },
+          {
+            "name": "speech_tokenizer/configuration.json",
+            "local": "speech_tokenizer/configuration.json",
+            "size": 76,
+            "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+            "blob": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd"
+          },
+          {
+            "name": "speech_tokenizer/model.safetensors",
+            "local": "speech_tokenizer/model.safetensors",
+            "size": 682293092,
+            "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+          },
+          {
+            "name": "speech_tokenizer/preprocessor_config.json",
+            "local": "speech_tokenizer/preprocessor_config.json",
+            "size": 234,
+            "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb",
+            "blob": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "local": "tokenizer_config.json",
+            "size": 7344,
+            "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+            "blob": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7"
+          },
+          {
+            "name": "vocab.json",
+            "local": "vocab.json",
+            "size": 2776833,
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "Systran/faster-whisper-large-v3",
+    "name": "Whisper · Large v3 多语言",
+    "rev": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "license": "mit",
+    "project": "https://github.com/SYSTRAN/faster-whisper",
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "size": 3090835702,
+    "ram": 8,
+    "scale": 6,
+    "kind": "语音转文字",
+    "family": "语音识别",
+    "files": [
+      {
+        "name": "config.json",
+        "size": 2394,
+        "sha256": null,
+        "blob": "75336feae814999bae6ccccdecf177639ffc6f9d"
+      },
+      {
+        "name": "model.bin",
+        "size": 3087284237,
+        "sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1",
+        "blob": "e91bbba72de41ca3cdc9a656b17aa9407c7e85b6"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 340,
+        "sha256": null,
+        "blob": "931c77a740890c46365c7ae0c9d350ba3cca908f"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2480617,
+        "sha256": null,
+        "blob": "3a5e2ba63acdcac9a19ba56cf9bd27f185bfff61"
+      },
+      {
+        "name": "vocabulary.json",
+        "size": 1068114,
+        "sha256": null,
+        "blob": "0adcd01e7c237205d593b707e66dd5d7bc785d2d"
+      }
+    ],
+    "original": "openai/whisper-large-v3",
+    "model_date": "2023-11-07",
+    "source_files": {
+      "ms": {
+        "repo": "Systran/faster-whisper-large-v3",
+        "rev": "fb999d399593f8d6ac57a40cd2d036a43b489721",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 2394,
+            "sha256": "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9",
+            "blob": "75336feae814999bae6ccccdecf177639ffc6f9d"
+          },
+          {
+            "name": "model.bin",
+            "local": "model.bin",
+            "size": 3087284237,
+            "sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1"
+          },
+          {
+            "name": "preprocessor_config.json",
+            "local": "preprocessor_config.json",
+            "size": 340,
+            "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+            "blob": "931c77a740890c46365c7ae0c9d350ba3cca908f"
+          },
+          {
+            "name": "tokenizer.json",
+            "local": "tokenizer.json",
+            "size": 2480617,
+            "sha256": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+            "blob": "3a5e2ba63acdcac9a19ba56cf9bd27f185bfff61"
+          },
+          {
+            "name": "vocabulary.json",
+            "local": "vocabulary.json",
+            "size": 1068114,
+            "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+            "blob": "0adcd01e7c237205d593b707e66dd5d7bc785d2d"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "dropbox-dash/faster-whisper-large-v3-turbo",
+    "name": "Whisper · Large v3 Turbo 多语言",
+    "rev": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+    "license": "mit",
+    "project": "https://github.com/SYSTRAN/faster-whisper",
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "size": 1621665983,
+    "ram": 8,
+    "scale": 5,
+    "kind": "语音转文字",
+    "family": "语音识别",
+    "files": [
+      {
+        "name": "config.json",
+        "size": 2263,
+        "sha256": null,
+        "blob": "0351d1d6870005e865747b781b5d7c23ea0459cd"
+      },
+      {
+        "name": "model.bin",
+        "size": 1617884929,
+        "sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+        "blob": "c849f26401bf079fdea48ac9f7461fdff2e743ea"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 340,
+        "sha256": null,
+        "blob": "931c77a740890c46365c7ae0c9d350ba3cca908f"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2710337,
+        "sha256": null,
+        "blob": "17456db595adc78a973f97d69d8cb50bc87c0b1c"
+      },
+      {
+        "name": "vocabulary.json",
+        "size": 1068114,
+        "sha256": null,
+        "blob": "0adcd01e7c237205d593b707e66dd5d7bc785d2d"
+      }
+    ],
+    "original": "openai/whisper-large-v3-turbo",
+    "model_date": "2024-10-01"
+  },
+  {
+    "repo": "Systran/faster-distil-whisper-large-v3",
+    "name": "Distil Whisper · Large v3 英文",
+    "rev": "c3058b475261292e64a0412df1d2681c06260fab",
+    "license": "mit",
+    "project": "https://github.com/SYSTRAN/faster-whisper",
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "size": 1516479628,
+    "ram": 8,
+    "scale": 5,
+    "kind": "语音转文字",
+    "family": "语音识别",
+    "files": [
+      {
+        "name": "config.json",
+        "size": 2690,
+        "sha256": null,
+        "blob": "499468d516090aee836412556ca759be4e9e73f7"
+      },
+      {
+        "name": "model.bin",
+        "size": 1512927867,
+        "sha256": "b79368e19b6623813609431a6e5ee309a71506701ebc49fd7820e692dec7c5f5",
+        "blob": "64f5c58aaa5f9e7b841a6b3e763fc3abb8d2ba49"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 340,
+        "sha256": null,
+        "blob": "931c77a740890c46365c7ae0c9d350ba3cca908f"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2480617,
+        "sha256": null,
+        "blob": "3a5e2ba63acdcac9a19ba56cf9bd27f185bfff61"
+      },
+      {
+        "name": "vocabulary.json",
+        "size": 1068114,
+        "sha256": null,
+        "blob": "0adcd01e7c237205d593b707e66dd5d7bc785d2d"
+      }
+    ],
+    "original": "distil-whisper/distil-large-v3",
+    "model_date": "2024-03-21",
+    "source_files": {
+      "ms": {
+        "repo": "Systran/faster-distil-whisper-large-v3",
+        "rev": "3e48e961c58d944c3563e6c0090c5102d19b7125",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 2690,
+            "sha256": "90c55f775cc4e0bb17293d0bf12f96557a486f20dea886fabd8e6075a3588b21",
+            "blob": "499468d516090aee836412556ca759be4e9e73f7"
+          },
+          {
+            "name": "model.bin",
+            "local": "model.bin",
+            "size": 1512927867,
+            "sha256": "b79368e19b6623813609431a6e5ee309a71506701ebc49fd7820e692dec7c5f5"
+          },
+          {
+            "name": "preprocessor_config.json",
+            "local": "preprocessor_config.json",
+            "size": 340,
+            "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+            "blob": "931c77a740890c46365c7ae0c9d350ba3cca908f"
+          },
+          {
+            "name": "tokenizer.json",
+            "local": "tokenizer.json",
+            "size": 2480617,
+            "sha256": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+            "blob": "3a5e2ba63acdcac9a19ba56cf9bd27f185bfff61"
+          },
+          {
+            "name": "vocabulary.json",
+            "local": "vocabulary.json",
+            "size": 1068114,
+            "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+            "blob": "0adcd01e7c237205d593b707e66dd5d7bc785d2d"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "mradermacher/Qwen3-VL-Reranker-2B-GGUF",
+    "name": "Qwen3 VL Reranker · 2B 文本  Q8_0",
+    "rev": "d80d1e37a08985dffa6062986619c73d02015bed",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3-Embedding",
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "size": 1834428256,
+    "ram": 4,
+    "scale": 1.721,
+    "kind": "排序模型",
+    "family": "结果重排",
+    "files": [
+      {
+        "name": "Qwen3-VL-Reranker-2B.Q8_0.gguf",
+        "size": 1834428256,
+        "sha256": "f237a076d3aeb1470816f524bff337d1a7aaa9c4760de2a78c227506db1b70b6",
+        "blob": "82ee1a33fb164b0b8ad98c8449933e2b87b5bd7c"
+      }
+    ],
+    "original": "Qwen/Qwen3-VL-Reranker-2B",
+    "model_date": "2026-01-07",
+    "architecture": "qwen3vl",
+    "layers": 28,
+    "kv_per_token": 114688,
+    "context": 2048
+  },
+  {
+    "repo": "mradermacher/Qwen3-VL-Embedding-2B-GGUF",
+    "name": "Qwen3 VL Embedding · 2B 文本  Q8_0",
+    "rev": "ac21c8784ed86e50391e32ed945f21e42140b1f6",
+    "license": "apache-2.0",
+    "project": "https://github.com/QwenLM/Qwen3-Embedding",
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "size": 1834428576,
+    "ram": 4,
+    "scale": 1.721,
+    "kind": "检索模型",
+    "family": "语义检索",
+    "files": [
+      {
+        "name": "Qwen3-VL-Embedding-2B.Q8_0.gguf",
+        "size": 1834428576,
+        "sha256": "26fadde153b2266d244de4752c2dcba35be78872bdeeb005390b74689d45d851",
+        "blob": "c8374dda525a826ec25e5fd1864cc8319d4ab66c"
+      }
+    ],
+    "original": "Qwen/Qwen3-VL-Embedding-2B",
+    "model_date": "2026-01-07",
+    "architecture": "qwen3vl",
+    "layers": 28,
+    "kv_per_token": 114688,
+    "context": 2048
+  },
+  {
+    "repo": "Zoont/faster-whisper-large-v3-turbo-int8-ct2",
+    "name": "Whisper · Large v3 Turbo INT8",
+    "rev": "846f74797293e5f605d509a6ab5395a1f2f2874e",
+    "license": "mit",
+    "project": "https://github.com/SYSTRAN/faster-whisper",
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "size": 817887676,
+    "ram": 8,
+    "scale": 5,
+    "kind": "语音转文字",
+    "family": "语音识别",
+    "files": [
+      {
+        "name": "config.json",
+        "size": 2487,
+        "sha256": null,
+        "blob": "b5e724a376adfa3963f10311fa3d6697f3fe08b4"
+      },
+      {
+        "name": "model.bin",
+        "size": 814054531,
+        "sha256": "7482f978f9493b93b3d0bf68a148a1a62ca02547e8ee981358ff8ef2de8a9418",
+        "blob": "02a76c4a483e72408c9b57da2fb57d7e30417915"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 340,
+        "sha256": null,
+        "blob": "931c77a740890c46365c7ae0c9d350ba3cca908f"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2710337,
+        "sha256": null,
+        "blob": "17456db595adc78a973f97d69d8cb50bc87c0b1c"
+      },
+      {
+        "name": "vocabulary.json",
+        "size": 1119981,
+        "sha256": null,
+        "blob": "3cf6cc295d51a207eef72bbc43cbf24c1fa80630"
+      }
+    ],
+    "original": "openai/whisper-large-v3-turbo",
+    "model_date": "2024-10-01"
+  },
+  {
+    "repo": "wolfofbackstreet/faster-whisper-belle-whisper-large-v3-turbo-zh-ct2-int8",
+    "name": "Belle Whisper · Turbo 中文 INT8",
+    "rev": "ef9ab19499832591c015da632b9848c7edfaea64",
+    "license": "apache-2.0",
+    "project": "https://github.com/SYSTRAN/faster-whisper",
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "size": 817835585,
+    "ram": 8,
+    "scale": 5,
+    "kind": "语音转文字",
+    "family": "语音识别",
+    "files": [
+      {
+        "name": "config.json",
+        "size": 2263,
+        "sha256": null,
+        "blob": "0351d1d6870005e865747b781b5d7c23ea0459cd"
+      },
+      {
+        "name": "model.bin",
+        "size": 814054531,
+        "sha256": "253003e78a1f71b07e000c087702f2463809bfde49944150e817608d422fc1b3",
+        "blob": "9291917d74c2f3215951ab8a559ac70c89d7ea52"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 340,
+        "sha256": null,
+        "blob": "931c77a740890c46365c7ae0c9d350ba3cca908f"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2710337,
+        "sha256": null,
+        "blob": "17456db595adc78a973f97d69d8cb50bc87c0b1c"
+      },
+      {
+        "name": "vocabulary.json",
+        "size": 1068114,
+        "sha256": null,
+        "blob": "0adcd01e7c237205d593b707e66dd5d7bc785d2d"
+      }
+    ],
+    "original": "BELLE-2/Belle-whisper-large-v3-turbo-zh",
+    "model_date": "2024-10-14"
+  },
+  {
+    "repo": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "rev": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "license": "mit",
+    "name": "MiniLMv2 · 多语意图",
+    "kind": "判断模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 1032,
+        "sha256": null,
+        "blob": "43a6b699feac31f6eda6b77d6d605e7b4ebdb86e"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 17082758,
+        "sha256": "098c131bb4423163db239755e309facaa6850059f850f9f3d88a78344a4b631c",
+        "blob": "d7048a3ec8fc3377864ada37c0f9bb25a260489f"
+      },
+      {
+        "name": "onnx/model.onnx",
+        "size": 428127016,
+        "sha256": "79f8cda2b1230585a95ea0514a6f1bd21c5c986ba0529bb3261213a3e195fa6e",
+        "blob": "01f59044aeafecc3e70ea01dadd528f1484fc72c",
+        "local": "model.onnx"
+      }
+    ],
+    "size": 445210806,
+    "project": "https://github.com/MoritzLaurer/zeroshot-classifier",
+    "engine_project": false,
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "family": "意图识别",
+    "scale": 0.107,
+    "original": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "model_date": "2023-02-11",
+    "judge_mode": "choice",
+    "judge_lang": "multi"
+  },
+  {
+    "repo": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "rev": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+    "license": "mit",
+    "name": "mDeBERTa v3 · 多语分类",
+    "kind": "判断模型",
+    "ram": 4,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 1066,
+        "sha256": null,
+        "blob": "25b875998a15441ca06ee6d96b4cae362514549d"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 16331396,
+        "sha256": "3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810",
+        "blob": "d9309823eec8ae036e11b6179cb91030323e0bff"
+      },
+      {
+        "name": "onnx/model_quantized.onnx",
+        "size": 338679133,
+        "sha256": "27c39e884c14b03cf46cfc5485971b6db70ff330220d93dfe729c63fde43af0e",
+        "blob": "482be817dc4fa28749ab27739a6f6b0d4d794fa4",
+        "local": "model_quantized.onnx"
+      }
+    ],
+    "size": 355011595,
+    "project": "https://github.com/MoritzLaurer/zeroshot-classifier",
+    "engine_project": false,
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "family": "文本分类",
+    "scale": 0.279,
+    "original": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "model_date": "2022-03-02",
+    "judge_mode": "choice",
+    "judge_lang": "multi"
+  },
+  {
+    "repo": "Horizon-Labs/multilingual-zeroshot-small",
+    "rev": "414e20d3dcea7913b217342cb7913bfde65a6537",
+    "license": "apache-2.0",
+    "name": "Horizon · 多语分流 / 英文标签",
+    "kind": "判断模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 2053,
+        "sha256": null,
+        "blob": "218f4d0de1fdab975e2fb66733d2ddb65c1a0fd8"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 34363287,
+        "sha256": "aebee76d0312011b0d73b08a255d4d11d25c83e9639324870c7b916ea102e13e",
+        "blob": "efef7901225f19db0638cd70131ed6ce683658f5"
+      },
+      {
+        "name": "onnx/model_quantized.onnx",
+        "size": 268409234,
+        "sha256": "0ac394942a086fb1c02beb0fde0357bf7f3bd739ca07af7fa6c9fa11c9c05512",
+        "blob": "a23be31ff39d3ca4193be4376d2f93440d5a1611",
+        "local": "model_quantized.onnx"
+      }
+    ],
+    "size": 302774574,
+    "project": "https://github.com/microsoft/onnxruntime",
+    "engine_project": true,
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "family": "模型路由",
+    "scale": 0.14,
+    "original": "Horizon-Labs/multilingual-zeroshot-small",
+    "model_date": "2026-09-25",
+    "judge_mode": "choice",
+    "judge_lang": "en_label"
+  },
+  {
+    "repo": "MoritzLaurer/xtremedistil-l6-h256-zeroshot-v1.1-all-33",
+    "rev": "c07f66d9cbf781191bee66edfe8ad7856f045781",
+    "license": "mit",
+    "name": "XtremeDistil · 英文轻量",
+    "kind": "判断模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 882,
+        "sha256": null,
+        "blob": "588f8414c15c86beef9bb8c4457988ec6730623a"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 711396,
+        "sha256": null,
+        "blob": "688882a79f44442ddc1f60d70334a7ff5df0fb47"
+      },
+      {
+        "name": "onnx/model_quantized.onnx",
+        "size": 13114198,
+        "sha256": "534df3a88f340b6d5f3ebf31d522b2aa03520b70bd9291ab0724cf15d7b28001",
+        "blob": "5fd163928dafd027305cf8dcda1dd35027404932",
+        "local": "model_quantized.onnx"
+      }
+    ],
+    "size": 13826476,
+    "project": "https://github.com/MoritzLaurer/zeroshot-classifier",
+    "engine_project": false,
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "family": "意图识别",
+    "scale": 0.013,
+    "original": "MoritzLaurer/xtremedistil-l6-h256-zeroshot-v1.1-all-33",
+    "model_date": "2024-01-10",
+    "judge_mode": "choice",
+    "judge_lang": "en"
+  },
+  {
+    "repo": "onnx-community/ModernBERT-large-zeroshot-v2.0-ONNX",
+    "rev": "ec09d6340e9f131ccca60fbd833668504cfc7230",
+    "license": "apache-2.0",
+    "name": "ModernBERT Large · 英文分类",
+    "kind": "判断模型",
+    "ram": 4,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 1555,
+        "sha256": null,
+        "blob": "fac9226cb8e8997ba0c487727312703c75f5f9bb"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 3583228,
+        "sha256": null,
+        "blob": "2f4d8583e507b7466d2490e2d6c045647a822698"
+      },
+      {
+        "name": "onnx/model_quantized.onnx",
+        "size": 398075888,
+        "sha256": "7604c7e4e3b096c1c0fcf57622ffa9bfbbe26fb5c1f3a4369bcbf399197e4a52",
+        "blob": "6142a012222a97a028164f1973a5f042e83c8df5",
+        "local": "model_quantized.onnx"
+      }
+    ],
+    "size": 401660671,
+    "project": "https://github.com/MoritzLaurer/zeroshot-classifier",
+    "engine_project": false,
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "family": "文本分类",
+    "scale": 0.395,
+    "original": "MoritzLaurer/ModernBERT-large-zeroshot-v2.0",
+    "model_date": "2024-12-27",
+    "judge_mode": "choice",
+    "judge_lang": "en",
+    "source_files": {
+      "ms": {
+        "repo": "onnx-community/ModernBERT-large-zeroshot-v2.0-ONNX",
+        "rev": "f05322928f0f0ea112d645ddf6939ebaec68d2bb",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 1555,
+            "sha256": "a0d3db5802168da0c0ac1a9b6428859932c51a5e729e79915a1ed87c1adaa10a",
+            "blob": "fac9226cb8e8997ba0c487727312703c75f5f9bb"
+          },
+          {
+            "name": "tokenizer.json",
+            "local": "tokenizer.json",
+            "size": 3583228,
+            "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+            "blob": "2f4d8583e507b7466d2490e2d6c045647a822698"
+          },
+          {
+            "name": "onnx/model_quantized.onnx",
+            "local": "model_quantized.onnx",
+            "size": 398075888,
+            "sha256": "7604c7e4e3b096c1c0fcf57622ffa9bfbbe26fb5c1f3a4369bcbf399197e4a52"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "onnx-community/multilingual-sentiment-analysis-ONNX",
+    "rev": "e7d38038c1188f43fa0d62aef03763c528f5ebb3",
+    "license": "cc-by-nc-4.0",
+    "name": "Tabularis · 多语五档情绪",
+    "kind": "判断模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 957,
+        "sha256": null,
+        "blob": "21e5139dec8df0ac88bef94aba3c3060f1fde9e1"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2919362,
+        "sha256": null,
+        "blob": "21f54a4b56685f29358f3a8de1f5b8d827357d07"
+      },
+      {
+        "name": "onnx/model_quantized.onnx",
+        "size": 135910679,
+        "sha256": "784e6a66d56f29317c1268e2bc367b0b4c7d23aed10c5212ef06134c7f76d74f",
+        "blob": "e2296b2566a0b9032fd3ce5079f7343323c2b115",
+        "local": "model_quantized.onnx"
+      }
+    ],
+    "size": 138830998,
+    "project": "https://github.com/microsoft/onnxruntime",
+    "engine_project": true,
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "family": "情绪识别",
+    "scale": 0.135,
+    "original": "tabularisai/multilingual-sentiment-analysis",
+    "model_date": "2024-12-07",
+    "judge_mode": "fixed",
+    "judge_lang": "multi",
+    "source_files": {
+      "ms": {
+        "repo": "onnx-community/multilingual-sentiment-analysis-ONNX",
+        "rev": "e8159ada239586324b0f5241eea915a481c1f6a3",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 957,
+            "sha256": "1cea36cec2455b05b73012857046af3b8929ecc076432eea9f6428aaf2aa297e",
+            "blob": "21e5139dec8df0ac88bef94aba3c3060f1fde9e1"
+          },
+          {
+            "name": "tokenizer.json",
+            "local": "tokenizer.json",
+            "size": 2919362,
+            "sha256": "bf1b59b7b11c95f194f51708d918eea378e09d05f84c0e1656dc5180e8117088",
+            "blob": "21f54a4b56685f29358f3a8de1f5b8d827357d07"
+          },
+          {
+            "name": "onnx/model_quantized.onnx",
+            "local": "model_quantized.onnx",
+            "size": 135910679,
+            "sha256": "784e6a66d56f29317c1268e2bc367b0b4c7d23aed10c5212ef06134c7f76d74f"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "Xenova/distilbert-base-multilingual-cased-sentiments-student",
+    "rev": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+    "license": "apache-2.0",
+    "name": "DistilBERT · 多语三分类",
+    "kind": "判断模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 757,
+        "sha256": null,
+        "blob": "cae85d89d279d5d22ad40db80c7ee9909bd191af"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 2919615,
+        "sha256": null,
+        "blob": "3197aecca8512baa6460d5e19c88b89d1b6465f6"
+      },
+      {
+        "name": "onnx/model_quantized.onnx",
+        "size": 135953840,
+        "sha256": "9570fdd726d952dbaf559ba0b9f38a523554f08a8038d62d9263a90dcbb3cd3e",
+        "blob": "92952de01f4d20cc5e350b87759465386849059e",
+        "local": "model_quantized.onnx"
+      }
+    ],
+    "size": 138874212,
+    "project": "https://github.com/microsoft/onnxruntime",
+    "engine_project": true,
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "family": "情绪识别",
+    "scale": 0.135,
+    "original": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+    "model_date": "2023-05-05",
+    "judge_mode": "fixed",
+    "judge_lang": "multi",
+    "source_files": {
+      "ms": {
+        "repo": "Xenova/distilbert-base-multilingual-cased-sentiments-student",
+        "rev": "96bde8acdd8f9773797d7a8e63206010e45d0697",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 757,
+            "sha256": "89c0158e3725d30d852258638c64057228ff93d676f2c3e22ac20025a89653c7",
+            "blob": "cae85d89d279d5d22ad40db80c7ee9909bd191af"
+          },
+          {
+            "name": "tokenizer.json",
+            "local": "tokenizer.json",
+            "size": 2919615,
+            "sha256": "a4a4fa4b10a2a40361529954532f10257fda53cb22177554a862bcc661b7e4d8",
+            "blob": "3197aecca8512baa6460d5e19c88b89d1b6465f6"
+          },
+          {
+            "name": "onnx/model_quantized.onnx",
+            "local": "model_quantized.onnx",
+            "size": 135953840,
+            "sha256": "9570fdd726d952dbaf559ba0b9f38a523554f08a8038d62d9263a90dcbb3cd3e"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "onnx-community/chinese-roberta-wwm-ext-text-classification-ONNX",
+    "rev": "18f49010492e65656a1609587f0f09a76356050f",
+    "license": "apache-2.0",
+    "name": "RoBERTa · 中文难度分级",
+    "kind": "判断模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 1042,
+        "sha256": null,
+        "blob": "b1f155d141305421f7f985b8d4c9b0655a93cef2"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 439124,
+        "sha256": null,
+        "blob": "15df791881f91e7963c9e0d704de2f2037baa002"
+      },
+      {
+        "name": "onnx/model_quantized.onnx",
+        "size": 103027215,
+        "sha256": "f644065e66d5443c036fb9c7fc22b2741cd950343256a167cbf04248af4dc917",
+        "blob": "e5043ca6ff9d938c297dd5ec855f8989a74ce0c0",
+        "local": "model_quantized.onnx"
+      }
+    ],
+    "size": 103467381,
+    "project": "https://github.com/microsoft/onnxruntime",
+    "engine_project": true,
+    "sources": [
+      "hf",
+      "mirror",
+      "ms"
+    ],
+    "family": "模型路由",
+    "scale": 0.102,
+    "original": "CeroShrijver/chinese-roberta-wwm-ext-text-classification",
+    "model_date": "2023-06-06",
+    "judge_mode": "fixed",
+    "judge_lang": "zh",
+    "source_files": {
+      "ms": {
+        "repo": "onnx-community/chinese-roberta-wwm-ext-text-classification-ONNX",
+        "rev": "d39a516c81115d81e511ac538c5f79260e2bb3be",
+        "files": [
+          {
+            "name": "config.json",
+            "local": "config.json",
+            "size": 1042,
+            "sha256": "21b7561d9ca8aa206ed6e3a5fac08d636cd807256ee0ca2807fa746a2256cebb",
+            "blob": "b1f155d141305421f7f985b8d4c9b0655a93cef2"
+          },
+          {
+            "name": "tokenizer.json",
+            "local": "tokenizer.json",
+            "size": 439124,
+            "sha256": "7dfbf1966ebf99d471c3796e9b457329d2b2182b817e144f1e904b957745c839",
+            "blob": "15df791881f91e7963c9e0d704de2f2037baa002"
+          },
+          {
+            "name": "onnx/model_quantized.onnx",
+            "local": "model_quantized.onnx",
+            "size": 103027215,
+            "sha256": "f644065e66d5443c036fb9c7fc22b2741cd950343256a167cbf04248af4dc917"
+          }
+        ]
+      }
+    },
+    "price_status": "free"
+  },
+  {
+    "repo": "KoalaAI/Text-Moderation",
+    "rev": "838ade0edb66dcffc5532d08ff6ed5c899abfb5c",
+    "license": "openrail",
+    "name": "KoalaAI · 英文内容审核",
+    "kind": "判断模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 1154,
+        "sha256": null,
+        "blob": "49c7e93a6fa951a9008a3113e814e9862a8c1d58"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 3559904,
+        "sha256": "02eccb4743ef6eeb5bf1fa77bca58cf5a42094ec91852a767e3825b1617f550b",
+        "blob": "cdabf30670a0ecfbb191fa991734773389e3d281"
+      },
+      {
+        "name": "onnx/model_quantized.onnx",
+        "size": 142967535,
+        "sha256": "f453d21e8e4dd42acf90bd8cc67e04ca1490b5987279778df65208d05e45f5c1",
+        "blob": "e37735c50edcd9cc7ac520aafa3f0e06c31d95e1",
+        "local": "model_quantized.onnx"
+      }
+    ],
+    "size": 146528593,
+    "project": "https://github.com/microsoft/onnxruntime",
+    "engine_project": true,
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "family": "内容审核",
+    "scale": 0.14,
+    "original": "KoalaAI/Text-Moderation",
+    "model_date": "2023-10-05",
+    "judge_mode": "fixed",
+    "judge_lang": "en"
+  },
+  {
+    "repo": "Johnson8187/Chinese-Emotion-Small",
+    "rev": "a8b83db21e778e99d56058124eaab4ab99efe598",
+    "license": "mit",
+    "name": "Chinese-Emotion-Small · 中文八类情绪",
+    "kind": "判断模型",
+    "ram": 6,
+    "files": [
+      {
+        "name": "config.json",
+        "size": 1298,
+        "sha256": null,
+        "blob": "b44012b3442446de54aeea9bfad7d67ed8ba4d3b"
+      },
+      {
+        "name": "added_tokens.json",
+        "size": 26,
+        "sha256": null,
+        "blob": "94aeef266821b0a46edcadc0abc7cc85f2feb761"
+      },
+      {
+        "name": "special_tokens_map.json",
+        "size": 1021,
+        "sha256": null,
+        "blob": "faae4ea2db89c71f8755d32277b42df271c4d183"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size": 1314,
+        "sha256": null,
+        "blob": "0432feff3506b07a1b0bc4efcde84e2455988602"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 16316379,
+        "sha256": "b62eef09f53b32da7928f88221ed3fd3c5b1364cee7d0e7ee5ec1bf492b9a63d",
+        "blob": "c50b5a0d498645280518b121e8ccdcc8aee32d1a"
+      },
+      {
+        "name": "spm.model",
+        "size": 4305025,
+        "sha256": "13c8d666d62a7bc4ac8f040aab68e942c861f93303156cc28f5c7e885d86d6e3",
+        "blob": "247be4d955032ae6dedb60bfc8cf409e8cddac26"
+      },
+      {
+        "name": "model.safetensors",
+        "size": 1115286664,
+        "sha256": "d4c069979d00ca87d2420fd3649f30c06824185b86ffc39b0f24bb0db0488fc5",
+        "blob": "917358168a1911c715990929078bd0ac74ae2747"
+      }
+    ],
+    "size": 1135911727,
+    "project": "https://github.com/huggingface/transformers",
+    "engine_project": true,
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "family": "情绪识别",
+    "scale": 0.279,
+    "original": "Johnson8187/Chinese-Emotion-Small",
+    "model_date": "2024-12-18",
+    "judge_mode": "fixed",
+    "judge_lang": "zh",
+    "runtime": "emotion"
+  },
+  {
+    "repo": "CompendiumLabs/bge-small-zh-v1.5-gguf",
+    "original": "BAAI/bge-small-zh-v1.5",
+    "rev": "5bf683e6a1bd454bbb60ba051088c50731d63fcb",
+    "model_date": "2023-09-12",
+    "license": "mit",
+    "name": "BGE Small · 中文向量 Q8_0",
+    "kind": "检索模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "bge-small-zh-v1.5-q8_0.gguf",
+        "size": 26472640,
+        "sha256": "5a88d266870fbd27c6f329df60de80e2d4cf3bbd5e6f080bd5c1b2e5abb12039",
+        "blob": "74ef733c92d23dc4cb8905237b28fa19ee7982b0"
+      }
+    ],
+    "size": 26472640,
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "project": "https://github.com/FlagOpen/FlagEmbedding",
+    "family": "语义检索",
+    "scale": 0.024,
+    "layers": 4,
+    "kv_per_token": 0,
+    "architecture": "bert",
+    "context": 512,
+    "price_status": "free"
+  },
+  {
+    "repo": "sabafallah/bge-reranker-base-Q4_K_M-GGUF",
+    "original": "BAAI/bge-reranker-base",
+    "rev": "a1df49faa2f34f7caf5465991bfce8a95dbe2983",
+    "model_date": "2023-09-11",
+    "license": "mit",
+    "name": "BGE Reranker Base · Q4_K_M",
+    "kind": "排序模型",
+    "ram": 3,
+    "files": [
+      {
+        "name": "bge-reranker-base-q4_k_m.gguf",
+        "size": 219068480,
+        "sha256": "18a10177d2494696616d252d55d42dc1046efe8b6b005aa911b5c167dc731f1c",
+        "blob": "ca7a04a9815e529f8129daa0b93954e75f7af577"
+      }
+    ],
+    "size": 219068480,
+    "sources": [
+      "hf",
+      "mirror"
+    ],
+    "project": "https://github.com/FlagOpen/FlagEmbedding",
+    "family": "结果重排",
+    "scale": 0.278,
+    "layers": 12,
+    "kv_per_token": 0,
+    "architecture": "bert",
+    "context": 512,
+    "price_status": "free"
+  }
+]
