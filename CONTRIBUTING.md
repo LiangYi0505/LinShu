@@ -2,11 +2,13 @@
 
 ## 改功能时从哪里入手
 
+以下应用模块路径相对 src/，测试位于 tests/，构建和发布工具在 scripts/。从仓库根目录执行命令。
+
 - 主程序、启动配置与单实例：`ai_model_center.py`；简洁视图：`simple_ui.py`；模型中心：`hub_ui.py`；一键配置：`starter.py`。
 - 新增可下载模型：在 `recipes.json` 固定来源、修订、文件体积与摘要，同时检查 `recognize.py`、`machine_fit.py`、`engines.py` 和 `model_search.py`。需要新协议时补齐启动、退出、真实接口校验和体验中心适配；检查分类数量断言。不要把普通项目页标作可直下载的权重。
 - 模型入库/端口：`inventory.py`；硬件策略：`accel.py`、`dispatch.py`；进程生命周期：`managed.py`；原有服务兼容：`links.py`。
 - UI：Tk 控件与图像仅由主线程操作，工作线程经队列返回结果。尤其不要在工作线程中直接访问窗口、执行 Tk 回调或释放 Tcl 对象。新增用户可见功能同步更新 `guide_content.py` 和快速开始。
-- 发布：`app_version.py`、`updates.py`、`build.ps1`、`installer.nsi` 和 `release.py`。新增源文件要加到 release.py 的白名单；独立数据文件也要加入 PyInstaller 参数。保留 `.gitattributes`，确保二进制与校验文件不被自动转换换行。
+- 发布：`app_version.py`、`updates.py`、`build.ps1`、`installer.nsi` 和 `release.py`。新增源文件要加到 scripts/source-files.txt 的白名单（相对仓库根目录，每行一个文件）；独立数据文件也要加入 PyInstaller 参数。保留 `.gitattributes`，确保二进制与校验文件不被自动转换换行。
 
 ## 模型商店与绘画的模块边界
 
@@ -14,6 +16,14 @@
 - `drawing/catalog.py` 校验数据，`graphs.py` 只构建随包工作流。`assets.py` 负责断点续传、文件校验和发布；`comfy.py` 管本机 HTTP 和自建子进程。`service.py` 负责一次生成及保存，不引用 UI。`panel.py` 容纳一个任务、一个进度快照和一个短时计时器；`view.py` 只绘制，不执行推理。不要为每张卡片或每次绘制新建线程。
 - 普通模型的来源映射由 download_nodes.py 和 model_feed.py 校验，绘画来源由 drawing/catalog.py 和 drawing/routes.py 管理。镜像需要逐文件匹配版本、大小和摘要。引擎接入、实例选择与 AstrBot 插件放在 toolbox/；官方便携引擎只由 drawing/assets.py 安装。新增外部安装入口不能改动已有目录或自动绑定机器人。
 - 新工作流需修改本地代码、校验节点和补测试，不从目录加载 Python、命令或任意工作流。只有端到端实测过的方案才标为已实测。外部 ComfyUI 不属于林枢，不能停止其进程或清空队列。
+
+Beta 54：toolbox/choices.py 使用检测快照，不在绘制时探测服务。运行 python -B tests/test_beta54.py --preview 检查接入面板、键盘和窄窗口。
+
+Beta 53：quick_start.py 仅负责交互和展示。easy_start.py 选择硬件可用方案；绘画启动前通过 Pool.prepare_drawing 释放空闲按需聊天权重，不触碰外部进程。清理范围仅限内置运行环境中过期的安装包。
+
+Beta 49：market_index.compact 只合并过滤后的同仓对话版本。vision.py 仅接受指定主模型与视觉组件；图片只用于当前请求。drawing/background.py 只在进程内保存绘图任务，不持久化可执行对象，下载中心不接管外部进程。service_origin.py 仅根据明确选择恢复启动策略。
+
+Beta 48：beginner.py 复用 starter.deploy 做串行部署，setup_choices.py 只负责勾选。GGUF 同仓版本用 repo 的 #Q3_K_M 等后缀区分本地身份，外部 URL 不携带该后缀。drawing/local_workflow.py 只允许内置默认分支；drawing/nodepacks.py 只用固定版本与摘要的注册表包，禁止加载到隔离进程。节点变更先复核版本状态、依赖和整包摘要。
 
 ## 验证一份干净源码
 
@@ -23,11 +33,15 @@
 New-Item -ItemType Directory -Force -Path .\temp | Out-Null
 $env:TEMP = $env:TMP = (Resolve-Path .\temp).Path
 $env:PYINSTALLER_CONFIG_DIR = $env:TEMP
-python -m unittest test_delivery test_judge test_nodes test_machine_fit test_inventory test_dispatch test_agent test_beta test_manager test_studio test_lab test_components test_drawing test_modules test_market test_comfy_profiles test_art_routes test_download_routes test_atelier test_browser_links test_resources
-python test_stress.py
-.\build.ps1
-python release.py
-python test_delivery.py --installer
+$env:PYTHONPATH = "$PWD\src;$PWD\tests;$PWD\scripts"
+python -m unittest test_beta54 test_beta53 test_beta52 test_beta50 test_feedback test_model_picker test_delivery test_judge test_nodes test_machine_fit test_inventory test_dispatch test_agent test_beta test_manager test_studio test_lab test_components test_drawing test_modules test_market test_comfy_profiles test_art_routes test_download_routes test_atelier test_browser_links test_resources test_beginner test_beta49
+python tests/test_simple.py
+python tests/test_nodes_ui.py
+python tests/test_help.py
+python tests/test_stress.py
+.\scripts\build.ps1
+python scripts/release.py
+python tests/test_delivery.py --installer
 Get-Content .\dist\SHA256SUMS.txt
 ```
 
@@ -41,7 +55,7 @@ Get-Content .\dist\SHA256SUMS.txt
 
 ```powershell
 $next = 1 + (Get-Content model-index.json -Encoding UTF8 -Raw | ConvertFrom-Json).payload.version
-python sign_feed.py $env:LINSHU_ENTRIES $next --key $env:LINSHU_SIGNING_KEY
+python scripts/sign_feed.py $env:LINSHU_ENTRIES $next --key $env:LINSHU_SIGNING_KEY
 python -m unittest test_manager
 ```
 
@@ -60,6 +74,6 @@ python -m unittest test_manager
 ## 发布下一版本
 
 1. 在独立源码目录更新代码、帮助与版本说明。先运行测试和本地构建，确认没有把用户的配置、模型或密钥放入源码。
-2. 将变更提交到自己的 GitHub 仓库。在已验证的提交上打版本标签：Beta 版示例 `v1.11.0-beta.48`，正式版使用 `v1.11.0`，将该标签推送到 origin。创建新标签前核对版本号，避免复用旧版。
-3. `v1.11.0-beta.1`、`v1.11.0-beta.2`、`v1.11.0-beta.5` 至 `v1.11.0-beta.14` 和 `v1.11.0-beta.47` 使用本地测试包，工作流跳过这些标签。后续带 `-beta.N` 的标签自动标为 GitHub 预发布。标签工作流在临时目录中使用标签版本与当前仓库名构建，执行测试后将安装包、ZIP、源码和校验文件放入 Releases。需要仓库允许 Actions 和写入 Release。
-4. 检查正式版四个附件与 SHA-256，并在独立测试安装中验证更新。未绑定版本在设置中手动填写仓库；标签构建版本会绑定实际构建仓库。
+2. 在独立分支更新 src/app_version.py 和文档，核对 scripts/source-files.txt 与 Git 追踪文件清单一致。先完成离线测试、隔离安装和升级验证。
+3. 在已验证的提交上打新标签，例如 v1.0.1 或 v1.0.1-beta.1。工作流在临时检出中绑定仓库与版本。历史本地发布的标签（含 v1.0.0）跳过自动打包；不要重用已有标签。后续 Beta 使用新编号，保留 1.11.0-beta.1 至 54 给早期迁移逻辑。
+4. 核对 GitHub Release 的 Setup、Portable、Source、SHA256SUMS.txt 和版本说明。正式版只接收正式更新，旧 Beta 用户首次升级需手动运行安装器。

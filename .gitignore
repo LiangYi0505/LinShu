@@ -3,6 +3,10 @@
 /dist/
 /build/
 /Data/
+/src/Data/
+/src/temp/
+/src/logs/
+/src/models/
 /Rollback/
 /models/
 /backups/
