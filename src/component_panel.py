@@ -1,5 +1,6 @@
 """Inline component collection. Local installation never launches a downloaded installer."""
 import time,links
+import snow_release as snow
 from browser_links import open_url
 import os,queue,threading,zipfile,tkinter as tk
 from pathlib import Path
@@ -170,6 +171,56 @@ class Center(studio.Page):
         except (ValueError,OSError,RuntimeError,RecursionError):
             self.message='读取已有目录失败，请检查 linshu_snow_paths.json。'
             self.error=True
+            return False
+        return True
+    def installed_versions(self):
+        return set(self.store.items)|{v for _,v in self.found.values() if v}|set(self.external.values())
+
+    def github_menu(self):
+        self.refresh_snow()
+        installed=self.installed_versions()
+        items=[]
+        for version in snow.PACKAGES:
+            if version not in cm.VERSIONS:continue
+            label='已安装' if version in installed else '推荐' if version==snow.DEFAULT else '旧版'
+            items.append((version,'SnowLuma '+version+'  ·  '+label+'  ·  '+r.human(snow.PACKAGES[version][0])))
+        items.extend([('check','检查作者发布的新版本'),('repo','打开作者仓库 · JosephTian876')])
+        self.menu(items,self.github_action)
+
+    def github_action(self,version):
+        if version=='repo':return open_url(self.app,snow.RELEASES)
+        if version=='check':
+            self.waiting=False
+            return self.job('检查 SnowLuma 更新',snow.latest,self.update_result)
+        if self.refresh_snow() is False:return
+        if version not in snow.PACKAGES or version not in cm.VERSIONS:
+            return self.notice('这个版本还未收录，请先更新林枢。',True)
+        if version in self.installed_versions():
+            return self.notice('已有 SnowLuma '+version+'，无需重复下载。请使用下方已有版本。')
+        if self.store.error:return self.notice(self.store.error,True)
+        if (self.found or self.external or self.store.items) and not messagebox.askokcancel('已有 SnowLuma',
+                '原来的版本仍可使用。只想连 QQ？点取消，直接使用已有版本。\n\n'
+                '继续将获取 '+version+' 完整包并打开安装预览。确认安装后会使用独立目录，原版和设置保留，不迁移登录。',parent=self.app):return
+        self.waiting=False
+        root=self.root
+        def work(token,report):
+            path=snow.fetch(cs.inbox(root,True),version,token,report)
+            r.check(token)
+            result=cm.inspect(path,token,report)
+            if result['version']!=version:raise ValueError('版本不一致，未安装。')
+            return dict(result,github=True)
+        self.job('获取 SnowLuma '+version,work,self.show_preview)
+
+    def update_result(self,version):
+        if self.refresh_snow() is False:return
+        if version in self.installed_versions():
+            self.notice('已安装作者最新正式版 '+version+'，无需重复下载。')
+        elif version in cm.VERSIONS and version in snow.PACKAGES:
+            self.notice('可用正式版 '+version+'，点「GitHub 下载」选择版本。旧版可继续用。')
+        elif cm.version_order(version)>cm.version_order(snow.DEFAULT):
+            self.notice('作者已发布 '+version+'，林枢暂未收录。请先检查林枢更新，现有版本不变。')
+        else:self.notice('GitHub 显示的版本为 '+version+'，未更改本机版本。')
+
     def open_existing(self,path):
         try:url=cm.external_url(path,self.host)
         except (ValueError,OSError,RuntimeError) as ex:return self.notice(str(ex),True)
@@ -187,6 +238,7 @@ class Center(studio.Page):
         self.notice('已记住原目录。用原启动器启动后，可在下方打开 WebUI。')
     def source(self,provider):
         kind=provider.kind
+        if kind=='github':return self.github_menu()
         if kind=='download' and callable(provider.fetch):
             self.waiting=False
             def work(t,p):
@@ -265,8 +317,6 @@ class Center(studio.Page):
             self.refresh_snow()
             self.info=None;self.port=None;self.waiting=False
             self.notice('已安装到桥接服务，尚未启动。首次启动后请查看 SnowLuma 日志，按提示登录。')
-            if self.app.simple and not self.quit_pending and k in self.app.specs:
-                self.after_idle(lambda:self.open_web(k) if self.alive and self.app.content_page is self else None)
         if (self.found or self.external) and not messagebox.askokcancel('另装一个版本',
                 '已有 SnowLuma。继续会单独安装 '+preview['version']+'，不会迁移账号。\n确认需要另一份吗？',parent=self.app):return
         self.job('校验并安装',work,done)
@@ -400,7 +450,7 @@ class Center(studio.Page):
             c.label(x+21,153,'正在取消…' if self.token.is_set() else title,16,P.MAIN,True,limit=w-42)
             c.rect(x+21,192,w-42,6,3,P.LINE)
             if total and n:c.rect(x+21,192,max(5,(w-42)*min(1,n/total)),6,3,P.ACCENT)
-            c.label(x+21,233,f'{r.human(n)} / {r.human(total)}   ·   {n/total:.0%}' if total else '检查本地文件，不执行安装包中的脚本。',13,P.SUB)
+            c.label(x+21,233,f'{r.human(n)} / {r.human(total)}   ·   {n/total:.0%}' if total else '只在确认后安装，不执行包内启动脚本。',13,P.SUB)
             return
         if self.info:
             if self.doc:self.draw_doc(c,x,w)
@@ -445,11 +495,13 @@ class Center(studio.Page):
         c.label(x+85,y+60,'QQ 消息桥接   ·   Windows x64   ·   '+cm.VERSION_TEXT,13,P.SUB,limit=w-240)
         if self.found:b(c,end-146,y+25,125,'snow-log',self.logs,'log','桥接日志','tint')
         else:c.label(end-22,y+44,'发现已有目录' if self.external else '未找到已有目录',13,P.DIM,False,'e')
-        providers=sorted(self.sources.providers,key=lambda item:item.kind!='directory')
+        installed=self.installed_versions()
+        providers=self.sources.providers
+        if installed:providers=sorted(providers,key=lambda item:item.kind!='directory')
         for i,s in enumerate(providers):
             label=(s.label if self.sources.get(s.id)[0] else '配置'+s.label) if s.kind=='share' else s.label
-            if s.kind=='directory':label='连接已有'
-            icon={'file':'file','directory':'folder'}.get(s.kind,'down')
+            if s.kind=='github' and installed:label='GitHub 版本 ▾'
+            icon={'file':'file','directory':'folder','github':None}.get(s.kind,'down')
             row,col=divmod(i,self.cols)
             b(c,x+19+col*134,y+90+row*46,125,'source-'+s.id,partial(self.source,s),icon,label,'main' if not i else '')
         if self.source_settings:
@@ -466,14 +518,22 @@ class Center(studio.Page):
                 self.btn(c,end-87,top,70,'clear-'+provider.id,partial(self.save_share,provider.id,True),None,'清除')
             self.btn(c,x+29,sy+9+48*len(self.sources.shares),145,'add-share',self.add_share,'plus','添加下载渠道','tint')
         y+=self.extra
-        b(c,end-146,y+90,127,'inbox',self.inbox,'folder','接收目录')
-        c.label(x+20,y+153,'已有 SnowLuma？点「连接已有」选原目录。没有才需选择完整版 ZIP，收发消息不用下载模型。',13,P.SUB,limit=w-39)
+        hint='第一次用？点「GitHub 下载」选择 '+snow.DEFAULT+' 完整版，下载后先预览。'
+        if installed:
+            hint='已有 '+snow.DEFAULT+'，无需重复下载。直接使用下方的桥接服务。' if snow.DEFAULT in installed else (
+                '可选更新 '+snow.DEFAULT+'，从「GitHub 版本」获取。原版保留，登录不迁移。'
+                if all(cm.version_order(v)<cm.version_order(snow.DEFAULT) for v in installed) else '已有 SnowLuma，可直接使用下方版本。')
+        c.label(x+20,y+153,hint,13,P.SUB,limit=w-39)
+        c.hit(x+18,y+136,w-36,31,'snow-tip',None,hint)
+        b(c,end-391,y+176,116,'snow-update',partial(self.github_action,'check'),None,'检查更新')
+        b(c,end-264,y+176,116,'snow-repo',partial(self.github_action,'repo'),None,'作者仓库')
+        b(c,end-137,y+176,119,'inbox',self.inbox,'folder','接收目录')
         if self.files:
             b(c,x+19,y+176,175,'received',self.received,'down',f'待选 ZIP  ·  {len(self.files)} 个','tint')
-            c.label(x+209,y+194,self.files[0].name,13,P.SUB,limit=w-240)
+            if w>700:c.label(x+209,y+194,self.files[0].name,13,P.SUB,limit=w-615)
         else:
-            c.label(x+20,y+190,'安装至   '+str(self.base),13,P.DIM,limit=w-41)
-            c.hit(x+18,y+172,w-36,34,'dest',None,str(self.base))
+            c.label(x+20,y+194,'安装至   '+str(self.base),13,P.DIM,limit=w-437)
+            c.hit(x+18,y+172,w-432,34,'dest',None,str(self.base))
         y+=223
         for i,(folder,version) in enumerate(self.external.items()):
             c.rect(x+18,y,w-36,1,0,P.LINE)
@@ -508,7 +568,7 @@ class Center(studio.Page):
         c.rect(x,y+145,w,245,15,P.PANEL,P.LINE)
         c.label(x+21,y+181,'SnowLuma '+it['version'],20,P.MAIN,True)
         c.label(end-21,y+181,'SHA-256  ·  '+str(it['count'])+' 个文件通过',13,P.GREEN,True,'e')
-        fields=[('来源',str(it['path'])),('安装位置',str(self.base/'SnowLuma'/it['version'])),('程序大小',r.human(it['size'])),('WebUI',('仅本机   ·   端口 '+str(self.port)) if self.port else '未分配')]
+        fields=[('来源',('GitHub · '+snow.REPO+'  /  ' if it.get('github') else '')+str(it['path'])),('安装位置',str(self.base/'SnowLuma'/it['version'])),('程序大小',r.human(it['size'])),('WebUI',('仅本机   ·   端口 '+str(self.port)) if self.port else '未分配')]
         for j,(title,value) in enumerate(fields):
             cy=y+229+j*42
             c.label(x+21,cy,title,13,P.SUB);c.label(x+116,cy,value,13,P.MAIN,limit=w-275)

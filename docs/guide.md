@@ -1,6 +1,6 @@
 # 林枢使用指南
 
-[返回首页](../README.md) · [1.0.3 版本说明](https://github.com/LiangYi0505/LinShu/releases/tag/v1.0.3) · [从 Beta 升级](release-1.0.0.md)
+[返回首页](../README.md) · [1.0.4 版本说明](https://github.com/LiangYi0505/LinShu/releases/tag/v1.0.4) · [从 Beta 升级](release-1.0.0.md)
 
 ## 快速上手
 
@@ -112,9 +112,15 @@
 
 SnowLuma 负责 QQ 消息收发，不需要本地聊天、向量或重排模型。先看已有列表，未列出时点「连接已有」选择原目录。已初始化的目录只记位置，不复制文件或接管进程；从原启动器启动后可以打开 WebUI。未初始化的解压包走安装预览。
 
+**第一次安装**：点「GitHub 下载 → 2.4.4（推荐）」或选择 2.4.3，林枢从 [JosephTian876/SnowLuma](https://github.com/JosephTian876/SnowLuma/releases) 获取 Windows x64 完整包，核对 ZIP 大小和 SHA-256，再校验包内程序文件。校验完成会显示预览，需阅读并同意说明后才会安装。遇到下载中断可重试，或者点「作者仓库」，下载文件名以 win-x64.zip 结尾的完整版，再点「选择 ZIP」。
+
+**已有桥接**：直接使用原版本即可。点「检查更新」才会查询作者最新正式版。若看到「暂未收录」，先更新林枢。需要并存时点「GitHub 版本」，不同版本使用独立目录和端口，旧配置留在原处，账号与登录状态不自动迁移。已登记同版本不重复下载，接收目录中同名且校验通过的完整包可直接复用。
+
+**其他安装方式**
+
 1. 在「渠道设置」可配置百度、夸克及自定义分享渠道。点「添加下载渠道」填写显示名与固定 HTTPS 域名（支持 `/s/分享码` 形式），再保存分享链接；点击对应渠道按钮打开分享页，提取码会复制到剪贴板。自定义渠道定义和分享链接分别保存在本机 `Data/linshu_channels.json`、`Data/linshu_sources.json`，不会进入安装包。登录和下载由你在网盘完成。
 2. 在此页等待时，将单个 ZIP 存到「接收目录」（数据目录下的 `Downloads/SnowLuma`），下载完成后自动校验。也可以直接拖入 ZIP 或解压目录。若有多个版本或嵌套压缩包，先解压，再选择含 node.exe、index.mjs 的单个程序目录。
-3. 支持 Windows x64 完整版（非 Lite）2.4.3、2.4.2、2.3.2。2.4.3 校验基准：[JosephTian876/SnowLuma 发布的 win-x64.zip](https://github.com/JosephTian876/SnowLuma/releases/tag/v2.4.3)，ZIP SHA-256 为 af8c74eabaed7b520a5d65c4d03e76572dcb4fb042d7ad744bd45e397d65f195。林枢按内置文件清单逐项比对 SHA-256（不是厂商签名）。预览位置和端口，阅读并同意许可协议与隐私说明后再确认。只复制清单内的程序文件，不导入账号、配置或日志，不执行包内启动脚本。
+3. 支持 Windows x64 完整版（非 Lite）2.4.4、2.4.3、2.4.2、2.3.2。[2.4.4 完整包](https://github.com/JosephTian876/SnowLuma/releases/tag/v2.4.4) SHA-256 为 ba901babe34d149f8f4292f7c3d69a7dbc7c9db77ee8ae1afb56f7dc141791f6。2.4.3 校验基准：[JosephTian876/SnowLuma 发布的 win-x64.zip](https://github.com/JosephTian876/SnowLuma/releases/tag/v2.4.3)，ZIP SHA-256 为 af8c74eabaed7b520a5d65c4d03e76572dcb4fb042d7ad744bd45e397d65f195。林枢按内置文件清单逐项比对 SHA-256（不是厂商签名）。预览位置和端口，阅读并同意许可协议与隐私说明后再确认。只复制清单内的程序文件，不导入账号、配置或日志，不执行包内启动脚本。
 4. 安装版默认写入 `Components/SnowLuma/版本号`，登记在数据目录的 `linshu_components.json`。已有同版本不会被替换。新 WebUI 从 5101–5200 选择本机可用端口，不改现有模型端口。安装不会自动启动。点「启动」后到通用「桥接服务」日志查看记录，按提示自行登录。
 
 ## 独立更新推荐模型

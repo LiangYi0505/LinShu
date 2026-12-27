@@ -35,7 +35,7 @@ $env:TEMP = $env:TMP = (Resolve-Path .\temp).Path
 $env:PYINSTALLER_CONFIG_DIR = $env:TEMP
 $env:PYTHONPATH = "$PWD\src;$PWD\tests;$PWD\scripts"
 python tests/test_companion_ui.py
-python -m unittest test_beta54 test_beta53 test_beta52 test_beta50 test_feedback test_model_picker test_delivery test_judge test_nodes test_machine_fit test_inventory test_dispatch test_agent test_beta test_manager test_studio test_lab test_companion test_components test_drawing test_modules test_market test_comfy_profiles test_art_routes test_download_routes test_atelier test_browser_links test_resources test_beginner test_beta49
+python -m unittest test_beta54 test_beta53 test_beta52 test_beta50 test_feedback test_model_picker test_delivery test_judge test_nodes test_machine_fit test_inventory test_dispatch test_agent test_beta test_manager test_studio test_lab test_companion test_snow_release test_components test_drawing test_modules test_market test_comfy_profiles test_art_routes test_download_routes test_atelier test_browser_links test_resources test_beginner test_beta49
 python tests/test_simple.py
 python tests/test_nodes_ui.py
 python tests/test_help.py
@@ -66,7 +66,7 @@ python -m unittest test_manager
 
 ## 扩展组件下载渠道
 
-在 component_sources.py 的 PROVIDERS 注册 Source。未来直链适配器使用 kind="download"，提供 fetch(inbox, cancel_event, report)，在工作线程内将文件写入接收目录，限制大小、超时和重定向，响应取消，完成后再将临时文件重命名为独立 ZIP 并返回本地路径。当前不需要下载服务器。不要从远程配置加载代码或安装命令。
+在 component_sources.py 的 PROVIDERS 注册 Source。GitHub 下载使用 src/snow_release.py 的固定地址、大小与 SHA-256，再经组件清单逐项校验；新版本需同时维护两处并更新测试。其他直链适配器使用 kind="download"，提供 fetch(inbox, cancel_event, report)，在工作线程内将文件写入接收目录，限制大小、超时和重定向，响应取消，完成后再将临时文件重命名为独立 ZIP 并返回本地路径。当前不需要下载服务器。不要从远程配置加载代码或安装命令。
 
 分享渠道在 component_sources.py 的 SHARES 表登记 ID、名称、固定域名与 URL 路径格式，share_link 严格验证 HTTPS、域名、路径及 4 位提取码；PROVIDERS/UI、独立本机设置与入站下载队列共享这张表。增加渠道后补上跨域名、恶意 URL、旧 schema 迁移、双配置保存和 UI 测试。网盘下载仍在用户浏览器中进行，不储存网页登录凭据。
 

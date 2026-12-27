@@ -12,7 +12,7 @@ class Source:
     id:str
     label:str
     kind:str
-    # Future direct providers return a ZIP; component inspection remains the sole installer.
+    # Direct providers return a ZIP; component inspection remains the sole installer.
     fetch:Callable|None=None
 
 @dataclass(frozen=True)
@@ -25,7 +25,11 @@ class Share:
 # Built-ins are defaults. Additional share-site definitions live under Data, not in code.
 SHARES=(Share('baidu','百度网盘','pan.baidu.com',r'https://pan\.baidu\.com/s/[A-Za-z0-9_-]+(?:\?[A-Za-z0-9_=&%.-]*)?'),
         Share('quark','夸克网盘','pan.quark.cn',r'https://pan\.quark\.cn/s/[A-Za-z0-9_-]+(?:\?[A-Za-z0-9_=&%.-]*)?'))
-PROVIDERS=tuple(Source(s.id,s.label,'share') for s in SHARES)+(Source('zip','选择 ZIP','file'),Source('folder','选择目录','directory'))
+def channels(shares):
+    return (Source('github','GitHub 下载 ▾','github'),Source('folder','连接已有','directory'),
+            Source('zip','选择 ZIP','file'))+tuple(Source(s.id,s.label,'share') for s in shares)
+
+PROVIDERS=channels(SHARES)
 _BUILTIN={s.id:s for s in SHARES}
 
 def _share(ident,label,host):
@@ -107,7 +111,7 @@ class Sources:
                 ids.add(item.id);self.shares.append(item)
         except Exception:self.channel_error='自定义渠道配置异常，已忽略；内置渠道仍可用。'
     @property
-    def providers(self):return tuple(Source(s.id,s.label,'share') for s in self.shares)+(Source('zip','选择 ZIP','file'),Source('folder','选择目录','directory'))
+    def providers(self):return channels(self.shares)
     def add_channel(self,label,host):
         label=label.strip();host=host.strip().lower()
         ident='custom-'+(re.sub(r'[^a-z0-9_-]+','-',host.split('.')[0]).strip('-_')[:20] or 'source')

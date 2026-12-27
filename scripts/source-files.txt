@@ -140,6 +140,7 @@ src/service_check.py
 src/service_origin.py
 src/setup_choices.py
 src/simple_ui.py
+src/snow_release.py
 src/snowluma_files.json
 src/starter.py
 src/studio.py
@@ -245,6 +246,7 @@ tests/test_plan.py
 tests/test_resources.py
 tests/test_service_check.py
 tests/test_simple.py
+tests/test_snow_release.py
 tests/test_stress.py
 tests/test_studio.py
 tests/test_windows.py

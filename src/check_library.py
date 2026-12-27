@@ -190,11 +190,12 @@ def run(host):
                         assert any(t[4].startswith('basis') for t in d.canvas.targets)
                         summary.append('Machine fit')
                         a.simple=True
-                        d.paint()
+                        # A global search also matches the role-play edition. Check the daily chat family.
+                        d.go('market','对话模型')
                         wait(230)
                         d.keywords.set('Qwen3.5 4B')
                         wait(220)
-                        assert len(d.market_index.result.rows)==1
+                        assert len(d.market_index.result.rows)==1,[row[0]['name'] for row in d.market_index.result.rows]
                         assert any(t[4].startswith('versions') for t in d.canvas.targets)
                         assert any(t[4].startswith('bundle-') for t in d.canvas.targets)
                         summary.append('Chat family grouping + opt-in setup')
@@ -268,8 +269,8 @@ def run(host):
                 import components
                 center=a.open_components()
                 wait(240)
-                assert {'2.4.3','2.4.2','2.3.2'}<=set(components.pins())==set(components.VERSIONS)
-                assert {'source-baidu','source-zip','source-folder','inbox'}<={t[4] for t in center.canvas.targets}
+                assert {'2.4.4','2.4.3','2.4.2','2.3.2'}<=set(components.pins())==set(components.VERSIONS)
+                assert {'source-github','snow-update','snow-repo','source-baidu','source-zip','source-folder','inbox'}<={t[4] for t in center.canvas.targets}
                 assert {'source-baidu','source-quark','source-zip','source-folder','share-config'}<={t[4] for t in center.canvas.targets}
                 center.configure_share();wait(150)
                 center.source_fields['baidu'][1].set('https://pan.baidu.com/s/demo?pwd=ab12')

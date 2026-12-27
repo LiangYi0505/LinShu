@@ -5,7 +5,7 @@ import hashlib,json,zipfile,os,stat,tempfile,shutil
 import recognize as r,downloads,links,engines
 
 PREFIX='component_snow_'
-PIN='ffd29b44eae60514cf3eb284b34b6f67b9d28a9c82d60ba3ef5ec12d950d17c8'
+PIN='6c16e43eecc6474c6a5aab8554b76d51bb08d914722af2525a0784d9a0de17c9'
 
 def pins():
     raw=Path(__file__).with_name('snowluma_files.json').read_bytes()

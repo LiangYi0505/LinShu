@@ -2,14 +2,14 @@
 <h1 align="center">林枢 LinShu</h1>
 <p align="center">在 Windows 上用本地模型聊天、画图，或跟着向导搭建自己的 QQ 陪伴机器人。</p>
 <p align="center">
-  <a href="https://github.com/LiangYi0505/LinShu/releases/download/v1.0.3/LinShu-Setup-1.0.3-x64.exe"><strong>下载安装版</strong></a> ·
-  <a href="https://github.com/LiangYi0505/LinShu/releases/download/v1.0.3/LinShu-Portable-1.0.3-x64.zip"><strong>下载免安装 ZIP</strong></a> ·
-  <a href="https://github.com/LiangYi0505/LinShu/releases/tag/v1.0.3">更新说明与校验</a> ·
+  <a href="https://github.com/LiangYi0505/LinShu/releases/download/v1.0.4/LinShu-Setup-1.0.4-x64.exe"><strong>下载安装版</strong></a> ·
+  <a href="https://github.com/LiangYi0505/LinShu/releases/download/v1.0.4/LinShu-Portable-1.0.4-x64.zip"><strong>下载免安装 ZIP</strong></a> ·
+  <a href="https://github.com/LiangYi0505/LinShu/releases/tag/v1.0.4">更新说明与校验</a> ·
   <a href="docs/guide.md">使用指南</a> ·
   <a href="https://github.com/LiangYi0505/LinShu/issues">反馈问题</a>
 </p>
 
-**1.0.3 正式版 · Windows 10 / 11 x64**　第一次使用，推荐下载安装版。不用提前装 Python、Git 或 ComfyUI。模型权重按需下载，已有的模型和服务也能接着用。
+**1.0.4 正式版 · Windows 10 / 11 x64**　第一次使用，推荐下载安装版。不用提前装 Python、Git 或 ComfyUI。模型权重按需下载，已有的模型和服务也能接着用。
 
 ## 你想先做什么？
 
@@ -22,7 +22,13 @@
 
 ![林枢简洁模式：查看模型分类、搜索模型、启动和管理服务](docs/console.png)
 
-## 新版：跟着向导搭建 QQ 陪伴机器人
+## 1.0.4：从 GitHub 下载 QQ 消息桥接
+
+使用 OneBot 接 QQ？在 **机器人 → 收发 QQ 消息** 里先看已有版本。还没安装时，点 **GitHub 下载**，选择 SnowLuma 2.4.4（推荐）或 2.4.3。林枢从 [JosephTian876/SnowLuma](https://github.com/JosephTian876/SnowLuma/releases) 获取 Windows x64 完整版，校验通过后再让你确认安装。
+
+点「检查更新」可查看作者最新正式版。不同版本独立安装，原有配置保留在旧目录，不自动切换版本或迁移登录。使用官方 QQ 接入的用户不需要安装 SnowLuma。[详细步骤](docs/guide.md#组件中心--snowluma)
+
+## 跟着向导搭建 QQ 陪伴机器人
 
 1. **选机器人。** 已有 AstrBot 就选原来的实例；没安装可以从向导打开官方下载页。连接测试会区分「面板能打开」和「QQ 桥接已连上」。
 2. **选插件。** 先用陪伴小屋和记忆面板，想增加场景互动、一起看视频，再勾选陪伴地图和「我会陪你刷视频」。向导只补装勾选的缺项，不覆盖旧版插件。

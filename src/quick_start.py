@@ -131,7 +131,7 @@ class QuickStart(studio.Page):
         if self.section=='bot':
             return [
                 ('quick-companion','link','搭建 QQ 陪伴机器人','检查 AstrBot、陪伴小屋和记忆面板，选装地图和视频。','开始部署',app.open_companion),
-                ('quick-bridge','link','收发 QQ 消息','优先使用已有 SnowLuma，不用下载模型。','设置连接',self.bridge),
+                ('quick-bridge','link','收发 QQ 消息','有 SnowLuma 就直接连接，没有可从 GitHub 下载。','设置连接',self.bridge),
                 ('quick-api','book','让 AstrBot 查资料','只需一个向量模型，不改聊天模型。','接入知识库',partial(app.open_hub,'starter','astrbot')),
                 ('quick-art-bot','photo','让机器人画图','选择绘画引擎和工作流，确认后再绑定机器人。','连接绘画',partial(self.engine,True)),
                 ('quick-services','tools','管理已有组件','查看桥接版本、登录入口和安装记录。','组件中心',app.open_components)]

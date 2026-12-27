@@ -171,7 +171,7 @@ class Wizard(studio.Page):
                 '已有机器人能私聊回复？跳过此步，不用重新登录。\n\n'
                 '官方 QQ：在 AstrBot 面板添加 QQ 官方机器人，按平台说明填好应用信息并启用。\n\n'
                 'OneBot：在面板添加 aiocqhttp（OneBot v11）机器人，启用后记下反向 WebSocket 地址与端口。'
-                '在消息桥接里连接已有 SnowLuma，打开管理页，登录 QQ 并填写对应的反向连接地址。两边的令牌设置需一致。\n\n'
+                '在消息桥接里先找已有 SnowLuma，没有再点「GitHub 下载」。启动后打开 WebUI，登录 QQ，填写反向连接地址。两边的令牌设置需一致。\n\n'
                 '私聊测试，面板收到消息后再配置文本模型。',parent=self.app)
         self.menu([('steps','第一次接入？看步骤'),('panel','打开 AstrBot 面板'),('bridge','OneBot 消息桥接')],choose)
 
