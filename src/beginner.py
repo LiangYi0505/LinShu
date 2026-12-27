@@ -25,6 +25,11 @@ def plan(lib, specs, issues, recipe, nodes, app=None):
     rows = [chat, *starter.plan(lib,specs,True,issues)]
     if app is not None:
         rows.extend(scenes.resolve(app,('asr','tts'),0,True))
+        if recipe['family']=='角色扮演':
+            # Keep both optional. Reuse existing services before suggesting any download.
+            intent,mood=scenes.resolve(app,('intent','mood'),1,True)
+            if rows[3]['new']:rows[3]=intent
+            rows.append(mood)
     for row in rows:
         v = row['recipe']
         if row['new']:
@@ -40,9 +45,10 @@ def plan(lib, specs, issues, recipe, nodes, app=None):
 def selected(rows, choices):
     keys = set(choices)
     if 'rank' in keys and 'kb' not in keys:raise ValueError('加强排序需要先勾选知识库检索。')
-    if not keys-{'rank'} <= ({'kb','judge','asr','tts'} if len(rows)==6 else {'kb','judge'}):
+    choices_by_id=dict(zip(('kb','rank','judge','asr','tts','mood'),rows[1:]))
+    if not keys<=choices_by_id.keys():
         raise ValueError('配套选项已变化。')
-    return [rows[0]] + [row for key,row in zip(('kb','rank','judge','asr','tts'),rows[1:]) if key in keys]
+    return [rows[0]] + [row for key,row in choices_by_id.items() if key in keys]
 
 
 def preflight(page, rows):
@@ -89,7 +95,7 @@ def confirm_setup(page,recipe,rows,found,return_to_chat=False):
         for row in rows:
             if not row['new'] and row['bytes']:
                 row.update(bytes=0,source='已有相同文件 · 原地检测',verified=True)
-        chat,embed,rank,judge,asr,tts=rows
+        chat,embed,rank,judge,asr,tts,*extra=rows
         fit=machine_fit.evaluate(recipe,page.fit_data) if page.fit_time else None
         hint=(fit.label+' · '+fit.reason) if fit else '尚未完成硬件评估'
         options=[
@@ -97,6 +103,12 @@ def confirm_setup(page,recipe,rows,found,return_to_chat=False):
             ('rank','加强排序 · 会同时选中检索',rank['name']+' · '+rank['source'],rank['bytes']),
             ('judge','意图分类 · 给插件判断问题类型',
              judge['name']+' · '+judge['source']+'。首次需另留 3 GiB 运行环境。',judge['bytes'])]
+        if extra:
+            mood=extra[0]
+            detail=mood['name']+' · '+mood['source']
+            if mood['new'] and not page.lib.engines.ready('judge'):
+                detail+=' · 与意图分类共用 ONNX 环境，合计另留 3 GiB'
+            options.insert(0,('mood','识别台词情绪 · 供插件使用，不改变角色回复',detail,mood['bytes']))
         for row,caption in ((asr,'语音转文字'),(tts,'文字朗读')):
             mode=row['role']
             detail=row['name']+' · '+row['source']

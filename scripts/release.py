@@ -90,12 +90,28 @@ def compiler():
     with zipfile.ZipFile(io.BytesIO(blob)) as z:z.extractall(temp/'toolchain')
     return temp/'toolchain/nsis-3.13/Bin/makensis.exe'
 
+def wizard_art(dst):
+    # Reuse the app's forest panorama and icon; no network or system fonts needed.
+    from PIL import Image,ImageOps
+    w,h=492,942
+    sky=Image.open(SRC/'ridge.png').convert('RGB')
+    scenery=ImageOps.fit(sky,(w,590),method=Image.Resampling.LANCZOS,centering=(.816,.5))
+    panel=Image.new('RGB',(w,h),'#0e3036')
+    panel.paste(scenery,(0,h-590))
+    mask=Image.new('L',(1,h))
+    mask.putdata([round(255*max(0,min(1,(h-y-380)/214))) for y in range(h)])
+    panel.paste(Image.new('RGB',panel.size,'#0e3036'),mask=mask.resize(panel.size))
+    logo=Image.open(SRC/'linshu.ico').convert('RGBA').resize((174,174),Image.Resampling.LANCZOS)
+    panel.paste(logo,((w-logo.width)//2,135),logo)
+    panel.save(dst/'wizard.bmp')
+
 def installer():
     from PIL import Image
     dst=HERE/'dist'
     notice=b'\xef\xbb\xbf'+b''.join(b'\r\n\r\n=== '+n.encode()+b' ===\r\n'+b for n,b in notices())
     (dst/'ThirdPartyNotices.txt').write_bytes(notice)
     Image.open(SRC/'linshu.ico').convert('RGBA').save(dst/'icon.png')
+    wizard_art(dst)
     nsis=compiler()
     base,_,beta=VERSION.partition('-beta.')
     numeric=base+'.'+(beta or '65535')

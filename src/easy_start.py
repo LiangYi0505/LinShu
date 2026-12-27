@@ -66,7 +66,9 @@ def art_choice(scene,available):
     if key is None:return None
     if available.get(key)==0:return key
     # Identical graph and input type, never silently use an incompatible checkpoint.
-    return next((s for s,n in available.items() if n==0),key)
+    from drawing.catalog import IMAGES
+    return next((s for s,n in available.items() if n==0 and s in IMAGES and
+                 IMAGES[s]['graph']==IMAGES[key]['graph']),key)
 
 def apply_art(page,scene,key,source=None):
     title,_,style,ratio,example=ART[scene]

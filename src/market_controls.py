@@ -8,7 +8,7 @@ from themes import palette as P
 
 # The compact view uses the same identifiers as the detailed category buttons.
 PURPOSES = {
-    '对话与编程': (('日常对话', r.CHAT), ('写代码', '代码编程'), ('推理问答', '推理问答'), ('翻译', '文本翻译')),
+    '对话与编程': (('日常对话', r.CHAT), ('写代码', '代码编程'), ('推理问答', '推理问答'), ('翻译', '文本翻译'), ('角色扮演', '角色扮演')),
     '检索与排序': (('向量检索', r.EMBED), ('结果重排', r.RANK)),
     '语音': (('文字转语音', r.TTS), ('语音转文字', r.ASR)),
 }
@@ -72,9 +72,10 @@ class Toolbar:
         if not self.purposes:
             return y
         p = self.page
+        step=min(106,self.w//(len(self.purposes)+1))
         for j, (name, kind) in enumerate((('全部用途', self.group), *self.purposes)):
             on = p.focus_kind == kind
-            c.button(x + 106*j, y, 100, 31, 'use-' + str(j), partial(p.go, 'market', kind), None,
+            c.button(x + step*j, y, step-6, 31, 'use-' + str(j), partial(p.go, 'market', kind), None,
                      name, bg=P.TINT if on else None, col=P.ACCENT if on else P.SUB, bold=on)
         return y + 44
 
@@ -119,6 +120,8 @@ class Toolbar:
             used += 105
         if p.fit_busy:
             msg = '正在评估…'
+        elif self.result.rows and self.result.rows[0][0].get('special')=='云端 API' and len(self.result.rows)==1:
+            msg = '仅供查看 · 不在本机安装'
         elif getattr(getattr(p,'market_index',None),'variants',None):
             msg = f'{len(self.result.rows)} 款 · 已合并版本'
         elif p.fit_view == 'fit':

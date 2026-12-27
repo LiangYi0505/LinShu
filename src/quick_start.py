@@ -111,7 +111,6 @@ class QuickStart(studio.Page):
         if page and not page.busy:page.tools.care.scan()
 
     def art(self,scene):
-        title=easy.ART[scene][0]
         if scene in ('edit','scale'):
             path=filedialog.askopenfilename(parent=self.app,title='选择原图',filetypes=[('图片','*.png *.webp *.jpg *.jpeg')])
             if not path:return
@@ -122,19 +121,16 @@ class QuickStart(studio.Page):
             page=self.app.open_drawing()
             if page and not page.busy:page.enlarge(source)
             return
-        available=self.data[2] if self.data else {}
-        key=easy.art_choice(scene,available)
-        from drawing.catalog import IMAGES
-        if key!=easy.ART[scene][1]:
-            if messagebox.askyesno('优先用已有模型','找到兼容模型 '+IMAGES[key]['name']+'，风格可能略有不同。\n\n点「是」直接复用，点「否」选原推荐模型。',parent=self.app) is False:
-                key=easy.ART[scene][1]
+        key=easy.ART[scene][1]
         page=self.app.open_drawing()
-        if page and not page.busy:easy.apply_art(page,scene,key,source)
+        if page and not page.busy:
+            easy.apply_art(page,scene,key,source)
 
     def actions(self):
         app=self.app
         if self.section=='bot':
             return [
+                ('quick-companion','link','搭建 QQ 陪伴机器人','检查 AstrBot、陪伴小屋和记忆面板，选装地图和视频。','开始部署',app.open_companion),
                 ('quick-bridge','link','收发 QQ 消息','优先使用已有 SnowLuma，不用下载模型。','设置连接',self.bridge),
                 ('quick-api','book','让 AstrBot 查资料','只需一个向量模型，不改聊天模型。','接入知识库',partial(app.open_hub,'starter','astrbot')),
                 ('quick-art-bot','photo','让机器人画图','选择绘画引擎和工作流，确认后再绑定机器人。','连接绘画',partial(self.engine,True)),
@@ -176,11 +172,14 @@ class QuickStart(studio.Page):
                     from drawing.catalog import IMAGES
                     from drawing.assets import SIZE
                     sizes=self.data[2] if self.data else {}
-                    key=easy.art_choice(k,sizes)
+                    key=easy.ART[k][1]
                     v=IMAGES[key]
-                    if self.data:
+                    if self.data and key in sizes:
                         total=sizes[key]+(0 if self.data[1] else SIZE)
                         tip=('预计下载 '+r.human(total) if total else '本机已有')+' · '+('含便携引擎' if not self.data[1] else '独立引擎')+' · 建议 '+str(v['vram'])+' GB 显存'
+                        other=easy.art_choice(k,sizes)
+                        if other!=key:
+                            tip='推荐 '+v['name']+' · 可改用本机 '+IMAGES[other]['name']
                         if app.vmem[1] and app.vmem[1]<v['vram']*1024:tip+=' · 建议小画幅'
                     else:tip='独立创作，先查看方案，确认后再下载。'
                 rows.append(('quick-art-'+k,'photo',title,tip,'选择原图' if k in ('edit','scale') else '使用模板',partial(self.art,k)))
@@ -217,7 +216,7 @@ class QuickStart(studio.Page):
         c.label(x,y+86,hint,14,P.SUB,limit=w-8)
         y+=118
         for k,icon,name,desc,button,fn in rows:
-            strong=k in ('quick-existing','quick-engine') or name=='均衡推荐'
+            strong=k in ('quick-companion','quick-existing','quick-engine') or name=='均衡推荐'
             c.rect(x,y,w,82,14,P.TINT if strong else P.PANEL,P.ACCENT_EDGE if strong else P.LINE)
             c.icon(x+32,y+41,icon,P.ACCENT,22)
             c.label(x+62,y+26,name,16,P.MAIN,True,limit=w-226)
@@ -255,7 +254,7 @@ class QuickStart(studio.Page):
         y+=head
         tasks=[('model','chat','在电脑上聊天','已有模型直接用，没有就按电脑配置推荐。','开始聊天','BLUE','chat'),
                ('draw','photo','画一张图','选模板，写描述。不用自己搭工作流。','选择模板','PINK','art'),
-               ('bot','link','连接机器人','收发 QQ 消息、查资料或让机器人画图。','选择用途','GREEN','bot'),
+               ('bot','link','连接机器人','搭建 QQ 陪伴机器人、查资料或画图。','选择用途','GREEN','bot'),
                ('resources','folder','使用已有模型','检查本机资源，也可以从其他文件夹导入。','检查本机资源','LILAC','local')]
         for i,(key,ic,title,desc,action,color,section) in enumerate(tasks):
             left=x+i%cols*(cw+gap)

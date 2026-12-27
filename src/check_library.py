@@ -232,17 +232,17 @@ def run(host):
                         summary.append('Simple view + catalog search')
                         d.pick_node('gh')
                         wait(220)
-                        assert d.market_index.result.counts==(114,11)
+                        assert d.market_index.result.counts==(145,11)
                         d.choose_scope('direct')
                         wait(180)
                         assert any(t[4].startswith('direct') for t in d.canvas.targets)
                         d.choose_scope('all')
                         wait(180)
-                        assert len(d.market_index.result.rows)==114 and 0<sum(t[4].startswith('get') for t in d.canvas.targets)<20
+                        assert len(d.market_index.result.rows)==145 and 0<sum(t[4].startswith('get') for t in d.canvas.targets)<20
                         assert sum(t[4].startswith('filter') for t in d.canvas.targets)==11
                         d.go('market','判断模型')
                         wait(180)
-                        assert d.market_index.result.counts==(10,0)
+                        assert d.market_index.result.counts==(13,0)
                         assert sum(t[4].startswith('purpose') for t in d.canvas.targets)==6
                         assert (Path(__file__).parent/'judge_host.py').is_file()
                         d.keywords.set('Chinese-Emotion-Small')
@@ -259,7 +259,7 @@ def run(host):
                         d.go('market')
                         wait(150)
                         full,direct=d.market_index.result.counts
-                        assert (full,direct)==(114,11)
+                        assert (full,direct)==(145,11)
                         summary.append(f'GitHub: {direct} releases + {full-direct} project entries, 11 filters')
                         d.pick_node('auto')
                         wait(120)

@@ -407,7 +407,8 @@ class Center(studio.Page):
             else:self.preview(c,x,w)
             return
         snow=self.tab in ('全部','消息桥接')
-        cards=[('Agent','AstrBot 知识库','查资料只需向量检索，排序可选。只收发消息不用配置。','接入知识库','link',partial(self.app.open_hub,'starter','astrbot')),
+        cards=[('Agent','QQ 陪伴机器人','从连接 QQ 到配置陪伴小屋、记忆、地图和视频。','部署向导','link',self.app.open_companion),
+               ('Agent','AstrBot 知识库','查资料只需向量检索，排序可选。只收发消息不用配置。','接入知识库','link',partial(self.app.open_hub,'starter','astrbot')),
                ('运行环境','推理引擎',f'已有 {self.ready} / 5 项就绪  ·  管理 llama.cpp、语音与判断引擎。','管理环境','chip',partial(self.app.open_hub,'env'))]
         cards=[v for v in cards if self.tab in ('全部',v[0])]
         banner=bool(self.message or self.store.error or self.sources.error or self.sources.channel_error)
@@ -433,7 +434,7 @@ class Center(studio.Page):
             c.icon(x+44,y+47,ic,P.ACCENT,23)
             c.label(x+85,y+30,title+'   ·   '+category,16,P.MAIN,True)
             c.label(x+85,y+61,note,13,P.SUB,limit=w-261)
-            self.btn(c,end-146,y+28,126,'card-'+category,fn,None,action,'tint')
+            self.btn(c,end-146,y+28,126,'card-companion' if title=='QQ 陪伴机器人' else 'card-'+category,fn,None,action,'tint')
             y+=106
         c.scrollbar(5,17,36,4)
     def snow(self,c,x,y,w):

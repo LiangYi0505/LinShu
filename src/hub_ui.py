@@ -541,7 +541,7 @@ class HubPage(PopupMenus,tk.Frame):
             self.market_entry.place(x=x+40,y=y-13,width=width-82,height=26)
         else:
             self.market_entry.place_forget()
-            c.label(x+40,y,'搜索模型或用途，如「千问 4B」「判断」「检索」',13,P.DIM,limit=width-100)
+            c.label(x+40,y,'搜索模型或用途，如「角色扮演」「中文情绪」「千问」',13,P.DIM,limit=width-100)
             c.label(x+width-15,y,'Ctrl F',12,P.DIM,anchor='e')
         if self.keywords.get():c.button(x+width-37,y-16,32,32,'market-clear',self.clear_search,'close',tip='清空搜索')
         if short:
@@ -608,6 +608,11 @@ class HubPage(PopupMenus,tk.Frame):
         c.rect(x,y,w,109,13,P.PANEL,P.LINE)
         self.glyph(c,x+17,y+18,v['kind'])
         c.label(x+76,y+27,v['name'],16,P.MAIN,True,limit=w-247)
+        if v.get('special')=='云端 API':
+            c.label(x+76,y+53,'云端 API   ·   需单独申请密钥，按平台计费',13,P.SUB,limit=w-240)
+            c.label(x+76,y+80,'查看官方用法，不下载模型，也不会发送聊天内容。',13,P.SUN,limit=w-232)
+            self.btn(c,x+w-150,y+35,128,'official'+str(j),partial(open_url,self.app,finder.KIMI_DOC),'link','官方说明','tint','打开 Kimi 开放平台文档')
+            return y+122
         c.label(x+76,y+53,v['family']+'   ·   原仓创建 '+v['model_date'],13,P.SUB)
         note=v.get('description') or ('需 '+v['special']+' 专用环境')
         if v.get('resource_plan'):
@@ -833,17 +838,21 @@ class HubPage(PopupMenus,tk.Frame):
         compact=slim and v['kind']==r.CHAT
         c.label(x+156,y+27,v['name'],15 if w<920 else 16,P.MAIN,True,limit=w-(413 if variants else 300 if slim else 470))
         details=v['family']+'   ·   '+r.human(v['size'])+'   ·   原仓创建 '+v['model_date']+('   ·   '+v['license'] if w>846 else '')
-        if compact:
+        if compact or variants:
             details=v['family']+'   ·   下载 '+r.human(v['size'])+'   ·   '+v['license']
-        if v.get('judge_mode'):
+        if slim and v.get('judge_mode'):
+            details=v['family']+'   ·   下载 '+r.human(v['size'])+'   ·   '+('自己填选项' if v['judge_mode']=='choice' else '直接输入一句话')
+        elif v.get('judge_mode'):
             details=details.replace('   ·   原仓创建','   ·   '+('自定义选项' if v['judge_mode']=='choice' else '固定标签')+'   ·  ')
-        c.label(x+75,y+53,details,13,P.SUB,limit=w-(335 if compact else 220 if slim else 395))
+        c.label(x+75,y+53,details,13,P.SUB,limit=w-(335 if compact or variants else 220 if slim else 395))
         note='等待检测结果' if pending else t.route+'   ·   '+(t.reason if t.level or v['kind'] in (r.TTS,r.ASR) else '预计运行占用 '+mf.gb(t.need))
         bundle=v['kind']==r.CHAT and not gh and w>=590
+        if not pending and not t.level and v['repo'] in finder.TIPS:
+            note=finder.TIPS[v['repo']]
+        if variants:
+            self.btn(c,end-248,y+15,108,'versions'+str(j),partial(self.versions,v,variants),None,str(len(variants))+' 个版本 ▾','tint','只选一个即可。4 位均衡，3 位省内存。')
         if compact:
             from beginner import open_setup
-            if variants:
-                self.btn(c,end-248,y+15,108,'versions'+str(j),partial(self.versions,v,variants),None,str(len(variants))+' 个版本 ▾','tint','只选一个即可。4 位均衡，3 位省内存。')
             self.btn(c,end-129,y+15,110,'bundle-'+str(j),partial(open_setup,self,v),None,'补配功能' if existing else '一键配置','blue','默认只装聊天，可选知识库、语音和意图判断')
             if not existing:
                 self.btn(c,end-129,y+60,110,'get'+str(j),partial(self.source_menu,v),None,'下载 ▾',tip='选择来源，加入下载中心，按下载设置安装')
@@ -852,7 +861,7 @@ class HubPage(PopupMenus,tk.Frame):
             self.btn(c,end-248,y+60,108,'bundle-'+str(j),partial(open_setup,self,v),None,'一键配置','tint',
                      '只装聊天，或选配知识库、语音和意图分类')
         c.label(x+75,y+81,note,13,getattr(P,color) if t.level and not pending else P.SUB,limit=w-(392 if gh else 335 if bundle else 240))
-        c.hit(x+12,y+10,w-(270 if compact or slim and bundle else 155 if slim else 328),81,key,partial(self.expand_fit,v['repo']),v['name']+'\n'+v['repo']+'\n点击查看硬件评估依据')
+        c.hit(x+12,y+10,w-(270 if compact or variants or slim and bundle else 155 if slim else 328),81,key,partial(self.expand_fit,v['repo']),v['name']+'\n'+v['repo']+'\n点击查看硬件评估依据')
         if not compact:self.btn(c,end-129,y+60,110,'basis'+str(j),partial(self.expand_fit,v['repo']),'up' if expanded else 'down','收起依据' if expanded else '评估依据')
         if expanded:
             c.rect(x+18,y+104,w-36,1,0,P.LINE)

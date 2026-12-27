@@ -157,10 +157,13 @@ class Engines:
         self.audio=self.home/('audio-'+hashlib.sha256((ROOT/'voice_host.py').read_bytes()).hexdigest()[:12]+'.py')
     def judge_path(self,mode=None):
         # Models installed by 1.10 already reference the previous immutable host.
-        if mode=='judge':
-            prev='0cd0c98498fb4b43255b842046e58bbef1e6546ef5ffa7c1503ca1cfd4f94f1b'
-            old=self.home/('judge-'+prev[:12]+'.py')
-            if not self.judge_path().exists() and old.is_file() and hashlib.sha256(old.read_bytes()).hexdigest()==prev:return old
+        if mode and not self.judge_path().exists():
+            previous=['70ad9fdba06b724fe19f98d795575423a4423ba9ab5826d74bf442136fe7bf01']
+            if mode=='judge':
+                previous.append('0cd0c98498fb4b43255b842046e58bbef1e6546ef5ffa7c1503ca1cfd4f94f1b')
+            for prev in previous:
+                old=self.home/('judge-'+prev[:12]+'.py')
+                if old.is_file() and hashlib.sha256(old.read_bytes()).hexdigest()==prev:return old
         return self.home/('judge-'+hashlib.sha256((ROOT/'judge_host.py').read_bytes()).hexdigest()[:12]+'.py')
     def python(self,mode):
         own=self.home.parent/'venv'/'tts-venv'/'Scripts'/'python.exe'

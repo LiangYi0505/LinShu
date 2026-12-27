@@ -20,6 +20,7 @@ from ink import CJK, font
 
 from . import assets, atelier, catalog, graphs, routes as art_routes, service, view
 from .shelf import Shelf
+from . import readiness
 from .local_workflow import Workflow, relative, TEMPLATES, styles, import_weights
 
 EXAMPLE = 'illustration of a little orange cabin in a pine forest beside a beautiful mountain lake, sunset, reflections, art print, indigo and orange, beautiful landscape, richly detailed'
@@ -87,6 +88,9 @@ class Drawing(studio.Page):
             self.modules.visible = False
             self.canvas.scroll(0)
         self.shelf.tab = 'create'
+        self.parts_open = False
+        self.parts_page = 0
+        self.recommended = key
         self.advanced = False
         if self.ratio not in graphs.RATIOS:
             self.ratio = '1:1'
@@ -144,13 +148,48 @@ class Drawing(studio.Page):
         self.menu(choices,pick)
 
     def refresh(self):
-        self.missing = self.storage.missing(self.card)
         self.engine_ready = self.storage.ready()
-        extras=self.workflow.extras if self.workflow else [self.style_lora[1]] if self.style_lora else ()
-        for item in extras:
-            path = self.storage.models / relative(item)
-            if not path.is_file() or path.stat().st_size != item.size:
-                self.missing += item.size
+        extras = self.workflow.extras if self.workflow else [self.style_lora[1]] if self.style_lora else ()
+        self.parts = readiness.inspect(self.storage, self.card, extras, self.engine_ready)
+        self.missing = sum(v.size for v in self.parts[:-1] if not v.present)
+        self.alternative = None
+        if self.workflow or self.style_lora or self.card['graph'] != 'sd15':
+            return
+        if self.card['key'] != self.recommended:
+            self.alternative = (self.recommended, True)
+        elif self.missing:
+            for key, other in catalog.IMAGES.items():
+                if key != self.recommended and other['graph']=='sd15' and not self.storage.missing(other):
+                    self.alternative = (key, False)
+                    break
+
+    def toggle_parts(self):
+        if self.busy or self.external:
+            return
+        self.parts_page = 0
+        self.parts_open = not self.parts_open
+        self.canvas.schedule()
+
+    def recheck(self):
+        if not self.busy and not self.external:
+            self.refresh()
+            self.parts_page = 0
+            self.notice('已重新检查文件和引擎。生成前还会校验文件内容。')
+
+    def swap_model(self):
+        if self.busy or self.external or not self.alternative:
+            return
+        key, original = self.alternative
+        if not original and self.storage.missing(catalog.IMAGES[key]):
+            self.refresh()
+            self.notice('已有模型文件发生变化，请重新检查。', True)
+            return
+        recommended, steps = self.recommended, self.steps.get()
+        self.choose(key)
+        self.recommended = recommended
+        self.steps.set(steps)
+        self.refresh()
+        self.notice('已换回模板推荐模型。' if original else '已选本机兼容模型，画风可能略有不同。')
 
     def notice(self, msg, bad=False):
         self.error = bad
@@ -172,6 +211,8 @@ class Drawing(studio.Page):
             pass
         elif self.shelf.tab!='create':
             self.shelf.show('create')
+        elif self.parts_open and not self.external:
+            self.toggle_parts()
         elif self.advanced:
             self.options()
         else:
@@ -199,7 +240,7 @@ class Drawing(studio.Page):
     def run(self, title, work, finish, failed=None):
         if self.busy:
             return
-        self.advanced = False
+        self.advanced = self.parts_open = False
         self.busy = True
         self.error = False
         self.token.clear()
@@ -297,7 +338,9 @@ class Drawing(studio.Page):
         self.steps.set(str(steps))
         self.seed.set('')
         self.negative.set('low quality, blurry, watermark, text')
-        if not old or old in (EXAMPLE,getattr(self.shelf,'last_example',None)) or old in [t[-1] for t in TEMPLATES.values()]:
+        from easy_start import ART
+        examples = {t[-1] for t in TEMPLATES.values()} | {t[-1] for t in ART.values()}
+        if not old or old in (EXAMPLE,getattr(self.shelf,'last_example',None)) or old in examples:
             self.prompt.delete('1.0','end')
             self.prompt.insert('1.0',example)
         self.notice(name+' · 可修改描述。已设置画幅和步数，不用安装扩展节点。')
@@ -406,6 +449,12 @@ class Drawing(studio.Page):
         if self.external:
             return True
         self.refresh()
+        if any(v.problem for v in self.parts):
+            self.parts_open = True
+            self.parts_page = 0
+            self.notice('引擎不完整，请点「换目录」选择其他安装位置。' if self.parts[-1].problem
+                        else '请检查清单中的异常文件，原文件不会被覆盖。', True)
+            return False
         size = self.missing + (0 if self.engine_ready else assets.SIZE)
         if not size:
             return True

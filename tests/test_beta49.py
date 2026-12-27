@@ -84,11 +84,25 @@ class Beta49(unittest.TestCase):
         self.assertIn('Q3_K_M',index.select(p).rows[0][0]['name'])
         query='Qwen3.5 4B'
         p.market_more=True
-        self.assertEqual(len(index.select(p).rows),4)
+        self.assertEqual(len(index.select(p).rows),5)
         p.market_more=False
         index.picks.clear()
         p.lib.entries['local']=variants[0][0]
         self.assertIs(index.select(p).rows[0][0],variants[0][0])
+
+    def test_roleplay_helpers_are_optional(self):
+        app=self.app()
+        nodes=dn.Nodes.__new__(dn.Nodes)
+        nodes.choice='auto'
+        nodes.results={}
+        recipe=next(v for v in model_feed.BASE if v['family']=='角色扮演')
+        rows=beginner.plan(app.library,app.specs,{},recipe,nodes,app)
+        self.assertEqual(beginner.selected(rows,()),[rows[0]])
+        helpers=beginner.selected(rows,('judge','mood'))[1:]
+        self.assertEqual([v['recipe']['judge_mode'] for v in helpers],['choice','fixed'])
+        self.assertTrue(all(t['bytes'] and t['routes'] for t in helpers))
+        self.assertIn('Horizon-Labs',helpers[1]['repo'])
+        with self.assertRaises(ValueError):beginner.selected(rows[:-1],('mood',))
 
     def test_voice_is_optional(self):
         app=self.app()

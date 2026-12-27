@@ -8,7 +8,7 @@ def main(root):
     import ai_model_center as m,frame_capture,model_search as finder,engines,download_nodes as dn
     import voice_host,recognize as r,inventory
     a=engines.RECIPES
-    assert len({v['repo'] for v in a})==len(a)==114
+    assert len({v['repo'] for v in a})==len(a)==145
     assert all(len(v['model_date'])==10 for v in a)
     assert finder.matches(a[33],'通义千问4.0 35B Q4') and not finder.matches(a[8],'Qwen4')
     assert finder.matches(a[34],'千问 3.8 27b') and finder.matches(a[49],'语音 音色设计')
@@ -207,6 +207,14 @@ def main(root):
         assert app.content_page.wizard.agent.tab=='models'
         click(app.nav,'quick')
         snap('simple-empty')
+        click(app.nav,'services')
+        assert app.current_cat==m.SERVICES and app.foot.winfo_ismapped() and not app.opened
+        assert 'get-service' in {t[4] for t in app.body.targets}
+        click(app.foot,'expand')
+        assert app.opened and app.streams[app.log_kind].visible
+        click(app.foot,'expand')
+        assert app.foot.winfo_ismapped() and not app.opened
+        click(app.nav,'quick')
         assert not any(t[4] in ('market','logs','tools','live') for t in app.nav.targets)
         with patch('toolbox.engine.candidates',return_value={}):
             click(app.nav,'drawing')
@@ -216,6 +224,36 @@ def main(root):
                 wait(80)
             assert app.content_page.data
             snap('quick-art')
+            from drawing import assets, catalog
+            def state(path,size):
+                return '本机已有' if size==catalog.IMAGES['sd15']['files'][0]['size'] else '需下载'
+            with patch.object(assets,'file_state',side_effect=state), patch.object(assets.Storage,'ready',return_value=True), \
+                    patch('quick_start.messagebox.askyesno',side_effect=AssertionError('template dialog')), \
+                    patch('quick_start.messagebox.askokcancel',side_effect=AssertionError('unexpected consent')):
+                click(app.content_page.canvas,'quick-art-anime')
+                art=app.content_page
+                assert art.card['key']=='anything3' and art.alternative==('sd15',False)
+                assert art.missing and not art.busy
+                snap('anime-inline')
+                click(art.canvas,'draw-parts')
+                assert art.parts_open and any(t[4]=='part-0' for t in art.canvas.targets)
+                snap('anime-parts')
+                click(art.canvas,'draw-recheck')
+                art.prompt.insert('end',', custom prompt')
+                art.steps.set('22')
+                art.seed.set('908')
+                app.toggle_logs();wait()
+                assert app.content_page is art
+                click(art.canvas,'draw-reuse')
+                assert art.card['key']=='sd15' and not art.missing
+                assert art.ratio=='16:9' and art.prompt.get('1.0','end-1c').endswith('custom prompt')
+                assert art.steps.get()=='22' and art.seed.get()=='908'
+                click(art.canvas,'draw-reuse')
+                assert art.card['key']=='anything3' and not app.art_transfer.snapshots()
+            click(app.nav,'drawing')
+            for _ in range(60):
+                if any(t[4]=='quick-art-product' for t in app.content_page.canvas.targets):break
+                wait(80)
             click(app.content_page.canvas,'quick-art-product')
             assert app.content_page.style=='摄影' and not app.content_page.busy
             assert 'teapot' in app.content_page.prompt.get('1.0','end')
@@ -242,6 +280,28 @@ def main(root):
         wait(500)
         assert app.body.targets
         snap('simple-home')
+        for key,name,kind in [('test-bridge','SnowLuma 2.4.3',m.BRIDGE),('test-adapter','本地接口适配器',m.ADAPTER)]:
+            spec=m.ModelSpec(key=key,name=name,category=kind,is_bridge=True,command=['local'],port=5101 if kind==m.BRIDGE else 9312)
+            app.specs[key]=spec
+            app.runtimes[key]=m.ModelRuntime(spec,app.log_queue)
+        app._sync_log_views()
+        click(app.nav,'services')
+        assert set(app.visible_keys())>={'test-bridge','test-adapter'}
+        click(app.top,'service-bridge')
+        assert 'test-bridge' in app.visible_keys() and 'test-adapter' not in app.visible_keys()
+        click(app.top,'service-adapter')
+        assert 'test-adapter' in app.visible_keys() and 'test-bridge' not in app.visible_keys()
+        click(app.top,'service-all')
+        click(app.foot,'logs-snow')
+        assert app.opened and app.streams['snow'].visible
+        snap('simple-services')
+        click(app.foot,'logs-main')
+        assert app.opened and not app.streams['snow'].visible
+        roundtrip()
+        assert app.opened
+        click(app.foot,'expand')
+        assert not app.opened and app.foot.winfo_ismapped()
+        click(app.nav,'models')
         click(app.nav,'mode')
         snap('full-home')
         click(app.nav,'mode')
@@ -261,6 +321,11 @@ def main(root):
         assert any(t[4].startswith('get') for t in page.canvas.targets)
         assert len([t for t in page.canvas.targets if t[4].startswith('get')])<20
         snap('simple-market')
+        for term,shot in [('角色扮演','role'),('中文情绪','emotion'),('kimi 3.2flash','kimi')]:
+            page.keywords.set(term);wait()
+            assert page.market_index.result.rows
+            snap('market-'+shot)
+        page.clear_search();wait()
         click(page.top,'market-find')
         page.market_entry.insert('end','千问3.8')
         wait()
@@ -282,7 +347,7 @@ def main(root):
         click(page.canvas,'all-nodes')
         assert sum(t[4].startswith('get') for t in page.canvas.targets)==1
         click(page.canvas,'purpose0')
-        assert totals('get')==10
+        assert totals('get')==13
         assert totals('official')==3
         snap('simple-judge')
         page.keywords.set('Chinese-Emotion-Small');wait()
@@ -333,6 +398,30 @@ def main(root):
         click(app.nav,'mode')
         app.select_cat(m.ALL);wait()
         snap('simple-compact')
+        click(app.nav,'services')
+        click(app.foot,'expand')
+        assert app.opened and app.body.winfo_height()>=166
+        snap('small-services')
+        click(app.foot,'expand')
+        art=app.open_drawing('anything3');wait()
+        click(art.canvas,'draw-parts')
+        snap('small-parts')
+        art.storage.engine.mkdir(parents=True,exist_ok=True)
+        click(art.canvas,'draw-recheck')
+        assert any(t[4]=='draw-fix' for t in art.canvas.targets)
+        with patch('toolbox.panel.filedialog.askdirectory',return_value='') as directory:
+            click(art.canvas,'draw-fix')
+            directory.assert_called_once()
+        art.storage.engine.rmdir()
+        click(art.canvas,'draw-recheck')
+        assert any(t[4]=='draw-start' for t in art.canvas.targets)
+        art.local_flow('01');wait()
+        click(art.canvas,'draw-parts')
+        snap('workflow-parts')
+        if any(t[4]=='parts-next' for t in art.canvas.targets):
+            click(art.canvas,'parts-next')
+            assert art.parts_page==1
+        click(app.nav,'models')
         roundtrip()
         click(app.top,'recommend');wait(400)
         page=app.content_page

@@ -21,6 +21,32 @@ class Market(unittest.TestCase):
                      fit_time=1,fit_data=hw(),lib=NS(entries={}),install_only=False,market_facets={})
         self.idx=market_index.Index()
 
+    def test_catalog_102(self):
+        import downloads
+        p=self.page
+        p.app=NS(simple=True)
+        for query in ('Kimi 3.2flash','kimi-k3.2-flash','Kimi'):
+            p.keywords.get=lambda:query
+            v,t,_=self.idx.select(p).rows[0]
+            self.assertEqual(v['special'],'云端 API')
+            self.assertIsNone(t)
+            self.assertNotIn('files',v)
+            p.install_only=True
+            self.assertFalse(self.idx.select(p).rows)
+            p.install_only=False
+        p.keywords.get=lambda:'角色扮演'
+        self.assertEqual(self.idx.select(p).rows[0][0]['family'],'角色扮演')
+        p.focus_kind='角色扮演'
+        self.assertEqual(len(self.idx.select(p).rows),2)
+        for v in engines.RECIPES[114:]:
+            model_feed.valid(v)
+            for f in v['files']:
+                self.assertTrue(f['sha256'])
+                url=dn.link(v,'hf',f)
+                self.assertEqual(downloads.parse_link(url,engines.RECIPES),('hf',[v]))
+        shard=next(v for v in engines.RECIPES if 'Qwen4-' in v['repo'] and '#Q3' in v['repo'])
+        with self.assertRaises(ValueError):model_feed.valid(dict(shard,repo=shard['repo'].replace('Q3_K_XL','Q5_K_M')))
+
     def test_signature_and_groups(self):
         _,rows=model_feed.unpack(model_feed.BUNDLE.read_bytes())
         self.assertGreaterEqual(len(rows),len(engines.RECIPES))
@@ -121,7 +147,7 @@ class Market(unittest.TestCase):
         p.focus_kind='判断与分类'
         p.judge_family='情绪识别'
         p.market_facets['labels']='固定标签'
-        self.assertIn('Chinese-Emotion-Small',self.idx.select(p).rows[0][0]['name'])
+        self.assertEqual({v['repo'] for v,_,_ in self.idx.select(p).rows},{'Johnson8187/Chinese-Emotion-Small'})
         self.assertFalse(f.accepts({'name':'中文','original':'other/unknown'}, {'language':'中文优化'}))
 
     def test_retrieval_and_drawing_rules(self):

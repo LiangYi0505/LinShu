@@ -45,6 +45,19 @@ def valid(path, size, digest, cancel):
     return True
 
 
+def file_state(path, size):
+    # A cheap snapshot, not a content hash. obtain() still verifies the full file.
+    try:
+        st = path.stat()
+        if not path.is_file() or st.st_size != size or st.st_nlink != 1 or r.linked(path):
+            return '文件异常'
+    except FileNotFoundError:
+        return '需下载'
+    except OSError:
+        return '读取失败'
+    return '本机已有'
+
+
 def occupied(dest, size):
     """Credit reusable bytes for disk planning only. Verification still runs in obtain."""
     for path in (dest, dest.with_name(dest.name + '.part')):
@@ -228,7 +241,7 @@ class Storage:
 
     def missing(self, card):
         return sum(
-            f['size'] for p, f in self.assets(card) if not p.is_file() or p.stat().st_size != f['size']
+            f['size'] for p, f in self.assets(card) if file_state(p, f['size']) != '本机已有'
         )
 
     def ensure_engine(self, token, report):

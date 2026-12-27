@@ -18,7 +18,7 @@ DOMAIN=b'LinShu/catalog/1\x00'
 REPO_ID=r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,95}/[A-Za-z0-9_][A-Za-z0-9_.-]{0,115}'
 NEED=set('repo rev original name kind family license project files size model_date ram scale'.split())
 ALLOW=NEED|set('github engine_project sources source_files judge_mode judge_lang runtime kv_per_token layers context architecture publisher price_status'.split())
-KINDS={r.CHAT:('日常对话','代码编程','推理问答','文本翻译'),r.EMBED:('语义检索',),r.RANK:('结果重排',),
+KINDS={r.CHAT:('日常对话','角色扮演','代码编程','推理问答','文本翻译'),r.EMBED:('语义检索',),r.RANK:('结果重排',),
        r.TTS:('语音合成',),r.ASR:('语音识别',),r.JUDGE:search.JUDGE_FAMILIES}
 EXT={'.json','.txt','.model','.safetensors','.bin','.onnx','.gguf'}
 def canonical(obj):
@@ -43,8 +43,8 @@ def valid(v):
     require(type(sources) is list and 0<len(sources)==len(set(sources)) and set(sources)<=dn.DOMAINS.keys())
     require(('gh' in sources)==('github' in v) and ('hf' in sources or sources==['gh']))
     suffix = r'(?:#[A-Za-z0-9._-]+)?' if sources==['gh'] else ''
-    if v['kind']==r.CHAT and sources==['hf','mirror']:
-        suffix = r'(?:#(?:Q[345]_K_M|Q8_0))?'
+    if v['kind'] in (r.CHAT,r.EMBED,r.RANK) and sources==['hf','mirror']:
+        suffix = r'(?:#(?:Q[345]_K_M|Q3_K_XL|Q8_0))?'
     require(re.fullmatch(REPO_ID+suffix,v['repo']))
     require(re.fullmatch(REPO_ID,v['original']) and re.fullmatch('https://github[.]com/'+REPO_ID,v['project']))
     require(type(v.get('engine_project',False)) is bool)
@@ -67,7 +67,9 @@ def valid(v):
         require(f['blob'] is None or re.fullmatch('[0-9a-f]{40}',f['blob']))
         require((f['sha256'] is None and f['blob'] and f['size']<10*r.SIZE and Path(name).suffix in ('.json','.txt','.model')) or re.fullmatch('[0-9a-f]{64}',f['sha256'] or ''))
     if '#' in v['repo'] and sources!=['gh']:
-        require(len(names)==1 and next(iter(names)).endswith('-'+v['repo'].split('#')[1].lower()+'.gguf'))
+        # A quant suffix must describe every local shard, not just the first file.
+        suffix='-'+v['repo'].split('#')[1].lower()+'.gguf'
+        require(all((re.sub(r'-[0-9]{5}-of-[0-9]{5}\.gguf$', '.gguf', n) if len(names)>1 else n).endswith(suffix) for n in names))
     require(sum(f['size'] for f in v['files'])==v['size'])
     source_files=v.get('source_files',{})
     require(type(source_files) is dict and set(source_files)<=set(sources)-{'gh'})

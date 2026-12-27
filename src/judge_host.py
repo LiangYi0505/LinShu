@@ -8,6 +8,24 @@ LABELS={'positive':'正面','negative':'负面','neutral':'中性','very positiv
         'easy':'简单','medium':'中等','hard':'困难','h':'仇恨','h2':'威胁性仇恨','hr':'骚扰','ok':'正常',
         's':'性内容','s3':'未成年人相关性内容','sh':'自伤','v':'暴力','v2':'血腥暴力'}
 
+EMOTIONS={
+ 'admiration':'钦佩','amusement':'觉得好笑','anger':'愤怒','annoyance':'烦躁','approval':'赞同',
+ 'caring':'关心','confusion':'困惑','curiosity':'好奇','desire':'渴望','disappointment':'失望',
+ 'disapproval':'反对','disgust':'厌恶','embarrassment':'尴尬','excitement':'兴奋','fear':'害怕',
+ 'gratitude':'感激','grief':'悲痛','joy':'开心','love':'喜爱','nervousness':'紧张','optimism':'乐观',
+ 'pride':'自豪','realization':'恍然大悟','relief':'如释重负','remorse':'懊悔','sadness':'难过',
+ 'surprise':'惊讶','neutral':'中性'}
+
+def multi_result(labels,logits,thresholds):
+    # Independent sigmoid probabilities, not mutually exclusive softmax classes.
+    if len(labels)!=len(logits) or not all(math.isfinite(x) for x in logits):
+        raise ValueError('多标签输出无效')
+    scores={EMOTIONS[k]:1/(1+math.exp(-max(-80,x))) for k,x in zip(labels,logits)}
+    hits=[EMOTIONS[k] for k in labels if scores[EMOTIONS[k]]>=thresholds[k]]
+    hits.sort(key=scores.get,reverse=True)
+    return dict(label=hits[0] if hits else '没有明显情绪',labels=hits,
+                confidence=max(scores.values()),scores=scores)
+
 def probs(values):
     if not values or not all(math.isfinite(x) for x in values):raise ValueError('模型输出无效')
     best=max(values)
@@ -16,12 +34,18 @@ def probs(values):
     return [v/total for v in weights]
 
 class Classifier:
+    thresholds=None
     def __init__(self,path,task):
         import onnxruntime as ort
         from tokenizers import Tokenizer
         self.task=task
         cfg=json.loads((path.parent/'config.json').read_bytes())
         self.labels=[cfg['id2label'][str(i)] for i in range(len(cfg['id2label']))]
+        if cfg.get('problem_type')=='multi_label_classification' and set(self.labels)==set(EMOTIONS):
+            self.thresholds=json.loads((path.parent/'thresholds.json').read_bytes())
+            if task!='fixed' or set(self.thresholds)!=set(EMOTIONS) or not all(
+                    type(x) in (float,int) and 0<x<1 for x in self.thresholds.values()):
+                raise ValueError('情绪阈值与模型不匹配')
         if task=='choice':
             self.positive=self.labels.index('entailment')
             self.negative=self.labels.index('contradiction' if 'contradiction' in self.labels else 'not_entailment')
@@ -59,6 +83,8 @@ class Classifier:
             ps=probs(values)
             idx=ps.index(max(ps))
             return dict(answers={'intent':dict(choice=keys[idx],confidence=ps[idx])})
+        if self.thresholds is not None:
+            return multi_result(self.labels,self.logits(text),self.thresholds)
         scores=probs(self.logits(text))
         labels=[LABELS.get(k.lower(),k) for k in self.labels]
         idx=scores.index(max(scores))

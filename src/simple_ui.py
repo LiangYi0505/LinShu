@@ -28,7 +28,6 @@ def switch(app):
     except OSError:
         app.toast('未能保存模式，下次启动将恢复原设置。','error')
     app.simple=value
-    if value and not app.logs_full:app.opened=False
     page=app.content_page
     if not value and not app.specs and page is None and not app.logs_full:app.open_hub()
     if page is not None and hasattr(page,'market_more'):
@@ -49,8 +48,8 @@ def rail(app,h):
     mini=app.compact
     reserved=154 if mini and app.winfo_width()>=1080 else 70
     gap=16 if mini else 30
-    step=min(50,max(30,(h-reserved-92-26-gap)//5))
-    return step,gap,92+step*5+gap
+    step=min(50,max(30,(h-reserved-92-26-gap)//6))
+    return step,gap,92+step*6+gap
 
 def nav(app,c,m):
     w,h=c.w,c.h
@@ -58,13 +57,13 @@ def nav(app,c,m):
     page=app.content_page
     step,gap,downloads=rail(app,h)
     half=min(21,(step-2)//2)
-    selected='models'
+    selected='services' if page is None and app.current_cat in [m.SERVICES]+m.SERVICE_CATS else 'models'
     if getattr(page,'navtitle',None)=='快速开始':
         selected={'chat':'lab','art':'drawing','bot':'components'}.get(page.section,'quick')
     elif isinstance(page,m.HubPage):
         if page.screen=='tools' or page.busy:selected='downloads'
         elif page.screen=='starter' and page.wizard.agent.guided:selected='components'
-    elif getattr(page,'navtitle',None)=='组件中心':selected='components'
+    elif getattr(page,'navtitle',None) in ('组件中心','QQ 陪伴'):selected='components'
     elif isinstance(page,(m.SettingsPage,m.studio.Hardware,m.scheduling_ui.Schedule,m.EnvironmentPage)) or app.logs_full:selected='settings'
     elif getattr(page,'navtitle',None)=='模型体验':selected='lab'
     elif getattr(page,'navtitle',None)=='AI 绘图':selected='drawing'
@@ -83,9 +82,10 @@ def nav(app,c,m):
         ('lab','聊天','chat',partial(app.open_quick_start,'chat'),None),
         ('drawing','绘画','photo',partial(app.open_quick_start,'art'),None),
         ('components','机器人','link',partial(app.open_quick_start,'bot'),None),
-        ('models','模型库','stack',partial(app.select_cat,m.ALL),count[m.ALL])]):
+        ('models','模型库','stack',partial(app.select_cat,m.ALL),count[m.ALL]),
+        ('services','辅助服务','tools',partial(app.select_cat,m.SERVICES),count[m.SERVICES])]):
         item(*args[:3],92+(j+1)*step,*args[3:])
-    line=92+4*step+step//2+gap//2
+    line=92+5*step+step//2+gap//2
     c.rect(22,line,w-44,1,0,P.LINE)
     item('downloads','下载中心','down',downloads,app.open_task_center)
     c.rect(22,h-66,w-44,1,0,P.LINE)
@@ -110,13 +110,18 @@ def top(app,c,m):
     app.guide.hint_card(c,w-92,9)
     y=h-110
     c.rect(0,y+41,w,1,0,P.LINE)
-    tabs(c,0,y,[('mine','我的模型','stack',partial(app.select_cat,m.ALL),title=='模型'),
-                ('recommend','推荐模型','cube',app.open_market,False),
-                ('live','运行中','pulse',partial(app.select_cat,m.LIVE),active==m.LIVE)])
-    if title=='辅助服务':
+    services=title=='辅助服务'
+    if services:
+        tabs(c,0,y,[('service-all','全部服务','tools',partial(app.select_cat,m.SERVICES),active==m.SERVICES),
+                    ('service-bridge','消息桥接','link',partial(app.select_cat,m.BRIDGE),active==m.BRIDGE),
+                    ('service-adapter','接口适配','adapter',partial(app.select_cat,m.ADAPTER),active==m.ADAPTER)])
         c.button(w-125,y,125,34,'existing',partial(app.open_hub,'connect'),'link','已有服务',bg=P.PANEL,edge=P.LINE,col=P.ACCENT)
-    elif w>525:
-        c.button(w-134,y,134,34,'astrbot',partial(app.open_hub,'starter','astrbot'),'book','AstrBot 知识库',bg=P.TINT,col=P.ACCENT)
+    else:
+        tabs(c,0,y,[('mine','我的模型','stack',partial(app.select_cat,m.ALL),title=='模型'),
+                    ('recommend','推荐模型','cube',app.open_market,False),
+                    ('live','运行中','pulse',partial(app.select_cat,m.LIVE),active==m.LIVE)])
+        if w>525:
+            c.button(w-134,y,134,34,'astrbot',partial(app.open_hub,'starter','astrbot'),'book','AstrBot 知识库',bg=P.TINT,col=P.ACCENT)
     width=w-142
     cy=h-34
     focus=app.focus_get()==app.search
@@ -125,6 +130,10 @@ def top(app,c,m):
     c.hit(0,cy-20,width,40,'find',app.find,'Ctrl + F')
     if not focus and not app.q.get():c.label(41,cy,'搜索名称、用途或端口',13,P.DIM)
     if app.q.get():c.button(width-37,cy-16,32,32,'clear',lambda:app.q.set(''),'close')
+    if services:
+        c.button(w-130,cy-20,130,40,'component-center',app.open_components,'tools','组件中心',
+                 bg=P.ACCENT,hover=P.ACTIVE,col=P.INK,bold=True,n=17)
+        return
     c.button(w-130,cy-20,130,40,'import',app.import_model,'plus','添加模型',
              bg=P.ACCENT,hover=P.ACTIVE,col=P.INK,bold=True,n=17)
 
@@ -140,7 +149,7 @@ def card(app,c,x,y,w,h,key,m,status,fg,fill,why,active,swap,blocker):
     avail=w-409
     c.label(cx,cy-16,spec.ui_name(),16,P.MAIN,True,limit=avail)
     detail=why or spec.purpose() or m.display_cat(cat)
-    if not why and detail==cat:detail=m.LABELS[cat][1]
+    if not why and detail in (cat,'未命名模型'):detail=m.LABELS[cat][1]
     if not why and m.display_cat(cat) not in detail:detail=m.display_cat(cat)+'  ·  '+detail
     c.label(cx,cy+15,detail,13,P.SUB,limit=avail)
     c.hit(cx,y+11,avail,h-22,key+'name',partial(app.open_config,key),spec.name+'\n'+detail)

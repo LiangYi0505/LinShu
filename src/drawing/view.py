@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageOps
 import recognize as r
 from themes import palette as P
 
-from . import atelier, catalog, graphs
+from . import atelier, catalog, graphs, readiness
 
 
 def controls(p, c, x, top, w, h):
@@ -184,7 +184,7 @@ def controls(p, c, x, top, w, h):
     info = (
         'ComfyUI · ' + ('林枢托管' if p.modules.owned else '已有服务') + ' · 不重复下载'
         if p.external
-        else ('需下载 ' + r.human(p.missing) if p.missing else '权重已就绪')
+        else ('模型需下载 ' + r.human(p.missing) if p.missing else '权重已找到')
     )
     if recipe and not p.workflow:
         info = (('Krea 2' if recipe.krea else 'MOSS') if recipe.no in ('01','02') else 'Z-Image Turbo')
@@ -192,11 +192,13 @@ def controls(p, c, x, top, w, h):
     if not p.external:
         if p.workflow:
             info = ('MOSS' if p.workflow.key=='moss' else 'Z-Image')+' · '+info
-        info += (' · 自动装引擎' if not p.engine_ready else ' · 独立引擎') + (
+        info += (' · 需装引擎' if not p.engine_ready else ' · 独立引擎') + (
             ' · 实验性' if card['key'] != 'sd15' else ''
         )
     if p.style_lora and not p.external and not recipe:
         info='风格 '+str(p.style_lora[2])+' · '+info
+    if not p.external and any(v.problem for v in p.parts):
+        info='请检查右侧异常项，原文件不会被覆盖'
     if h>=530 and not p.advanced and not p.busy:
         if not p.external:
             c.button(x,y-35,112,30,'draw-templates',p.templates,None,
@@ -211,6 +213,11 @@ def controls(p, c, x, top, w, h):
     if p.busy:
         btn_title = '正在取消…' if p.token.is_set() else '取消任务' if not p.external else '停止等待'
         p.btn(c, x, y, w, 'draw-cancel', p.cancel, 'close', btn_title, 'tint')
+    elif not p.external and any(v.problem for v in p.parts):
+        btn(x, y, w - 115, 'draw-inspect', p.recheck if p.parts_open else p.toggle_parts,
+            'restart' if p.parts_open else 'list', '重新检查' if p.parts_open else '查看异常', 'main')
+        btn(end - 105, y, 105, 'draw-fix', p.modules.change_location if p.parts[-1].problem else p.select_model,
+            None, '换目录' if p.parts[-1].problem else '换模型')
     elif not p.external and (p.missing or not p.engine_ready):
         btn(x, y, w - 115, 'draw-start', p.generate, 'play', '安装并生成', 'main')
         btn(end - 105, y, 105, 'draw-install', p.install, 'down', '后台安装')
@@ -244,24 +251,32 @@ def paint(p, c):
     c.rect(pad, top, left, h, 18, P.PANEL, P.LINE)
     c.rect(x, top, right, h, 18, P.PANEL, P.LINE)
     controls(p, c, pad + 20, top + 19, left - 40, h - 34)
-    c.label(x + 21, top + 32, '作品预览' if p.path else '灵感示例', 16, P.MAIN, True)
+    c.label(x + 21, top + 32, '资源检查' if p.parts_open and not p.external and not p.busy else '作品预览' if p.path else '灵感示例', 16, P.MAIN, True)
     if p.path:
         p.btn(c, end - 117, top + 15, 97, 'draw-export', None if p.busy else p.export, 'file', '另存为')
-    elif right > 310:
-        c.label(end - 21, top + 32, '内置工作流示例' if p.workflow or isinstance(p.external,atelier.Recipe) else 'SD 1.5 · 示例图', 13, P.SUB, anchor='e')
+    elif right > 310 and not (p.parts_open and not p.external):
+        c.label(end - 21, top + 32, '内置工作流示例' if p.workflow or isinstance(p.external,atelier.Recipe) else '内置示例 · 非生成结果', 13, P.SUB, anchor='e')
     width = right - 40
     height = h - 151
     y = top + 64
-    c.rect(x + 19, y, width + 2, height + 2, 13, P.FIELD)
-    key = (id(p.picture), width, height)
-    if p.preview_key != key:
-        img = ImageOps.contain(p.picture, (width, height), Image.Resampling.LANCZOS).convert('RGBA')
-        mask = Image.new('L', img.size)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, img.width - 1, img.height - 1), 12, fill=255)
-        img.putalpha(mask)
-        p.photo = img
-        p.preview_key = key
-    c.pic(x + right // 2, y + height // 2 + 1, p.photo)
+    inline = not p.external and not p.busy
+    if inline:
+        readiness.banner(p, c, x+20, y, width)
+        y += 88
+        height -= 88
+    if inline and p.parts_open:
+        readiness.checklist(p, c, x+20, y, width, height)
+    else:
+        c.rect(x + 19, y, width + 2, height + 2, 13, P.FIELD)
+        key = (id(p.picture), width, height)
+        if p.preview_key != key:
+            img = ImageOps.contain(p.picture, (width, height), Image.Resampling.LANCZOS).convert('RGBA')
+            mask = Image.new('L', img.size)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, img.width - 1, img.height - 1), 12, fill=255)
+            img.putalpha(mask)
+            p.photo = img
+            p.preview_key = key
+        c.pic(x + right // 2, y + height // 2 + 1, p.photo)
     y = top + h - 56
     if p.busy:
         msg, n, total = p.progress

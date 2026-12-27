@@ -59,7 +59,7 @@ def run(root):
         print('Top:',next(t[5].args[0]['name'] for t in page.canvas.targets if t[4].startswith('get')))
         assert page.fit_view=='all'
         page.keywords.set('qwen4.0');wait()
-        assert sum(t[4].startswith('get') for t in page.canvas.targets)==1
+        assert len(page.market_index.result.rows)==3
         page.clear_search();wait()
         click(next(t[4] for t in page.canvas.targets if t[4].startswith('basis')))
         assert page.fit_open
@@ -164,14 +164,14 @@ def run(root):
         assert not count('direct') and count('other')==gh_other
         click('scope-all')
         click('filter2')
-        assert count('direct')==4 and count('other')==10
+        assert count('direct')==4 and count('other')==13
         click('filter3')
-        assert not count('direct') and count('other')==6
+        assert not count('direct') and count('other')==9
         click('filter4')
-        assert not count('direct') and count('other')==10 and count('purpose')==6
+        assert not count('direct') and count('other')==13 and count('purpose')==6
         snap('github-judge')
         click('purpose4')
-        assert count('other')==3
+        assert count('other')==5
         page.keywords.set('五档');wait()
         assert count('other')==1
         page.clear_search();wait()
@@ -239,13 +239,13 @@ def run(root):
         click('facet-format-GGUF')
         assert all(v.get('layers') or 'GGUF' in v['name'] for v,t,_ in page.market_index.result.rows)
         click('filter4')
-        assert not page.market_facets and not page.facets_open and count('get')==10
+        assert not page.market_facets and not page.facets_open and count('get')==13
         click('market-facets')
         assert count('facet-labels-') and not count('facet-vram-')
         click('facet-language-中文优化')
         assert count('get')==2
         click('purpose4')
-        assert not page.market_facets and count('get')==3
+        assert not page.market_facets and count('get')==5
         click('node-ms')
         page.reset_market();wait()
         assert not page.market_facets and not page.install_only

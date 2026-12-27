@@ -14,7 +14,7 @@ def lead(d,category='日常对话'):
     return next((v for v,t,p in mf.ranked(R,d) if p and v['family']==category),None)
 class Tests(unittest.TestCase):
     def test_catalog(self):
-        self.assertEqual(len(R),114)
+        self.assertEqual(len(R),145)
         self.assertEqual(len({item['repo'] for item in R}),len(R))
         for model in R:
             self.assertTrue(model['scale']>0)
@@ -61,7 +61,7 @@ class Tests(unittest.TestCase):
         self.assertEqual([v for v,t,p in mf.ranked(R,d,'all')],R)
         self.assertTrue(all(not t.level for v,t,p in mf.ranked(R,d,'fit')))
         self.assertNotIn(R[9],[v for v,t,p in mf.ranked(R,d,installed={R[9]['repo']}) if p])
-        self.assertEqual(len({v['family'] for v,t,p in mf.ranked(R,d) if p}),13)
+        self.assertEqual(len({v['family'] for v,t,p in mf.ranked(R,d) if p}),14)
         self.assertEqual(mf.ranked([],d),[])
     def test_dispatch_reserve(self):
         self.assertIsNone(lead(hw(65536,3000,8)))

@@ -223,8 +223,16 @@ class ResourceView:
         self.p.menu(items,select)
 
     def hint(self):
-        if self.flow in ('06','07'):return '这里切换的是下载清单。改为量化版后，在画布里也要选 GGUF 分支。'
-        if self.flow:return '只补当前方案缺少的权重。扩展节点单独管理，不影响其他方案。'
+        if self.flow:
+            plan=self.index.plans[self.flow,self.alt]
+            if self.s.root:
+                note=self.scan.concerns(plan)
+                if self.flow in ('06','07'):
+                    return (note+' · ' if note else '')+'请在画布中选择与下载清单一致的分支。'
+                return note or '必需文件与节点已找到，生成前会再次核对。'
+            if self.flow not in art.DIRECT or self.alt:
+                return '请先选择外部 ComfyUI 目录，再检查这个工作流需要的模型和节点。'
+            return '独立创作无需额外节点。只补清单里缺少的必需文件。'
         if self.family:return '以下是这款模型的基础文件和可选配件。下载配件不会自动改变画风。'
         if not self.s.root and not self.s.hardware:return '独立创作支持 00、01、02、04 默认方案。扩展节点和画布需外部引擎。'
         gpu=self.s.hardware.get('gpu') or {}

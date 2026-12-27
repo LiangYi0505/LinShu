@@ -206,9 +206,8 @@ class Shelf:
         p = self.p
         plan = self.library.index.plans[no,krea]
         scan = self.library.scan
-        if scan.pending(plan.required) or any(scan.nodes.get(n)!='已加载' for n in plan.plugins):
-            self.library.open_plan(no,krea)
-            return p.notice('请先补齐必需文件并确认节点已加载。',True)
+        if scan.concerns(plan):
+            return self.library.open_plan(no,krea)
         p.workflow = None
         p.reference = None
         p.external = art.Recipe(no,self.port,krea=krea)
@@ -235,7 +234,7 @@ class Shelf:
         elif field=='krea':
             plan = self.library.index.plans[p.external.no,not p.external.krea]
             scan = self.library.scan
-            if scan.pending(plan.required) or any(scan.nodes.get(n)!='已加载' for n in plan.plugins):
+            if scan.concerns(plan):
                 return self.library.open_plan(p.external.no,not p.external.krea)
             p.external = replace(p.external,krea=not p.external.krea)
         else:

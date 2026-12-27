@@ -30,7 +30,7 @@ import themes
 import browser_links
 from pathlib import Path
 import simple_ui as lite, model_search
-import inventory, studio, scheduling_ui, help_center, components, component_panel, quick_start
+import inventory, studio, scheduling_ui, help_center, components, component_panel, quick_start, companion_ui
 import environment_doctor
 import ui_lifetime, updates, gateway, downloads, housekeeping, model_feed
 from hub_ui import HubPage,attach_drop,DnDWrapper
@@ -1704,7 +1704,7 @@ class SettingsPage(WorkspacePage):
         y=-c.offset
         if extra:
             actions=[('performance','性能调度','pulse',self.app.open_scheduler),('hardware','检测电脑','chip',self.app.open_hardware),
-                     ('logs','运行日志','log',self.app.full_log),('maintenance','模型管家','stack',partial(self.app.open_hub,'tools','care'))]
+                     ('logs','全屏日志','log',self.app.full_log),('maintenance','模型管家','stack',partial(self.app.open_hub,'tools','care'))]
             step=(width+8)//4
             for i,(k,title,ic,fn) in enumerate(actions):
                 c.button(left+i*step,y+6,step-8,38,k,fn,ic,title,bg=P.PANEL,col=P.ACCENT,edge=P.LINE,sz=14)
@@ -2480,10 +2480,8 @@ class App(ctk.CTk,DnDWrapper):
             if self.note.winfo_ismapped():self.note.lift()
             return
         self.top.place(x=left,y=0,width=width,height=self.head)
-        hide_foot=self.simple and not self.opened and not self.logs_full
-        self.body.place(x=left,y=self.head,width=width,height=max(1,h-self.head-(8 if hide_foot else 60)-self.logh))
+        self.body.place(x=left,y=self.head,width=width,height=max(1,h-self.head-60-self.logh))
         self.foot.place(x=left,y=h-58-self.logh,width=width,height=58)
-        if hide_foot:self.foot.place_forget()
         stream=self.streams[self.log_kind]
         if self.opened:stream.show(left,h-self.logh,width,self.logh-14)
         else:stream.hide()
@@ -2541,6 +2539,7 @@ class App(ctk.CTk,DnDWrapper):
         returning=self.content_page is not None
         if returning and not self._leave_page():return
         self.current_cat=cat
+        self.body.scroll(0)
         self.q.set('')
         if self.logs_full:
             self.logs_full=self.opened=False
@@ -2552,7 +2551,11 @@ class App(ctk.CTk,DnDWrapper):
         self.body.scroll(0)
         self.redraw()
     def toggle_logs(self):
-        if not self._leave_page():return
+        # Ctrl+L is global. Never discard an editor or drawing draft to reveal the dashboard.
+        if self.content_page is not None:
+            self.toast('在模型库或辅助服务页底部展开日志，当前页面已保留。')
+            return 'break'
+        self.guide.close()
         self.opened=not self.opened
         self.logs_full=False
         self.layout()
@@ -2898,6 +2901,12 @@ class App(ctk.CTk,DnDWrapper):
                 c.label(w//2,cy+9,'从推荐中选择，或添加已下载的文件。',14,P.SUB,False,'center')
                 c.button(w//2-132,cy+41,126,38,'recommend',self.open_market,'stack','浏览推荐',bg=P.ACCENT,hover=P.ACTIVE,col=P.INK)
                 c.button(w//2+6,cy+41,126,38,'add-local',self.import_model,'plus','添加模型',bg=P.PANEL,edge=P.LINE,col=P.MAIN)
+                return
+            if self.simple and not filtered and self.current_cat in [SERVICES]+SERVICE_CATS:
+                c.label(w//2,cy-40,'暂无'+display_cat(self.current_cat),18,P.MAIN,True,'center')
+                c.label(w//2,cy-7,'可以连接已有服务，也可以去组件中心添加。',14,P.SUB,False,'center')
+                c.button(w//2-130,cy+24,124,36,'connect-service',partial(self.open_hub,'connect'),'link','已有服务',bg=P.PANEL,edge=P.LINE)
+                c.button(w//2+6,cy+24,124,36,'get-service',self.open_components,'tools','组件中心',bg=P.TINT,col=P.ACCENT)
                 return
             title=('没有匹配的服务' if filtered else '暂时没有运行中的服务' if self.current_cat==LIVE
                    else '此分类还没有服务')
@@ -3526,6 +3535,9 @@ class App(ctk.CTk,DnDWrapper):
         if page:page.go(screen,kind)
         return page
 
+    def open_companion(self):
+        return self._show_page(companion_ui.Wizard)
+
     def open_quick_start(self,section='home'):
         page=self._show_page(quick_start.QuickStart)
         if page:page.select(section)
@@ -3673,7 +3685,9 @@ class App(ctk.CTk,DnDWrapper):
 
     def _quit_app(self):
         if self._closing or self.manager.closing:return
-        if (isinstance(self.content_page,component_panel.Center) or getattr(self.content_page,'modules',None)) and getattr(self.content_page,'busy',False):
+        if ((isinstance(self.content_page,component_panel.Center) or getattr(self.content_page,'modules',None))
+                and getattr(self.content_page,'busy',False)) or (
+                isinstance(self.content_page,companion_ui.Wizard) and self.content_page.writing):
             self.content_page.quit_pending=True
             self.content_page.abort()
             return

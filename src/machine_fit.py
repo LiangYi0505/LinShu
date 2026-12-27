@@ -136,7 +136,7 @@ def ranked(recipes,d,sort='smart',installed=()):
     leaders=set(first.values())
     if sort=='fit':rows=[pair for pair in rows if pair[1].level==0]
     if sort!='all':
-        roles=['日常对话','推理问答','代码编程','语义检索','结果重排','语音识别','语音合成','文本翻译','意图识别','模型路由','文本分类','情绪识别','内容审核']
+        roles=['日常对话','角色扮演','推理问答','代码编程','语义检索','结果重排','语音识别','语音合成','文本翻译','意图识别','模型路由','文本分类','情绪识别','内容审核']
         def order(pair):
             v,t=pair
             leader=v['repo'] in leaders

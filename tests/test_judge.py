@@ -11,12 +11,12 @@ from machine_fit import evaluate
 J=[v for v in e.RECIPES if v['kind']==r.JUDGE]
 class Tests(unittest.TestCase):
     def test_groups_and_aliases(self):
-        self.assertEqual(len(J),10)
+        self.assertEqual(len(J),13)
         self.assertEqual({v['family'] for v in J},set(finder.JUDGE_FAMILIES))
         for term in ('路由判断','判断'):
             self.assertTrue(all(finder.matches(v,term) for v in J))
-        self.assertEqual(sum(finder.matches(v,'ONNX') for v in J),9)
-        for term in ('Chinese-Emotion-Small','中文情绪','johnson8187 中文','八类情绪','pytorch','八种情绪'):
+        self.assertEqual(sum(finder.matches(v,'ONNX') for v in J),12)
+        for term in ('Chinese-Emotion-Small','johnson8187 中文','八类情绪','pytorch','八种情绪'):
             self.assertEqual([v['repo'] for v in J if finder.matches(v,term)],['Johnson8187/Chinese-Emotion-Small'])
         self.assertEqual(len(host.ChineseEmotion.labels),8)
         for term,kind in zip(['intent','router','classification','sentiment','moderation'],finder.JUDGE_FAMILIES):
@@ -27,6 +27,24 @@ class Tests(unittest.TestCase):
         self.assertEqual(sum(dn.supports(v,'ms') for v in J),4)
         self.assertEqual(sum(v['kind']==r.JUDGE and v['special'] and dn.supports(v,'ms') for v in finder.OFFICIAL),1)
         self.assertEqual(len([v for v in finder.OFFICIAL if finder.matches(v,'Laya')]),2)
+    def test_chinese_dialogue(self):
+        import scenes
+        self.assertEqual(scenes.recipe('mood',1)['repo'],finder.HORIZON)
+        self.assertEqual(scenes.recipe('mood',2)['repo'],finder.HORIZON_BASE)
+        self.assertEqual(scenes.recipe('intent',0)['repo'],finder.INTENT)
+        self.assertEqual({v['repo'] for v in J if finder.matches(v,'中文情绪')},
+            {finder.HORIZON,finder.HORIZON_BASE,'Johnson8187/Chinese-Emotion-Small'})
+        self.assertTrue(finder.matches(scenes.recipe('intent',0),'中文决策'))
+        labels=['love','gratitude','fear']
+        limits=dict(zip(labels,[.6,.7,.5]))
+        out=host.multi_result(labels,[2,1,-2],limits)
+        self.assertEqual(out['labels'],['喜爱','感激'])
+        self.assertGreater(sum(out['scores'].values()),1)
+        self.assertEqual(host.multi_result(labels,[-4,-4,-4],limits)['labels'],[])
+        with self.assertRaises(ValueError):host.multi_result(labels,[0,float('nan'),1],limits)
+        for key in (finder.HORIZON,finder.HORIZON_BASE):
+            self.assertIn('thresholds.json',[f['name'] for v in J if v['repo']==key for f in v['files']])
+
     def test_fit(self):
         for v in J:
             t=evaluate(v,hw(vram=24000,mode='gpu'))

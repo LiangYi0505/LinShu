@@ -34,7 +34,8 @@ New-Item -ItemType Directory -Force -Path .\temp | Out-Null
 $env:TEMP = $env:TMP = (Resolve-Path .\temp).Path
 $env:PYINSTALLER_CONFIG_DIR = $env:TEMP
 $env:PYTHONPATH = "$PWD\src;$PWD\tests;$PWD\scripts"
-python -m unittest test_beta54 test_beta53 test_beta52 test_beta50 test_feedback test_model_picker test_delivery test_judge test_nodes test_machine_fit test_inventory test_dispatch test_agent test_beta test_manager test_studio test_lab test_components test_drawing test_modules test_market test_comfy_profiles test_art_routes test_download_routes test_atelier test_browser_links test_resources test_beginner test_beta49
+python tests/test_companion_ui.py
+python -m unittest test_beta54 test_beta53 test_beta52 test_beta50 test_feedback test_model_picker test_delivery test_judge test_nodes test_machine_fit test_inventory test_dispatch test_agent test_beta test_manager test_studio test_lab test_companion test_components test_drawing test_modules test_market test_comfy_profiles test_art_routes test_download_routes test_atelier test_browser_links test_resources test_beginner test_beta49
 python tests/test_simple.py
 python tests/test_nodes_ui.py
 python tests/test_help.py

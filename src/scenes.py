@@ -5,11 +5,12 @@ from tkinter import messagebox
 import time,math,agent_service as svc
 import recognize as r,engines as e,machine_fit as mf,links,managed,gateway as gw,download_nodes as dn,astrbot_link as ab
 from themes import palette as P
+from model_search import INTENT,HORIZON,HORIZON_BASE
 
 NAMES={'embed':'向量检索','rank':'结果重排','intent':'意图判断','mood':'情绪识别','tts':'语音合成','asr':'语音识别','chat':'本机对话'}
 KINDS=dict(zip(NAMES,(r.EMBED,r.RANK,r.JUDGE,r.JUDGE,r.TTS,r.ASR,r.CHAT)))
 PRESETS={
-    'rp':('角色扮演',('embed','rank','intent','mood','tts'),'沿用云端主模型。为记忆检索、意图、情绪和语音准备本机接口。'),
+    'rp':('角色扮演',('embed','rank','intent','mood','tts'),'沿用已有主模型。均衡档支持中文多情绪识别，需由客户端调用。'),
     'kb':('私人知识库',('embed',),'默认只用向量检索。资料较多时，点下方「结果重排」再加一个排序模型。'),
     'voice':('语音聊天',('asr','intent','tts'),'识别、判断和合成接口。对话主模型由你的客户端提供。'),
     'local':('本地助手',('chat','intent','embed','rank'),'本机对话与检索。工具执行和模型路由需要客户端支持。'),
@@ -17,10 +18,10 @@ PRESETS={
 TIERS=('轻量','均衡','质量')
 CAT={
 'embed':('CompendiumLabs/bge-small-zh-v1.5-gguf','Qwen/Qwen3-Embedding-0.6B-GGUF','Qwen/Qwen3-Embedding-4B-GGUF'),
-'rank':('sabafallah/bge-reranker-base-Q4_K_M-GGUF','Mungert/Qwen3-Reranker-0.6B-GGUF','Mungert/Qwen3-Reranker-4B-GGUF'),
+'rank':('sabafallah/bge-reranker-base-Q4_K_M-GGUF','Voodisss/Qwen3-Reranker-0.6B-GGUF-llama_cpp','Mungert/Qwen3-Reranker-4B-GGUF'),
 'chat':('unsloth/Qwen3-0.6B-GGUF','unsloth/Qwen3-1.7B-GGUF','unsloth/Qwen3-4B-GGUF'),
-'intent':('MoritzLaurer/mDeBERTa-v3-base-mnli-xnli',)*3,
-'mood':('onnx-community/multilingual-sentiment-analysis-ONNX','Johnson8187/Chinese-Emotion-Small','Johnson8187/Chinese-Emotion-Small'),
+'intent':(INTENT,INTENT,'MoritzLaurer/mDeBERTa-v3-base-mnli-xnli'),
+'mood':('onnx-community/multilingual-sentiment-analysis-ONNX',HORIZON,HORIZON_BASE),
 'tts':('Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice','Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice','Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice'),
 'asr':('Systran/faster-whisper-tiny','Systran/faster-whisper-small','wolfofbackstreet/faster-whisper-belle-whisper-large-v3-turbo-zh-ct2-int8')}
 LEGACY={'embed':(links.BIG,'embedding'),'rank':(links.QRE,'reranker'),'intent':('laya',),'tts':('tts_06b','tts')}
@@ -45,7 +46,7 @@ def resolve(app,roles,tier,reuse):
             for k,it in entries.items():
                 if it.get('kind')!=v['kind'] or not it.get('passed'):continue
                 if role=='intent' and it.get('judge_mode')!='choice':continue
-                if role=='mood' and it.get('repo') not in CAT['mood']:continue
+                if role=='mood' and it.get('repo') not in (*CAT['mood'],'Johnson8187/Chinese-Emotion-Small'):continue
                 if role=='tts' and it.get('repo') not in CAT['tts']:continue
                 if role=='chat' and it.get('repo') not in CAT['chat']:continue
                 compatible.append(k)

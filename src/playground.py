@@ -17,6 +17,13 @@ HELP={CHAT:'输入消息，Ctrl + Enter 发送',TTS:'输入要朗读的文字，
 def guidance(kind,item):
     """Action, field hint and a runnable example for the selected model."""
     default=TASKS[kind]
+    from model_search import HORIZON,INTENT,HORIZON_BASE
+    if kind==CHAT and 'roleplay' in item.get('repo','').lower():
+        return '开始对话','先说人设和场景，再写你的台词','你是经营深夜书店的朋友，用两句中文接戏，不替我说话。推门进来时，我低声说：“今天有点累，能在这里坐一会儿吗？”'
+    if kind==JUDGE and item.get('repo') in (HORIZON,HORIZON_BASE):
+        return '识别情绪','输入一句话，可同时识别多种情绪','终于又见到你了！我好开心，又有点紧张。'
+    if kind==JUDGE and item.get('repo')==INTENT:
+        return '判断意图','首行填台词，再写几个选项，每行一个','我今天有点难过，能陪我聊聊天吗？\n寻求安慰\n询问天气\n告别'
     if kind!=JUDGE or item.get('engine')!='judge':return default[2],HELP[kind],default[3]
     family=item['judge_family']
     if item.get('runtime')=='emotion':
@@ -144,6 +151,9 @@ class Call:
             if item.get('judge_mode')=='fixed':
                 result=self.request(port,'/v1/classify',dict(state=text))
                 rows=sorted(result['scores'].items(),key=lambda v:-v[1])
+                if 'labels' in result:
+                    tags='、'.join(result['labels']) or '没有明显情绪'
+                    return '情绪识别    ·    '+tags+'\n\n各项独立打分，可同时出现。以下是得分最高的五项：\n'+'\n'.join(f'{k}    {v:.1%}' for k,v in rows[:5]),None
                 return item.get('judge_family','判断结果')+'    ·    '+result['label']+'\n\n'+'\n'.join(f'{k}    {v:.1%}' for k,v in rows),None
             if any(len(v)>120 for v in lines[1:]):raise ValueError('每个选项请控制在 120 字以内。')
         if not 3<=len(lines)<=21:raise ValueError('请输入第一行内容，再添加 2 至 20 个选项，每项一行。')

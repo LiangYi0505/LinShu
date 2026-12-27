@@ -226,6 +226,14 @@ class Scan:
     def pending(self,paths):
         return [p for p in dict.fromkeys(paths) if not self.has(p)]
 
+    def concerns(self, plan):
+        files = self.pending(plan.required)
+        nodes = [n+'（'+self.nodes.get(n,'未检测到')+'）' for n in plan.plugins
+                 if self.nodes.get(n)!='已加载']
+        return '；'.join(filter(None, (
+            '节点：'+'、'.join(nodes) if nodes else '',
+            '待检查文件：'+'、'.join(f.split('/')[-1] for f in files) if files else '')))
+
 def location(root,path):
     files=list(art.paths(root,*path.split('/',1)))
     return next((p for p in files if os.path.lexists(p)),files[0])

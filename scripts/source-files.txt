@@ -4,6 +4,7 @@
 CONTRIBUTING.md
 LICENSE
 README.md
+docs/companion.png
 docs/console.png
 docs/guide.md
 docs/linshu.png
@@ -28,6 +29,9 @@ src/browser_links.py
 src/care_panel.py
 src/catalog_loader.py
 src/check_library.py
+src/companion.py
+src/companion_install.py
+src/companion_ui.py
 src/component_panel.py
 src/component_sources.py
 src/components.py
@@ -50,6 +54,7 @@ src/drawing/local_workflow.py
 src/drawing/nodepacks.py
 src/drawing/panel.py
 src/drawing/resource_index.json
+src/drawing/readiness.py
 src/drawing/resource_view.py
 src/drawing/resources.py
 src/drawing/routes.py
@@ -213,6 +218,8 @@ tests/test_beta54.py
 tests/test_browser_links.py
 tests/test_categories.py
 tests/test_comfy_profiles.py
+tests/test_companion.py
+tests/test_companion_ui.py
 tests/test_components.py
 tests/test_config.py
 tests/test_delivery.py

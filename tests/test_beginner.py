@@ -31,9 +31,72 @@ class Beginner(unittest.TestCase):
         self.nodes.results={}
         self.index=resources.Index(list(catalog.IMAGES.values()))
 
+    def test_creation_checklist(self):
+        from drawing import readiness
+        card=catalog.IMAGES['anything3']
+        parts=readiness.inspect(self.store,card,(),False)
+        self.assertIn('Anything V3',readiness.summary(parts))
+        self.assertEqual([p.state for p in parts],['需下载','需安装'])
+        path,source=next(self.store.assets(card))
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b'short')
+        bad=readiness.inspect(self.store,card,(),True)
+        self.assertIn('文件异常',readiness.summary(bad))
+        self.assertEqual(path.read_bytes(),b'short')
+        self.assertEqual(self.store.missing(card),source['size'])
+        with patch.object(Path,'stat',side_effect=PermissionError):
+            self.assertEqual(assets.file_state(path,5),'读取失败')
+        self.assertEqual(assets.file_state(path,5),'本机已有')
+        self.store.engine.mkdir(parents=True)
+        issue=readiness.inspect(self.store,card,(),False)[-1]
+        self.assertTrue(issue.problem)
+        self.assertEqual(issue.state,'引擎不完整')
+
+    def test_workflow_checklist(self):
+        from drawing import readiness
+        for no in atelier.DIRECT:
+            flow=local.Workflow.create(self.index,no)
+            card=catalog.IMAGES[flow.key]
+            parts=readiness.inspect(self.store,card,flow.extras,True)
+            self.assertEqual(len(parts),1+len(flow.extras)+len(card['files']))
+            self.assertEqual(sum(p.size for p in parts if not p.present),self.store.missing(card)+sum(v.size for v in flow.extras))
+            self.assertTrue(parts[-1].present)
+
+    def test_external_dependencies_distinguish_unloaded(self):
+        plan=self.index.plans['01',True]
+        scan=resources.Scan({}, {'ComfyUI-GGUF':'未加载'})
+        text=scan.concerns(plan)
+        self.assertIn('ComfyUI-GGUF（未加载）',text)
+        self.assertIn('ComfyUI-KJNodes（未检测到）',text)
+        self.assertIn(plan.required[0].split('/')[-1],text)
+        scan.files={p:'服务可见' for p in plan.required}
+        scan.nodes={n:'已加载' for n in plan.plugins}
+        self.assertEqual(scan.concerns(plan),'')
+
+    def test_templates_enter_creation_before_deciding_to_reuse(self):
+        import quick_start as q, easy_start as easy
+        from drawing.panel import Drawing
+        for scene in ('photo','anime','wall','product','edit'):
+            page=Mock(busy=False)
+            quick=NS(app=Mock(),data=({},True,{'sd15':0}))
+            quick.app.open_drawing.return_value=page
+            with patch.object(q.messagebox,'askyesno') as ask,patch.object(q.filedialog,'askopenfilename',return_value='test.png'):
+                q.QuickStart.art(quick,scene)
+                ask.assert_not_called()
+                page.choose.assert_called_once_with(easy.ART[scene][1])
+                page.generate.assert_not_called()
+                page.install.assert_not_called()
+                if scene=='edit':self.assertEqual(page.reference,Path('test.png'))
+        self.assertEqual(easy.art_choice('anime',{'sdxl':0}),'anything3')
+        page=NS(busy=False,external=None,alternative=('sd15',False),storage=self.store,
+                choose=Mock(),refresh=Mock(),notice=Mock())
+        Drawing.swap_model(page)
+        page.choose.assert_not_called()
+        page.refresh.assert_called_once()
+
     def test_variants_have_independent_identity(self):
         rows=[v for v in model_feed.BASE if v['kind']==r.CHAT and '#' in v['repo']]
-        self.assertEqual(len(rows),39)
+        self.assertEqual(len(rows),57)
         self.assertEqual(len(set(map(downloads.identity,rows))),len(rows))
         for v in rows:
             model_feed.valid(v)
@@ -48,7 +111,7 @@ class Beginner(unittest.TestCase):
             model_feed.valid(dict(rows[0],repo=rows[0]['repo'].partition('#')[0]+'#Q8_0'))
 
     def test_chat_only_or_addons(self):
-        recipe=engines.RECIPES[-1]
+        recipe=next(v for v in engines.RECIPES if v.get('family')=='角色扮演')
         rows=beginner.plan(NS(entries={}),{},set(),recipe,self.nodes)
         self.assertEqual([v['kind'] for v in beginner.selected(rows,())],[r.CHAT])
         self.assertEqual([v['kind'] for v in beginner.selected(rows,('kb',))],[r.CHAT,r.EMBED])
@@ -59,7 +122,7 @@ class Beginner(unittest.TestCase):
         with self.assertRaises(ValueError):beginner.selected(rows,('other',))
 
     def test_existing_and_pending(self):
-        recipe=engines.RECIPES[-1]
+        recipe=next(v for v in engines.RECIPES if v.get('family')=='角色扮演')
         lib=NS(entries={'old':dict(recipe,passed=True,enabled=True)},error='')
         spec=NS(port=11001,command=['test'],final_category=lambda:r.CHAT)
         rows=beginner.plan(lib,{'old':spec},set(),recipe,self.nodes)

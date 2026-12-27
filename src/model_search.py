@@ -13,7 +13,7 @@ JUDGE_FAMILIES=tuple(JUDGE_HINTS)
 # Beginner-facing groups keep the market compact. Legacy kind/family identifiers
 # remain the source of truth for imports and existing preferences.
 MARKET_GROUPS={
- '对话与编程':frozenset(('日常对话','代码编程','推理问答','文本翻译')),
+ '对话与编程':frozenset(('日常对话','角色扮演','代码编程','推理问答','文本翻译')),
  '检索与排序':frozenset(('语义检索','结果重排')),
  '判断与分类':frozenset(JUDGE_FAMILIES),
  '语音':frozenset(('语音合成','语音识别')),
@@ -21,14 +21,15 @@ MARKET_GROUPS={
 }
 WORDS={
  '图像生成':'绘画 AI绘画 生图 图片 文生图 图生图 画图 海报 image diffusion comfyui',
- '意图识别':'意图分类 intent nli 零样本 判断',
+ '角色扮演':'中文 角色扮演 中文角色扮演 角色对话 陪聊 角色聊天 扮演 角色卡 剧情互动 roleplay RP',
+ '意图识别':'意图分类 决策模型 决策 判断决策 回复方向 intent nli 零样本 判断',
  '模型路由':'分流 请求分配 router routing 难度分级',
  '文本分类':'分类器 classification 零样本 zeroshot nli',
- '情绪识别':'情感分析 情绪分析 情感分类 情绪判断 sentiment 正负面',
+ '情绪识别':'情感情绪 感情情绪 情绪识别模型 判断感情 感情判断 情绪判断 判断情绪 语气 情感分析 情绪分析 情感分类 情绪判断 sentiment 正负面',
  '内容审核':'内容安全 moderation 安全分类 审核 风控',
  '日常对话':'聊天 对话生成 写作 chat 对话 问答',
- '语义检索':'检索 知识库 嵌入 向量 文本向量 embedding rag 搜索',
- '结果重排':'知识库 排序 重排序 rerank reranker rag',
+ '语义检索':'检索 向量检索模型 检索模型 知识库 嵌入 向量 文本向量 embedding rag 搜索',
+ '结果重排':'知识库 重排序模型 排序 重排序 rerank reranker rag',
  '语音合成':'语音生成 音色 朗读 配音 文字转语音 文本转语音 tts',
  '语音识别':'听写 转录 语音转文字 音频转文字 asr stt',
  '文本翻译':'翻译 translate','推理问答':'深度思考 reasoning 推理','代码编程':'编程 写代码 code coder'}
@@ -49,6 +50,27 @@ for repo,name,date,family,engine,nodes in [
     OFFICIAL.append(dict(repo=repo,original=repo,name=name,model_date=date,special=engine,
                          kind=r.JUDGE,family=family,sources=nodes))
 
+# External documentation only. Never turn an API identifier into a download URL.
+KIMI_DOC='https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart'
+OFFICIAL.append(dict(repo='moonshotai/kimi-k3.2-flash',original='moonshotai/kimi-k3.2-flash',
+    name='Kimi K3.2 Flash',family='日常对话',kind=r.CHAT,model_date='',special='云端 API',
+    sources=[],description='Kimi 3.2 Flash · 月之暗面 · 云端 API，需单独申请密钥'))
+for model,date in [('Kimi-K3.1-Pro','2026-11-02'),('Kimi-K3','2026-06-13')]:
+    repo='moonshotai/'+model
+    OFFICIAL.append(dict(repo=repo,original=repo,name=model.replace('-',' '),family='日常对话',
+        kind=r.CHAT,model_date=date,special='专用推理环境',sources=['hf'],
+        description='月之暗面 · 超大模型，需专用推理环境'))
+
+HORIZON='Horizon-Labs/multilingual-emotions-small'
+HORIZON_BASE='Horizon-Labs/multilingual-emotions-base'
+INTENT='onnx-community/multilingual-MiniLMv2-L6-mnli-xnli-ONNX'
+TIPS={
+    HORIZON:'中文情绪 · 可同时识别喜欢、紧张等多种语气',
+    HORIZON_BASE:'中文情绪 · 标准版，可同时识别多种语气',
+    INTENT:'中文决策 · 在你给的选项里选一个，不自动回复',
+    'Johnson8187/Chinese-Emotion-Small':'中文情绪 · 选出最可能的一类，需 PyTorch',
+}
+
 def fold(s):
     s=unicodedata.normalize('NFKC',s).casefold().replace('通义千问','qwen').replace('千问','qwen')
     s=re.sub(r'qwen[ -]*4\.0(?!\d)','qwen4',s)
@@ -68,6 +90,12 @@ def matches(v,query):
     fmt='官方 专用环境' if v.get('special') else 'Safetensors PyTorch Transformers 中文情绪 中文情感 中文八分类 八种情绪 8类情绪 八类情感 语气识别' if v.get('runtime')=='emotion' else 'ONNX' if v.get('judge_mode') else 'GGUF' if v.get('layers') else 'CTranslate2' if v['kind']==r.ASR else 'Safetensors'
     fmt+=' '+' '.join(file_traits(v))
     if v.get('layers') and file_traits(v)[1]!='未标明':fmt+=' 量化'
+    if v.get('repo') in TIPS:fmt+=' '+TIPS[v['repo']]
+    if v.get('repo') in (HORIZON,HORIZON_BASE,INTENT,'Johnson8187/Chinese-Emotion-Small'):
+        fmt+=' 角色扮演辅助 中文角色扮演辅助 陪聊辅助'
+    if v.get('repo') in (HORIZON,HORIZON_BASE):fmt+=' 中文情感 多标签 混合情绪 28类情绪'
+    if v.get('original','').startswith(('Qwen/Qwen3-Embedding','Qwen/Qwen3-Reranker','deepseek-ai/DeepSeek-R1')):fmt+=' 中文'
+    if v.get('special')=='云端 API':fmt+=' kimi3.2flash'
     if v.get('description'):fmt+=' '+v['description']
     if v.get('key'):fmt+=' '+v['key']+' '+v['license']
     words=index(v['name'],v['repo'],v.get('original',''),v['family'],v['kind'],fmt)
@@ -148,7 +176,7 @@ def language(v):
     lang=v.get('judge_lang')
     if lang:return {'zh':'中文优化','multi':'多语言','en_label':'多语言','en':'英文'}.get(lang)
     repo=v.get('original','')
-    if repo in ('BAAI/bge-small-zh-v1.5','BELLE-2/Belle-whisper-large-v3-turbo-zh'):return '中文优化'
+    if repo in ('BAAI/bge-base-zh-v1.5','BAAI/bge-large-zh-v1.5','BAAI/bge-small-zh-v1.5','BELLE-2/Belle-whisper-large-v3-turbo-zh'):return '中文优化'
     if repo=='distil-whisper/distil-large-v3' or (repo.startswith('openai/whisper-') and repo.endswith('.en')):return '英文'
     if repo in MULTILINGUAL or repo.startswith(('openai/whisper-','Qwen/Qwen3-TTS-','Qwen/Qwen3-ASR-',
               'Qwen/Qwen3-Embedding-','Qwen/Qwen3-Reranker-','Qwen/Qwen3-VL-Embedding-','Qwen/Qwen3-VL-Reranker-')):

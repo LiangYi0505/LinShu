@@ -12,7 +12,7 @@ CRCCheck force
 Name "林枢 LinShu"
 Caption "林枢 LinShu   |   v${VERSION}"
 OutFile "dist\LinShu-Setup-${VERSION}-x64.exe"
-BrandingText "LinShu   ·   本地模型控制中心"
+BrandingText "LinShu   /   ${VERSION}"
 InstallDir "$LOCALAPPDATA\Programs\LinShu"
 VIProductVersion "${NUMERIC}"
 VIAddVersionKey "ProductName" "LinShu"
@@ -24,12 +24,22 @@ VIAddVersionKey "LegalCopyright" "LinShu contributors"
 !define MUI_ICON "src\linshu.ico"
 !define MUI_UNICON "src\linshu.ico"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TITLE "欢迎安装林枢"
-!define MUI_WELCOMEPAGE_TEXT "本地模型管理、体验和 Agent 接入。$\r$\n$\r$\n安装包不含模型权重，不启动或修改 AstrBot。$\r$\n$\r$\n首次安装可选择文件夹，模型和配置存放在 Data 中。升级保留数据和上一版主程序。$\r$\n$\r$\n升级前请从系统托盘彻底退出林枢。"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "dist\wizard.bmp"
+!define MUI_WELCOMEFINISHPAGE_BITMAP_STRETCH FitControl
+!define MUI_TEXTCOLOR 183B40
+!define MUI_WELCOMEPAGE_TITLE "林枢  LinShu"
+!define MUI_WELCOMEPAGE_TEXT ""
+!define MUI_PAGE_CUSTOMFUNCTION_SHOW WelcomeContent
+!define MUI_PAGE_CUSTOMFUNCTION_LEAVE WelcomeNext
 !insertmacro MUI_PAGE_WELCOME
-!define MUI_DIRECTORYPAGE_TEXT_TOP "建议使用空间充足的独立 LinShu 目录。升级时使用原安装位置。"
+!define MUI_PAGE_CUSTOMFUNCTION_PRE DirectoryNeeded
+!define MUI_DIRECTORYPAGE_TEXT_TOP "请选择空文件夹。模型和设置会保存在这里的 Data 文件夹中，建议选择空间充足的磁盘。"
 !insertmacro MUI_PAGE_DIRECTORY
+!define MUI_INSTFILESPAGE_FINISHHEADER_TEXT "林枢已就绪"
 !insertmacro MUI_PAGE_INSTFILES
+!define MUI_PAGE_CUSTOMFUNCTION_SHOW FinishContent
+!define MUI_FINISHPAGE_TITLE "林枢已就绪"
+!define MUI_FINISHPAGE_TEXT "从首页选择聊天、画图或使用已有模型。$\r$\n$\r$\n本机已经有模型？不用重复下载。"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\林枢.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "打开林枢"
 !define MUI_FINISHPAGE_SHOWREADME
@@ -37,7 +47,7 @@ VIAddVersionKey "LegalCopyright" "LinShu contributors"
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "创建桌面快捷方式"
 !define MUI_FINISHPAGE_SHOWREADME_FUNCTION MakeShortcut
 !insertmacro MUI_PAGE_FINISH
-!define MUI_UNCONFIRMPAGE_TEXT_TOP "卸载应用，保留 Data 中的模型、配置、日志和回滚版本。"
+!define MUI_UNCONFIRMPAGE_TEXT_TOP "只移除林枢程序。保留 Data 中的模型、配置和日志，以及 Rollback 中的上一版程序。"
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "SimpChinese"
@@ -46,6 +56,98 @@ Var Params
 Var Stage
 Var Prior
 Var Existing
+Var ChangeDir
+Var HeaderFont
+Var BodyFont
+Var BoldFont
+
+!macro Info Y H Font Color Text
+    ${NSD_CreateLabel} 122u ${Y}u 192u ${H}u "${Text}"
+    Pop $0
+    SetCtlColors $0 "${Color}" "FFFFFF"
+    SendMessage $0 ${WM_SETFONT} ${Font} 0
+!macroend
+
+Function ChooseFolder
+    Pop $0
+    StrCpy $ChangeDir 1
+    GetDlgItem $0 $HWNDPARENT 1
+    System::Call 'user32::PostMessageW(p r0, i ${BM_CLICK}, p 0, p 0)'
+FunctionEnd
+
+Function WelcomeContent
+    StrCpy $ChangeDir 0
+    ${If} $Lab != 1
+    ${AndIf} $Prior == ""
+    ${AndIf} ${FileExists} "$INSTDIR\LinShu.install"
+        StrCpy $Prior $INSTDIR
+    ${EndIf}
+    ShowWindow $mui.WelcomePage.Title 0
+    ShowWindow $mui.WelcomePage.Text 0
+    ${If} $HeaderFont == ""
+        CreateFont $HeaderFont "Microsoft YaHei UI" 15 700
+        CreateFont $BoldFont "Microsoft YaHei UI" 9 700
+        CreateFont $BodyFont "Microsoft YaHei UI" 9
+    ${EndIf}
+    GetDlgItem $1 $HWNDPARENT 1
+    ${If} $Prior != ""
+        !insertmacro Info 14 22 $HeaderFont 103E44 "升级林枢"
+        !insertmacro Info 40 31 $BodyFont 40616A "保留已有模型、设置和组件。$\r$\n本次只更新林枢程序。"
+        !insertmacro Info 82 14 $BoldFont 10796D "原安装位置"
+        !insertmacro Info 132 14 $BoldFont 10796D "升级前，先退出林枢"
+        !insertmacro Info 150 34 $BodyFont 40616A "右键点击系统托盘中的林枢图标，选择退出。旧版程序会备份到 Rollback。"
+        ${NSD_SetText} $1 "立即升级"
+    ${Else}
+        !insertmacro Info 14 22 $HeaderFont 103E44 "安装林枢"
+        !insertmacro Info 40 32 $BodyFont 40616A "在电脑上聊天、画图、查资料。$\r$\n不用提前安装 Python 或绘图引擎。"
+        !insertmacro Info 82 14 $BoldFont 10796D "安装位置"
+        ${NSD_CreateButton} 255u 98u 56u 20u "更改位置"
+        Pop $0
+        SendMessage $0 ${WM_SETFONT} $BodyFont 0
+        ${NSD_OnClick} $0 ChooseFolder
+        !insertmacro Info 132 14 $BoldFont 10796D "模型按需下载"
+        !insertmacro Info 150 34 $BodyFont 40616A "安装包只含程序。模型和设置默认保存在安装目录的 Data 文件夹里。"
+        ${NSD_SetText} $1 "立即安装"
+    ${EndIf}
+    ${If} $Prior != ""
+        ${NSD_CreateText} 122u 99u 188u 18u "$INSTDIR"
+        Pop $0
+    ${Else}
+        ${NSD_CreateText} 122u 99u 128u 18u "$INSTDIR"
+        Pop $0
+    ${EndIf}
+    SendMessage $0 ${EM_SETREADONLY} 1 0
+    SendMessage $0 ${WM_SETFONT} $BodyFont 0
+    SetCtlColors $0 "21474B" "EFF6F5"
+FunctionEnd
+
+Function FinishContent
+    SendMessage $mui.FinishPage.Title ${WM_SETFONT} $HeaderFont 0
+    SendMessage $mui.FinishPage.Text ${WM_SETFONT} $BodyFont 0
+    ${If} $Prior != ""
+        ${NSD_SetText} $mui.FinishPage.Title "林枢已更新"
+        ${NSD_SetText} $mui.FinishPage.Text "已保留模型和个人设置。$\r$\n$\r$\n上一版程序保存在 Rollback 文件夹。"
+    ${EndIf}
+    ${If} $Lab == 1
+        SendMessage $mui.FinishPage.Run ${BM_SETCHECK} 0 0
+        EnableWindow $mui.FinishPage.Run 0
+        EnableWindow $mui.FinishPage.ShowReadme 0
+    ${EndIf}
+FunctionEnd
+
+Function WelcomeNext
+    ${If} $Prior == ""
+    ${AndIf} ${FileExists} "$INSTDIR\*.*"
+    ${AndIfNot} ${FileExists} "$INSTDIR\LinShu.install"
+        StrCpy $ChangeDir 1
+    ${EndIf}
+FunctionEnd
+
+Function DirectoryNeeded
+    ${If} $ChangeDir != 1
+        Abort
+    ${EndIf}
+FunctionEnd
 Function .onInit
     ${IfNot} ${RunningX64}
         MessageBox MB_ICONSTOP "需要 64 位 Windows。" /SD IDOK
@@ -81,6 +183,9 @@ Function .onInit
     ${EndIf}
 FunctionEnd
 Function MakeShortcut
+    ${If} $Lab == 1
+        Return
+    ${EndIf}
     SetOutPath "$INSTDIR"
     CreateShortCut "$DESKTOP\林枢.lnk" "$INSTDIR\林枢.exe" "" "$INSTDIR\林枢.exe" 0
     WriteRegDWORD HKCU "${ARP}" "DesktopLink" 1

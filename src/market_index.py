@@ -56,7 +56,7 @@ def compact(rows, installed, picks):
     groups = {}
     for row in rows:
         v,t,_ = row
-        if t and v['kind']==r.CHAT:
+        if t and v['kind'] in (r.CHAT,r.EMBED,r.RANK) and v.get('sources')!=['gh']:
             groups.setdefault(v['repo'].partition('#')[0], []).append(row)
     variants = {key:sorted(group,key=lambda row:row[0]['size'])
                 for key,group in groups.items() if len(group)>1}
@@ -64,7 +64,7 @@ def compact(rows, installed, picks):
     output=[]
     for row in rows:
         key=row[0]['repo'].partition('#')[0]
-        if key in variants and row[1]:
+        if key in variants and row[1] and row[0].get('sources')!=['gh']:
             if key in seen:
                 continue
             seen.add(key)
@@ -124,7 +124,7 @@ class Index:
             if kind in finder.MARKET_GROUPS:
                 return finder.in_market_group(v, kind)
             if kind == r.CHAT:
-                return v['family'] == '日常对话'
+                return v['family']=='日常对话' or (not simple and v['family']=='角色扮演')
             return kind in (v['kind'], v['family'])
 
         # Resolve inventory, search and node once per cache key, before applying
@@ -191,6 +191,10 @@ class Index:
         self.variants={}
         if simple:
             rows,self.variants=compact(rows,installed,self.picks)
+        if finder.fold(query).startswith('kimi'):
+            rows.sort(key=lambda row:row[0].get('special')!='云端 API')
+        if finder.fold(query) in ('角色扮演','中文角色扮演','陪聊'):
+            rows.sort(key=lambda row:row[0]['family']!='角色扮演')
         other = bool(
             not total
             and node != 'auto'
